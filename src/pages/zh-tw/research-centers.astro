@@ -44,9 +44,9 @@ const researchCenters = getResearchCenters(lang);
                 {center.areas.map((a) => <span class="tag">{a}</span>)}
               </div>
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+            <div style="display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:flex-end;">
               <a href={center.href} class="btn btn-secondary" style="white-space:nowrap;">查看中心</a>
-              <span class="tag tag-active" style="align-self:flex-end;">進行中</span>
+              <span class="tag tag-active">進行中</span>
             </div>
           </div>
         ))}

@@ -426,7 +426,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   .page-hero__photo { grid-column: 1 / -1; margin-top: 40px; aspect-ratio: 16 / 9; }
 }
 @media (max-width: 639px) {
-  .page-hero__photo { margin-top: 32px; aspect-ratio: 3 / 2; }
+  .page-hero__photo { margin-top: 28px; aspect-ratio: 2 / 1; }
 }
 
 /* ── Form ── */
@@ -723,3 +723,26 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
 /* The kit's placeholder outline is a build-time check; ordinary prose that says "placeholder"
    (the template pages) must not get a red dashed box for visitors. */
 [data-placeholder] { outline: none; }
+
+/* ── Hairline card grids ──
+   Many pages draw cell rules as a 1px grid gap over a line-coloured ground. When the last row is
+   short, that ground fills the empty cells as a grey block. Draw the rules on the cells instead,
+   so an unfilled cell is simply page. */
+:is(div[style*="gap:1px"][style*="background:var(--border-light)"], .org-unit-grid, .membership-tier-grid) {
+  background: transparent !important; border-color: transparent !important;
+}
+:is(div[style*="gap:1px"][style*="background:var(--border-light)"], .org-unit-grid, .membership-tier-grid) > * {
+  outline: 1px solid var(--border-light);
+}
+
+/* ── Phone: documents read edge to edge ──
+   Long documents (the Charter, policies) sit in a bordered sheet on a desktop; on a phone the sheet's
+   56px inset and the boxed statements inside it squeezed the text into a narrow column. */
+@media (max-width: 639px) {
+  html[data-page="doc"] main div[style*="padding:56px"] {
+    padding: 8px 0 0 !important; background: transparent !important; border: 0 !important;
+  }
+  .statement-box { padding: 20px; }
+  html[data-page="doc"] main div[style*="padding:40px"] { padding: 24px !important; }
+  html[data-page="doc"] main div[style*="padding:48px"] { padding: 24px !important; }
+}

@@ -31,7 +31,9 @@ const photos: [RegExp, string, Record<Lang, string>][] = [
   [/^\/(publications|sponsorship)/, 'f149242198', { en: 'Shelves of dark bound journal volumes', 'zh-cn': '一排排深色期刊合订本', 'zh-tw': '一排排深色期刊合訂本' }],
   [/^\/resources/, 'f108220165', { en: 'Archive shelves filled with paper files and folders', 'zh-cn': '摆满纸质档案与文件夹的档案架', 'zh-tw': '擺滿紙本檔案與文件夾的檔案架' }],
   [/^\/events/, 'f151668571', { en: 'An empty seminar room with desks in rows', 'zh-cn': '课桌成排的研讨室', 'zh-tw': '課桌成排的研討室' }],
-  [/^\/(people|collaboration|announcements)/, 'f194134739', { en: 'An open old book on a stack of books on a wooden table', 'zh-cn': '木桌上一叠旧书，最上面一本摊开', 'zh-tw': '木桌上一疊舊書，最上面一本攤開' }],
+  [/^\/announcements/, 'f84483269', { en: 'A long aisle between tall steel bookshelves under a skylight', 'zh-cn': '天窗下两排高大钢制书架之间的长走道', 'zh-tw': '天窗下兩排高大鋼製書架之間的長走道' }],
+  [/^\/(collaboration|thank-you)/, 'f106077926', { en: 'Rows of wooden card-catalogue drawers with brass handles', 'zh-cn': '一排排带铜把手的木制卡片目录抽屉', 'zh-tw': '一排排帶銅把手的木製卡片目錄抽屜' }],
+  [/^\/people/, 'f194134739', { en: 'An open old book on a stack of books on a wooden table', 'zh-cn': '木桌上一叠旧书，最上面一本摊开', 'zh-tw': '木桌上一疊舊書，最上面一本攤開' }],
 ];
 const match = photos.find(([re]) => re.test(path));
 ---

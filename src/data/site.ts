@@ -14,6 +14,11 @@ export const site = {
   parentRor: "https://ror.org/01x7hvy53",
   // PRI's own ROR ID; set once the registration is approved.
   ror: null as string | null,
+  // Panorama Scholarly Group's shared social accounts (same as books.panorama-sg.com).
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61581396227968",
+    x: "https://x.com/GroupSchol95504",
+  },
   established: "2026",
   establishedDate: "2026-08-23",
   address: {

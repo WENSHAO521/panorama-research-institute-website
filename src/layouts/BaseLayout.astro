@@ -50,7 +50,7 @@ const organizationJsonLd = {
     '@type': 'Organization',
     name: site.parent,
     url: site.parentUrl,
-    sameAs: [site.parentRor],
+    sameAs: [site.parentRor, site.social.facebook, site.social.x],
   },
   ...(site.ror ? { sameAs: [site.ror] } : {}),
 };
@@ -84,6 +84,7 @@ const organizationJsonLd = {
     <link rel="alternate" hreflang="en" href={new URL(getLocalizedPath('en', basePath), siteOrigin)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(getLocalizedPath('zh-cn', basePath), siteOrigin)} />
     <link rel="alternate" hreflang="zh-TW" href={new URL(getLocalizedPath('zh-tw', basePath), siteOrigin)} />
+    <link rel="alternate" type="application/rss+xml" title={translate(lang, 'Panorama Research Institute: announcements')} href={getLocalizedPath(lang, '/announcements/feed.xml')} />
     <link rel="alternate" hreflang="x-default" href={new URL(getLocalizedPath('en', basePath), siteOrigin)} />
 
     <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />

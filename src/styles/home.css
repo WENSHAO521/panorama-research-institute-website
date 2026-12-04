@@ -51,7 +51,8 @@
 }
 @media (max-width: 639px) {
   .plat-card__plate { height: 96px; }
-  .cat-card { min-height: 0; }
+  .cat-card { min-height: 0; padding: var(--s-5); gap: var(--s-2); }
+  .cat-grid { row-gap: var(--s-4); }
 }
 
 /* Tailwind (loaded for the inner pages) also defines .start-N as an inset; on the system grid it is a column start only */
@@ -71,5 +72,6 @@
 /* a phone: the photograph band a little shorter, so the stacked buttons end above the fold */
 @media (max-width: 639px) { .hero--photo { --photo: 36svh; } }
 @media (max-width: 639px) {
-  .cat-grid > .cat-card:nth-child(3) { display: none; }   /* two records on a phone; the link opens the full list */
+  /* three records on a phone too: with the link they fill the two screens */
+  #articles { --h: 2; }   /* two records stack past one screen: hold two whole screens so the next heading stays out */
 }

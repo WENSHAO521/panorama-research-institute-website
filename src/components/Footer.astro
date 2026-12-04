@@ -1,7 +1,7 @@
 ---
 // footer.closing (taste-skill footer-columns). On the home page row 1 is the close (close-photo:
 // the main action beside a photograph); every page has row 2: the Institute block, four link
-// columns in nav order, and the legal row with the RSS, Facebook and X links and the photo credits.
+// columns in nav order, and the legal row with the RSS, Facebook and X links.
 import RorLogo from './RorLogo.astro';
 import { site } from '../data/site';
 import { translate } from '../i18n/dictionary';
@@ -129,7 +129,6 @@ const columns: { title: string; links: { label: string; href: string; external?:
             <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#000"></rect><path d="M10.53 3.5h1.66L8.56 7.65l4.27 5.65H9.49L6.87 9.87 3.87 13.3H2.21l3.88-4.44L2 3.5h3.42l2.37 3.13Zm-.58 8.8h.92L4.93 4.44h-.99Z" fill="#fff"></path></svg>
           </a>
         </div>
-        <a class="credits" href={href('/credits')}>{t('Photographs via Wikimedia Commons')}</a>
       </div>
     </div>
   </div>

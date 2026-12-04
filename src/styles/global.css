@@ -658,6 +658,8 @@ html[data-page="doc"] main { padding-top: var(--nav); }
 html[data-page="doc"] main > :is(section, .section),
 html[data-page="doc"] footer.closing { height: auto; min-height: 0; padding: 0; display: block; }
 html[data-page="doc"] main > :is(section, .section) > :is(.wrap, .container) { display: block; height: auto; }
+/* page layouts that are grids themselves keep their grid (their columns and gaps come from the page) */
+html[data-page="doc"] main > :is(section, .section) > :is(.membership-policy-grid, .membership-application) { display: grid; }
 html[data-page="doc"] main > .section         { padding-block: 96px; }
 html[data-page="doc"] main > .section-compact { padding-block: 64px; }
 html[data-page="doc"] main > .section-large   { padding-block: 128px; }
@@ -689,6 +691,9 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
   .nav.is-open .nav__actions .lang-picker, .nav.is-open .nav__actions .theme-toggle { justify-self: start; }
   .nav.is-open .nav__actions { grid-template-columns: auto auto 1fr; align-items: center; }
   .nav.is-open .nav__actions .btn { grid-column: 1 / -1; margin-left: 0; }
+  /* the actions sit at the foot of the phone sheet, so the language list opens upward, inside the screen */
+  .nav.is-open .nav__actions .lang-menu { top: auto; bottom: calc(100% + 10px); left: 0; right: auto;
+    max-width: calc(100vw - 32px); max-height: calc(100svh - var(--nav) - 140px); overflow-y: auto; }
 }
 
 /* ── Footer extras ── */
@@ -714,3 +719,7 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
   .footer__contact a, .footer__parent a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer__parent .ror-logo { min-width: 44px; justify-content: center; }
 }
+
+/* The kit's placeholder outline is a build-time check; ordinary prose that says "placeholder"
+   (the template pages) must not get a red dashed box for visitors. */
+[data-placeholder] { outline: none; }

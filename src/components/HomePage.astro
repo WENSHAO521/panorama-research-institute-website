@@ -9,7 +9,7 @@
   why it moves: hero entrance, the name of the place arrives first, then what to do; photo-chapters, four kinds of work
         in one held frame; hover, every link and card answers
   The home page body, shared by /, /zh-cn and /zh-tw. Copy lives in `copy` below; data comes from src/data.
-  Every photograph is a licensed stand-in from Wikimedia Commons (credits at /credits) until the Institute has its own.
+  Every photograph is a licensed stand-in from Wikimedia Commons until the Institute has its own.
 */
 import { getResearchAreas, getResearchCenters } from '../data/site';
 import { getAnnouncements, localizeAnnouncementHref } from '../data/announcements';
@@ -207,6 +207,24 @@ const img = (id: string) => ({
     </ol>
   </div>
 </section>
+<script is:inline>
+  // While the photo chapters run, only the chapter on screen is in the tab order; the hidden ones wait.
+  (() => {
+    const root = document.getElementById('work');
+    if (!root) return;
+    const chs = [...root.querySelectorAll('.mo-ph__ch')];
+    const sync = () => {
+      const live = root.classList.contains('is-live');
+      chs.forEach((c) => {
+        const hide = live && !c.classList.contains('is-on');
+        c.querySelectorAll('a').forEach((a) => (hide ? a.setAttribute('tabindex', '-1') : a.removeAttribute('tabindex')));
+      });
+    };
+    const mo = new MutationObserver(sync);
+    [root, ...chs].forEach((el) => mo.observe(el, { attributes: true, attributeFilter: ['class'] }));
+    sync();
+  })();
+</script>
 
 <!-- ── Sponsored journal articles: the Institute's own catalogue cards ── -->
 <section class="section" id="articles" aria-labelledby="articles-h">

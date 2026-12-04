@@ -295,6 +295,9 @@ export const clientTranslations = {
     'Common Inquiries': '常见咨询',
     'Parent Organization': '所属机构',
     'Website': '网站',
+    'RSS feed of announcements': '公告 RSS 订阅',
+    'Panorama Research Institute: announcements': '全景研究院：公告',
+    'News, notices and calls from Panorama Research Institute.': '全景研究院的新闻、通知与招募信息。',
 
     'All Research Areas': '全部研究领域',
     'All Research Centers': '全部研究中心',
@@ -790,6 +793,9 @@ export const clientTranslations = {
     'Common Inquiries': '常見諮詢',
     'Parent Organization': '所屬機構',
     'Website': '網站',
+    'RSS feed of announcements': '公告 RSS 訂閱',
+    'Panorama Research Institute: announcements': '全景研究院：公告',
+    'News, notices and calls from Panorama Research Institute.': '全景研究院的新聞、通知與招募資訊。',
 
     'All Research Areas': '全部研究領域',
     'All Research Centers': '全部研究中心',

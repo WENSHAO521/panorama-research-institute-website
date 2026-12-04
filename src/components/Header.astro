@@ -1,10 +1,15 @@
 ---
+// The site bar (taste-skill nav-mega, re-dealt from nav-centre: six words and the language and theme controls do not fit a centred group): fixed, opaque, 72px, a hairline under it. The logo on the
+// left line, six words in the middle that each open a full-width panel of link columns, and the
+// language picker, theme toggle and the one main action on the right line. system.js turns it into
+// the phone sheet below 1024px.
 import OriginalResearchLogo from './OriginalResearchLogo.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import { getNavigation } from '../i18n/navigation';
 import { translate } from '../i18n/dictionary';
 import type { Lang } from '../i18n/utils';
+import type { NavChild, NavGroup } from '../data/navigation';
 
 interface Props {
   lang?: Lang;
@@ -12,133 +17,69 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const navigation = getNavigation(lang);
 const t = (key: string) => translate(lang, key);
-const currentPath = Astro.url.pathname;
-const normPath = currentPath.replace(/\/$/, '') || '/';
-const isMegaActive = (item: { groups?: { links: { href: string; external?: boolean }[] }[] }) =>
-  !!item.groups?.some((g) => g.links.some((l) => !l.external && l.href !== '/' && (normPath === l.href || normPath.startsWith(l.href + '/'))));
+const href = (path: string) => (lang === 'en' ? path : `/${lang}${path}`);
+const normPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const isHere = (l: NavChild) =>
+  !l.external && l.href !== '/' && (normPath === l.href || normPath.startsWith(l.href + '/'));
+
+// Every word opens a panel of columns: mega items keep their groups; a plain list is cut into
+// columns of at most six links, the first titled with the word itself.
+const columnsOf = (item: { label: string; groups?: NavGroup[]; children?: NavChild[] }): NavGroup[] => {
+  if (item.groups) return item.groups;
+  const links = item.children ?? [];
+  const cols: NavGroup[] = [];
+  for (let i = 0; i < links.length; i += 6) cols.push({ title: i === 0 ? item.label : '', links: links.slice(i, i + 6) });
+  return cols;
+};
+const current = navigation.findIndex((item) => columnsOf(item).some((g) => g.links.some(isHere)));
+const spanFor = (n: number) => (n >= 4 ? 'span-3' : n === 3 ? 'span-4' : 'span-4');
+const homeHref = lang === 'en' ? '/' : `/${lang}`;
 ---
 
-<header class="site-header" id="site-header">
-  <div class="container site-header-inner">
-    <!-- Logo -->
-    <a href={lang === 'en' ? '/' : `/${lang}`} class="site-logo" aria-label={t('Panorama Research Institute - Home')} data-no-translate>
+<header class="nav site-nav" id="site-header">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">{t('Skip to content')}</a>
+    <a class="nav__logo site-logo" href={homeHref} aria-label={t('Panorama Research Institute - Home')} data-no-translate>
       <OriginalResearchLogo />
     </a>
-
-    <!-- Desktop Nav -->
-    <nav class="primary-nav" aria-label={t('Primary navigation')}>
-      {navigation.map((item) => (
-        <div class="nav-item" data-mega={item.mega ? 'true' : undefined}>
-          {item.mega ? (
-            <>
-              <button
-                class={`nav-trigger${isMegaActive(item) ? ' active' : ''}`}
-                aria-haspopup="true"
-                aria-expanded="false"
-                type="button"
-              >
-                {item.label}
-                <svg class="nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M2 3.5L5 6.5L8 3.5" />
-                </svg>
-              </button>
-              <div class="mega-menu" role="region" aria-label={`${item.label} ${lang === 'zh-cn' ? '菜单' : lang === 'zh-tw' ? '選單' : 'menu'}`}>
-                <div class="mega-menu-inner">
-                  {item.groups?.map((group) => (
-                    <div class="mega-col">
-                      <div class="mega-col-title">{group.title}</div>
-                      {group.links.map((link) => (
-                        <a href={link.href} class="mega-link">{link.label}</a>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
-          ) : item.children ? (
-            <>
-              <button
-                class={`nav-trigger${item.href !== '#' && currentPath.startsWith(item.href) ? ' active' : ''}`}
-                aria-haspopup="true"
-                aria-expanded="false"
-                type="button"
-              >
-                {item.label}
-                <svg class="nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M2 3.5L5 6.5L8 3.5" />
-                </svg>
-              </button>
-              <div class="dropdown" role="menu">
-                {item.children.map((child) => (
-                  <a
-                    href={child.href}
-                    class={`dropdown-link${child.external ? ' external' : ''}`}
-                    role="menuitem"
-                    target={child.external ? '_blank' : undefined}
-                    rel={child.external ? 'noopener noreferrer' : undefined}
-                  >
-                    {child.label}
-                  </a>
+    <nav class="nav__links" aria-label={t('Primary navigation')}>
+      {navigation.map((item, idx) => {
+        const cols = columnsOf(item);
+        return (
+          <div class="nav__item">
+            <a class="nav__link" href={item.href} aria-current={idx === current ? 'page' : undefined}>
+              {item.label}
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                {cols.map((g) => (
+                  <div class={`menu-col ${spanFor(cols.length)}`}>
+                    {g.title ? <p class="t-label">{g.title}</p> : <p class="t-label" aria-hidden="true">&nbsp;</p>}
+                    {g.links.map((l) => (
+                      <a
+                        href={l.href}
+                        target={l.external ? '_blank' : undefined}
+                        rel={l.external ? 'noopener noreferrer' : undefined}
+                        aria-current={isHere(l) && normPath === l.href ? 'page' : undefined}
+                      >{l.label}</a>
+                    ))}
+                  </div>
                 ))}
               </div>
-            </>
-          ) : (
-            <a href={item.href} class={`nav-trigger${currentPath === item.href ? ' active' : ''}`}>{item.label}</a>
-          )}
-        </div>
-      ))}
+            </div>
+          </div>
+        );
+      })}
     </nav>
-
-    <!-- Right -->
-    <div class="header-right">
-      <a href={lang === 'en' ? '/contact' : `/${lang}/contact`} class="btn btn-primary">{t('Contact')}</a>
+    <div class="nav__actions">
       <LanguagePicker />
       <ThemeToggle lang={lang} />
-      <button class="menu-toggle" aria-label={t('Open menu')} id="menu-toggle" type="button">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn--primary" href={href('/collaboration/submit')}>{t('Submit a proposal')}</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label={t('Open menu')}>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+    </button>
   </div>
 </header>
-
-<!-- Mobile Nav Overlay -->
-<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label={t('Navigation menu')}>
-  <div class="mobile-nav-header">
-    <a href={lang === 'en' ? '/' : `/${lang}`} class="site-logo" data-no-translate>
-      <OriginalResearchLogo />
-    </a>
-    <button class="mobile-close" id="mobile-close" aria-label={t('Close menu')} type="button">&#x2715;</button>
-  </div>
-
-  {navigation.map((item, idx) => (
-    <div class="mobile-nav-item">
-      {item.children || item.groups ? (
-        <>
-          <button class="mobile-nav-trigger" data-target={`msub-${idx}`} type="button">
-            {item.label}
-            <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M2 3.5L5 6.5L8 3.5" />
-            </svg>
-          </button>
-          <div class="mobile-sub" id={`msub-${idx}`}>
-            {item.children?.map((child) => (
-              <a href={child.href} target={child.external ? '_blank' : undefined} rel={child.external ? 'noopener noreferrer' : undefined}>
-                {child.label}
-              </a>
-            ))}
-            {item.groups?.flatMap((g) => g.links).map((link) => (
-              <a href={link.href}>{link.label}</a>
-            ))}
-          </div>
-        </>
-      ) : (
-        <a href={item.href} class="mobile-nav-trigger" style="display:block;text-align:left;">{item.label}</a>
-      )}
-    </div>
-  ))}
-
-  <div style="margin-top:24px;display:flex;flex-direction:column;gap:12px;">
-    <a href={lang === 'en' ? '/contact' : `/${lang}/contact`} class="btn btn-primary" style="width:100%;justify-content:center;">{t('Contact')}</a>
-    <LanguagePicker variant="inline" />
-  </div>
-</div>

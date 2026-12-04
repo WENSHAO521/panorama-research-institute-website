@@ -19,10 +19,6 @@ export interface NavItem {
 
 export const navigation: NavItem[] = [
   {
-    label: "Home",
-    href: "/",
-  },
-  {
     label: "Institute",
     href: "/about",
     mega: true,
@@ -117,6 +113,14 @@ export const navigation: NavItem[] = [
         ],
       },
       {
+        title: "Sponsorship",
+        links: [
+          { label: "Overview",                   href: "/sponsorship" },
+          { label: "Sponsored Journal Articles", href: "/sponsorship/journal-articles" },
+          { label: "Sponsored Books",            href: "/sponsorship/books" },
+        ],
+      },
+      {
         title: "Guidelines & Citation",
         links: [
           { label: "Guidelines and Standards", href: "/publications/guidelines" },
@@ -137,15 +141,6 @@ export const navigation: NavItem[] = [
           { label: "Policy Brief Template",         href: "/resources/policy-brief-template" },
         ],
       },
-    ],
-  },
-  {
-    label: "Sponsorship",
-    href: "/sponsorship",
-    children: [
-      { label: "Overview",                   href: "/sponsorship" },
-      { label: "Sponsored Journal Articles", href: "/sponsorship/journal-articles" },
-      { label: "Sponsored Books",            href: "/sponsorship/books" },
     ],
   },
   {

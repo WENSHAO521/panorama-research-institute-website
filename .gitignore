@@ -33,3 +33,10 @@ pnpm-debug.log*
 # charter PDF generation and Python syntax checks
 .charter-preview/
 __pycache__/
+
+# taste-skill check output (keep waivers and deal history)
+.taste-skill/chrome-*/
+.taste-skill/shots/
+.taste-skill/gate/
+.taste-skill/build.done.json
+.taste-skill/gate.json

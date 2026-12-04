@@ -11,6 +11,8 @@ interface Props {
   description?: string;
   ogImage?: string;
   lang?: Lang;
+  /** The home page: sections are whole screens (taste-skill system). Inner pages flow as documents. */
+  home?: boolean;
 }
 
 const {
@@ -18,9 +20,11 @@ const {
   description = 'Panorama Research Institute is a research institute established by Panorama Scholarly Group, with its own academic governance and institutional identity.',
   ogImage,
   lang = (Astro.currentLocale as Lang) ?? 'en',
+  home = false,
 } = Astro.props;
 
 const siteOrigin = Astro.site ?? new URL('https://research.panorama-sg.com');
+const shareImage = ogImage ?? new URL('/assets/img/share.jpg', siteOrigin).href;
 const basePath = getBasePath(Astro.url.pathname);
 const canonicalURL = new URL(getLocalizedPath(lang, Astro.url.pathname), siteOrigin);
 const brandName = translate(lang, 'Panorama Research Institute');
@@ -57,11 +61,22 @@ const organizationJsonLd = {
 ---
 
 <!doctype html>
-<html lang={lang === 'zh-cn' ? 'zh-CN' : lang === 'zh-tw' ? 'zh-TW' : 'en'} data-theme="light">
+<html
+  lang={lang === 'zh-cn' ? 'zh-CN' : lang === 'zh-tw' ? 'zh-TW' : 'en'}
+  data-theme="light"
+  data-type="service"
+  data-radius="soft"
+  data-buttons="solid"
+  data-motion
+  data-page={home ? 'home' : 'doc'}
+>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="service" />
+    <meta name="theme-color" content="#f6f2ea" />
 
     <script is:inline>
       try {
@@ -79,7 +94,8 @@ const organizationJsonLd = {
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:type"        content="website" />
     <meta property="og:url"         content={canonicalURL} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:image"       content={shareImage} />
+    <meta name="twitter:card"       content="summary_large_image" />
 
     <link rel="alternate" hreflang="en" href={new URL(getLocalizedPath('en', basePath), siteOrigin)} />
     <link rel="alternate" hreflang="zh-CN" href={new URL(getLocalizedPath('zh-cn', basePath), siteOrigin)} />
@@ -95,72 +111,37 @@ const organizationJsonLd = {
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <!-- taste-skill system (copied into public/assets): tokens, grid, nav, footer, buttons, motion.
+         global.css (bundled by Astro, after these) maps the PRI palette onto it. -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    {home && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
+    {home && <link rel="modulepreload" href="/assets/moments/moments.js" />}
+    {home && <link rel="modulepreload" href="/assets/moments/lib.js" />}
+    {home && <link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js" />}
   </head>
   <body>
     <Header lang={lang} />
-    <main id="main-content">
+    <main id="top">
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} home={home} />
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    {home && <script is:inline type="module" src="/assets/layout/layout.js"></script>}
     <script>
-      function closeMobileNav() {
-        const mobileNav = document.getElementById('mobile-nav');
-        mobileNav?.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
+      // The theme toggle in the header; the nav sheet, menus and Escape are system.js's.
       document.addEventListener('click', (event) => {
         const target = event.target;
-        if (!(target instanceof Element)) return;
-
-        if (target.closest('[data-theme-toggle]')) {
-          const root = document.documentElement;
-          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', next);
-          try { localStorage.setItem('pri-theme', next); } catch (e) {}
-          return;
-        }
-
-        const menuToggle = target.closest('#menu-toggle');
-        if (menuToggle) {
-          const mobileNav = document.getElementById('mobile-nav');
-          mobileNav?.classList.add('open');
-          document.body.style.overflow = 'hidden';
-          return;
-        }
-
-        const mobileClose = target.closest('#mobile-close');
-        if (mobileClose) {
-          closeMobileNav();
-          return;
-        }
-
-        const mobileTrigger = target.closest('.mobile-nav-trigger[data-target]');
-        if (mobileTrigger) {
-          const targetId = mobileTrigger.getAttribute('data-target');
-          if (targetId) document.getElementById(targetId)?.classList.toggle('open');
-          return;
-        }
-
-        const dropdownTrigger = target.closest('.nav-trigger[aria-haspopup]');
-        if (dropdownTrigger) {
-          dropdownTrigger.setAttribute('aria-expanded', String(dropdownTrigger.getAttribute('aria-expanded') !== 'true'));
-          return;
-        }
-      });
-
-      document.addEventListener('focusout', (event) => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-        const navItem = target.closest('.nav-item');
-        const relatedTarget = event.relatedTarget instanceof Node ? event.relatedTarget : null;
-        if (!navItem || (relatedTarget && navItem.contains(relatedTarget))) return;
-        navItem.querySelector('.nav-trigger')?.setAttribute('aria-expanded', 'false');
-      });
-
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMobileNav();
+        if (!(target instanceof Element) || !target.closest('[data-theme-toggle]')) return;
+        const root = document.documentElement;
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('pri-theme', next); } catch (e) {}
       });
     </script>
   </body>

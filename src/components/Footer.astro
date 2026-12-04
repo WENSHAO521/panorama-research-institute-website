@@ -1,5 +1,7 @@
 ---
-import Logo from './Logo.astro';
+// footer.closing (taste-skill footer-columns). On the home page row 1 is the close (close-photo:
+// the main action beside a photograph); every page has row 2: the Institute block, four link
+// columns in nav order, and the legal row with the RSS, Facebook and X links and the photo credits.
 import RorLogo from './RorLogo.astro';
 import { site } from '../data/site';
 import { translate } from '../i18n/dictionary';
@@ -7,117 +9,127 @@ import type { Lang } from '../i18n/utils';
 
 interface Props {
   lang?: Lang;
+  home?: boolean;
 }
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', home = false } = Astro.props;
 const t = (key: string) => translate(lang, key);
 const year = new Date().getFullYear();
 const href = (path: string) => (lang === 'en' ? path : `/${lang}${path}`);
+
+const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+  {
+    title: t('Institute'),
+    links: [
+      { label: t('Overview'), href: href('/about') },
+      { label: t('Mission & Vision'), href: href('/about/mission-vision') },
+      { label: t('Institute Framework'), href: href('/framework') },
+      { label: t('Charter'), href: href('/charter') },
+      { label: t('Research Ethics Policy'), href: href('/governance/research-ethics') },
+      { label: t('Contact'), href: href('/contact') },
+    ],
+  },
+  {
+    title: t('Research'),
+    links: [
+      { label: t('Research Areas'), href: href('/research-areas') },
+      { label: t('Research Centers'), href: href('/research-centers') },
+      { label: t('Research Projects'), href: href('/projects') },
+      { label: t('Publications'), href: href('/publications') },
+      { label: t('Events & Calls'), href: href('/events') },
+      { label: t('People'), href: href('/people') },
+    ],
+  },
+  {
+    title: t('Get Involved'),
+    links: [
+      { label: t('Research Fellow Application'), href: href('/collaboration/research-fellow-application') },
+      { label: t('Visiting Scholar Application'), href: href('/collaboration/visiting-scholar-application') },
+      { label: t('Undergraduate Intern Application'), href: href('/collaboration/undergraduate-research-intern-application') },
+      { label: t('Membership Program'), href: href('/collaboration/membership') },
+      { label: t('Institutional Cooperation'), href: href('/collaboration/institutional-cooperation') },
+    ],
+  },
+  {
+    title: t('Panorama Platforms'),
+    links: [
+      { label: t('Panorama Scholarly Group'), href: 'https://www.panorama-sg.com', external: true },
+      { label: t('Panorama Journals'), href: 'https://journals.panorama-sg.com', external: true },
+      { label: t('Panorama Books'), href: 'https://books.panorama-sg.com', external: true },
+      { label: t('POSI Database'), href: 'https://posi.panorama-sg.com', external: true },
+      { label: t('Scholar Profiles'), href: 'https://profiles.panorama-sg.com', external: true },
+    ],
+  },
+];
 ---
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <!-- Brand -->
-      <div class="footer-logo-area">
-        <a href={href('/')} class="footer-logo-link" aria-label="Panorama Research Institute" data-no-translate>
-          <Logo variant="light" size="sm" />
-        </a>
-        <div class="footer-brand-copy">
-          <div class="footer-site-name">{t('Panorama Research Institute')}</div>
-          <div class="footer-sub-name">{t('A Research Institute Established by Panorama Scholarly Group')}</div>
-          <address class="footer-address" data-no-translate>
-            {site.address.lines.map((line) => <span>{line}</span>)}
-            <span>{site.address.city}</span>
-          </address>
-          <div style="margin-top:12px;">
-            <a href="mailto:research@panorama-sg.com" class="footer-link" style="font-size:13px;">research@panorama-sg.com</a>
+<footer class={`footer closing site-footer${home ? ' g2' : ' closing--links'}`} id="contact" aria-labelledby={home ? 'close-h' : undefined}>
+  <div class="wrap">
+    {home && (
+      <div class="closing__cta close--photo">
+        <div class="section-head--split">
+          <div>
+            <h2 id="close-h">{t('Propose a project to the Institute')}</h2>
+            <p class="t-lead">{t('Research projects, edited volumes, special issues and events each have their own form.')}</p>
           </div>
-          <div class="footer-parent">
-            <span>{t('Parent Organization')}</span>
-            <a href={site.parentUrl} class="footer-link" target="_blank" rel="noopener" style="display:inline;">{t('Panorama Scholarly Group')}</a>
-            <RorLogo href={site.parentRor} label={`${t('Panorama Scholarly Group')} – ROR ID`} size={12} />
-          </div>
-          {site.ror && (
-            <div class="footer-parent">
-              <span>{t('Panorama Research Institute')}</span>
-              <RorLogo href={site.ror} label={`${t('Panorama Research Institute')} – ROR ID`} size={12} />
-            </div>
-          )}
+          <a class="btn btn--primary" href={href('/collaboration/submit')}>{t('Submit a proposal')}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+        </div>
+        <div class="close__media">
+          <img
+            src="/assets/img/photo-f84483269.webp"
+            srcset="/assets/img/photo-f84483269-500.webp 500w, /assets/img/photo-f84483269-960.webp 960w, /assets/img/photo-f84483269.webp 1280w"
+            sizes="(max-width: 1023px) 100vw, 1280px"
+            width="1280" height="962"
+            alt={t('A long aisle between tall steel bookshelves under a skylight')}
+            loading="lazy" decoding="async" style="--pos: 50% 55%"
+            data-source="stand-in" data-subject="library stacks"
+          />
         </div>
       </div>
-
-      <!-- Institute -->
-      <div>
-        <div class="footer-col-title">{t('Institute')}</div>
-        <a href={href('/about')} class="footer-link">{t('Overview')}</a>
-        <a href={href('/about/mission-vision')} class="footer-link">{t('Mission & Vision')}</a>
-        <a href={href('/framework')} class="footer-link">{t('Institute Framework')}</a>
-        <a href={href('/framework/organizational-structure')} class="footer-link">{t('Organizational Structure')}</a>
-        <a href={href('/contact')} class="footer-link">{t('Contact')}</a>
+    )}
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4 footer__brand">
+          <a class="nav__logo footer__logo" href={lang === 'en' ? '/' : `/${lang}`} aria-label="Panorama Research Institute" data-no-translate>
+            <img src="/research-institute-logo.svg" alt="" class="research-logo-img brand-logo-on-light" decoding="async" />
+            <img src="/brand/logo-reversed.svg" alt="" aria-hidden="true" class="research-logo-img brand-logo-reversed" decoding="async" />
+          </a>
+          <p class="footer__lede">{t('A research institute of Panorama Scholarly Group, in Hong Kong since 2026.')}</p>
+          <address class="footer__contact" data-no-translate>
+            {site.address.lines.map((line) => <span>{line}</span>)}
+            <span>{site.address.city}</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </address>
+          <p class="footer__parent">
+            <span>{t('Parent Organization')}</span>
+            <a href={site.parentUrl} target="_blank" rel="noopener">{t('Panorama Scholarly Group')}</a>
+            <RorLogo href={site.parentRor} label={`${t('Panorama Scholarly Group')} – ROR ID`} size={12} />
+          </p>
+        </div>
+        {columns.map((col) => (
+          <div class="span-2 footer__col">
+            <h3>{col.title}</h3>
+            <ul>
+              {col.links.map((l) => (
+                <li><a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener' : undefined}>{l.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-
-      <!-- Governance -->
-      <div>
-        <div class="footer-col-title">{t('Governance')}</div>
-        <a href={href('/charter')} class="footer-link">{t('Charter')}</a>
-        <a href={href('/governance/research-ethics')} class="footer-link">{t('Research Ethics Policy')}</a>
-        <a href={href('/governance/conflict-of-interest')} class="footer-link">{t('Conflict of Interest')}</a>
-        <a href={href('/governance/publication-report-policy')} class="footer-link">{t('Publication and Reporting Policy')}</a>
-        <a href={href('/governance/academic-independence')} class="footer-link">{t('Academic Independence')}</a>
-      </div>
-
-      <!-- Research -->
-      <div>
-        <div class="footer-col-title">{t('Research')}</div>
-        <a href={href('/research-centers')} class="footer-link">{t('Research Centers')}</a>
-        <a href={href('/projects')} class="footer-link">{t('Research Projects')}</a>
-        <a href={href('/publications')} class="footer-link">{t('Publications')}</a>
-        <a href={href('/events')} class="footer-link">{t('Events & Calls')}</a>
-        <a href={href('/people')} class="footer-link">{t('People')}</a>
-      </div>
-
-      <!-- Get Involved -->
-      <div>
-        <div class="footer-col-title">{t('Get Involved')}</div>
-        <a href={href('/collaboration/research-fellow-application')} class="footer-link">{t('Research Fellow Application')}</a>
-        <a href={href('/collaboration/visiting-scholar-application')} class="footer-link">{t('Visiting Scholar Application')}</a>
-        <a href={href('/collaboration/undergraduate-research-intern-application')} class="footer-link">{t('Undergraduate Intern Application')}</a>
-        <a href={href('/collaboration/membership')} class="footer-link">{t('Membership Program')}</a>
-        <a href={href('/collaboration/institutional-cooperation')} class="footer-link">{t('Institutional Cooperation')}</a>
-      </div>
-
-      <!-- Platforms -->
-      <div>
-        <div class="footer-col-title">{t('Panorama Platforms')}</div>
-        <a href="https://www.panorama-sg.com" class="footer-link" target="_blank" rel="noopener">{t('Panorama Scholarly Group')}</a>
-        <a href="https://journals.panorama-sg.com" class="footer-link" target="_blank" rel="noopener">{t('Panorama Journals')}</a>
-        <a href="https://books.panorama-sg.com" class="footer-link" target="_blank" rel="noopener">{t('Panorama Books')}</a>
-        <a href="https://posi.panorama-sg.com" class="footer-link" target="_blank" rel="noopener">{t('POSI Database')}</a>
-        <a href="https://profiles.panorama-sg.com" class="footer-link" target="_blank" rel="noopener">{t('Scholar Profiles')}</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>{t('© {year} Panorama Scholarly Group. All rights reserved.').replace('{year}', String(year))}</span>
-      <div class="footer-bottom-end">
-      <span>
-        <a href={href('/charter')} class="footer-link" style="display:inline;">{t('Charter')}</a>
-        &nbsp;&middot;&nbsp;
-        <a href={href('/governance/research-ethics')} class="footer-link" style="display:inline;">{t('Research Ethics Policy')}</a>
-        &nbsp;&middot;&nbsp;
-        <a href={href('/contact')} class="footer-link" style="display:inline;">{t('Contact')}</a>
-      </span>
-      <div class="footer-social">
-        <a href={href('/announcements/feed.xml')} type="application/rss+xml" class="footer-social-link" title="RSS" aria-label={t('RSS feed of announcements')}>
-          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#f26522"></rect><circle cx="4.4" cy="11.6" r="1.5" fill="#fff"></circle><path d="M3 7.2a5.8 5.8 0 0 1 5.8 5.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path><path d="M3 3.6a9.4 9.4 0 0 1 9.4 9.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
-        </a>
-        <a href={site.social.facebook} class="footer-social-link" target="_blank" rel="noopener noreferrer me" title="Facebook" aria-label="Facebook">
-          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#1877f2"></rect><path d="M10.9 16v-5.8h1.95l.3-2.27H10.9V6.48c0-.66.18-1.1 1.12-1.1h1.2V3.35a16 16 0 0 0-1.75-.09c-1.73 0-2.92 1.06-2.92 3v1.67H6.6v2.27h1.95V16Z" fill="#fff"></path></svg>
-        </a>
-        <a href={site.social.x} class="footer-social-link" target="_blank" rel="noopener noreferrer me" title="X (Twitter)" aria-label="X (Twitter)">
-          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#fff"></rect><path d="M10.53 3.5h1.66L8.56 7.65l4.27 5.65H9.49L6.87 9.87 3.87 13.3H2.21l3.88-4.44L2 3.5h3.42l2.37 3.13Zm-.58 8.8h.92L4.93 4.44h-.99Z" fill="#000"></path></svg>
-        </a>
-      </div>
+      <div class="footer__legal">
+        <span>{t('© {year} Panorama Scholarly Group. All rights reserved.').replace('{year}', String(year))}</span>
+        <div class="socials">
+          <a href={href('/announcements/feed.xml')} type="application/rss+xml" title="RSS" aria-label={t('RSS feed of announcements')}>
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#f26522"></rect><circle cx="4.4" cy="11.6" r="1.5" fill="#fff"></circle><path d="M3 7.2a5.8 5.8 0 0 1 5.8 5.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path><path d="M3 3.6a9.4 9.4 0 0 1 9.4 9.4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"></path></svg>
+          </a>
+          <a href={site.social.facebook} target="_blank" rel="noopener noreferrer me" title="Facebook" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#1877f2"></rect><path d="M10.9 16v-5.8h1.95l.3-2.27H10.9V6.48c0-.66.18-1.1 1.12-1.1h1.2V3.35a16 16 0 0 0-1.75-.09c-1.73 0-2.92 1.06-2.92 3v1.67H6.6v2.27h1.95V16Z" fill="#fff"></path></svg>
+          </a>
+          <a href={site.social.x} target="_blank" rel="noopener noreferrer me" title="X (Twitter)" aria-label="X (Twitter)">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3.5" fill="#000"></rect><path d="M10.53 3.5h1.66L8.56 7.65l4.27 5.65H9.49L6.87 9.87 3.87 13.3H2.21l3.88-4.44L2 3.5h3.42l2.37 3.13Zm-.58 8.8h.92L4.93 4.44h-.99Z" fill="#fff"></path></svg>
+          </a>
+        </div>
+        <a class="credits" href={href('/credits')}>{t('Photographs via Wikimedia Commons')}</a>
       </div>
     </div>
   </div>

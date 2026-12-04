@@ -1,0 +1,32 @@
+---
+// The photo credits list: every photograph on the site is a licensed stand-in from Wikimedia Commons.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import credits from '../data/photoCredits.json';
+import type { Lang } from '../i18n/utils';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = {
+  en: { title: 'Photo credits', desc: 'The photographs on this site come from Wikimedia Commons under the licences listed here.', by: 'Photograph by', file: 'File page' },
+  'zh-cn': { title: '图片来源', desc: '本站照片来自维基共享资源（Wikimedia Commons），按下列许可使用。', by: '摄影', file: '文件页面' },
+  'zh-tw': { title: '圖片來源', desc: '本站照片來自維基共享資源（Wikimedia Commons），依下列授權使用。', by: '攝影', file: '檔案頁面' },
+}[lang];
+---
+
+<BaseLayout title={t.title} description={t.desc} lang={lang}>
+  <PageHero title={t.title} description={t.desc} breadcrumbs={[{ label: t.title }]} />
+  <section class="section">
+    <div class="container">
+      <ul class="rows credits-list">
+        {credits.photos.map((p) => (
+          <li>
+            <span class="rows__name">{t.by} {p.by}</span>
+            <span class="rows__value"><a class="link" href={p.licenceUrl ?? p.page} target="_blank" rel="noopener">{p.licence}</a></span>
+            <p><a href={p.page} target="_blank" rel="noopener">{t.file}: {decodeURIComponent(p.page.split('File:')[1] ?? p.page).replace(/_/g, ' ')}</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

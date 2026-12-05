@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/inner.css';
 import PageHero from '../../components/PageHero.astro';
 
 const variants = [
@@ -18,12 +19,12 @@ const variants = [
     breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: "Logo Usage Guidelines" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="lg lg--notice">
     <div class="container">
-      <div style="max-width:860px;">
-        <div class="statement-box" style="margin-bottom:48px;">
-          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:10px;">Usage Notice</div>
-          <p style="font-size:16px;line-height:1.8;color:var(--text-secondary);margin:0;">
+      <div>
+        <div class="lg-notice">
+          <div class="lg-notice__k">Usage Notice</div>
+          <p class="lg-notice__p">
             Panorama Research Institute's name and logo may only be used in connection with work that has been formally authorized by the Institute. Unauthorized use of the Institute's name or logo — including in publications, events, websites, or communications — is prohibited without explicit written permission.
           </p>
         </div>
@@ -31,11 +32,11 @@ const variants = [
     </div>
   </section>
 
-  <section class="section-compact logo-system" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
+  <section class="lg lg--system">
     <div class="container">
-      <div class="section-label">Visual Identity</div>
-      <h2 style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:10px;font-weight:400;">The Logo System</h2>
-      <p style="font-size:15.5px;color:var(--text-secondary);max-width:640px;margin-bottom:36px;">
+      <div class="lg-kick">Visual Identity</div>
+      <h2 class="lg-h2">The Logo System</h2>
+      <p class="lg-lead">
         Six official variants cover the Institute's standard use cases. Always use the version matched to its intended background — never recreate, recolour, or approximate the mark.
       </p>
 
@@ -56,17 +57,17 @@ const variants = [
     </div>
   </section>
 
-  <section class="section-compact logo-specs" style="background:var(--bg-soft);border-top:1px solid var(--border-light);">
+  <section class="lg lg--specs">
     <div class="container">
       <div class="specs-grid">
         <div>
-          <div class="section-label">Construction</div>
-          <h3 style="font-family:var(--font-serif);font-size:20px;color:var(--text-main);margin-bottom:14px;font-weight:400;">Clear Space & Minimum Size</h3>
+          <div class="lg-kick">Construction</div>
+          <h3 class="lg-h3">Clear Space & Minimum Size</h3>
           <div class="clearspace-demo">
             <img src="/research-institute-logo.svg" alt="Panorama Research Institute logo with clear space guide" />
           </div>
-          <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-top:16px;">
-            Maintain clear space equal to the cap-height of the letter "P" in PANORAMA (marked <span style="color:var(--text-main);">x</span> above) on all four sides. No text, imagery, or other marks may enter this zone.
+          <p class="lg-note">
+            Maintain clear space equal to the cap-height of the letter "P" in PANORAMA (marked <span class="lg-x">x</span> above) on all four sides. No text, imagery, or other marks may enter this zone.
           </p>
           <div class="size-row">
             <div class="size-item"><img src="/research-institute-logo.svg" style="height:24px;" alt="Minimum digital size" /><span>24px min. — digital</span></div>
@@ -76,8 +77,8 @@ const variants = [
         </div>
 
         <div>
-          <div class="section-label">Correct vs. Incorrect</div>
-          <h3 style="font-family:var(--font-serif);font-size:20px;color:var(--text-main);margin-bottom:14px;font-weight:400;">Do &amp; Don't</h3>
+          <div class="lg-kick">Correct vs. Incorrect</div>
+          <h3 class="lg-h3">Do &amp; Don't</h3>
           <div class="dodont-grid">
             <div class="dodont-cell dodont-ok">
               <div class="dodont-frame"><img src="/research-institute-logo.svg" alt="Correct usage" /></div>
@@ -91,7 +92,7 @@ const variants = [
               <div class="dodont-frame"><img src="/research-institute-logo.svg" style="filter:sepia(1) saturate(6) hue-rotate(-30deg);" alt="Incorrect: recoloured" /></div>
               <span class="dodont-tag dodont-tag-bad">&#10005; Never use off-brand colors</span>
             </div>
-            <div class="dodont-cell dodont-bad" style="background:var(--bg-soft);">
+            <div class="dodont-cell dodont-bad dodont-light">
               <div class="dodont-frame"><img src="/brand/logo-mono-white.svg" alt="Incorrect: low contrast" /></div>
               <span class="dodont-tag dodont-tag-bad">&#10005; Never place white version on a light background</span>
             </div>
@@ -101,10 +102,10 @@ const variants = [
     </div>
   </section>
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="lg lg--rules">
     <div class="container">
-      <div style="max-width:860px;">
-        <div style="display:flex;flex-direction:column;gap:48px;">
+      <div>
+        <div class="lg-rules">
           {[
             {
               title: "Permitted Uses",
@@ -149,30 +150,26 @@ const variants = [
                 "Do not use the logo at reduced opacity, in outline only, stretched, rotated, or in non-brand colors",
               ],
             },
-          ].map((section) => (
-            <div style="padding-bottom:48px;border-bottom:1px solid var(--border-light);">
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:12px;font-weight:400;">{section.title}</h2>
-              <p style="font-size:15px;color:var(--text-secondary);margin-bottom:16px;">{section.content}</p>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                {section.items.map((item) => (
-                  <div style="display:flex;gap:10px;font-size:14.5px;color:var(--text-secondary);padding:8px 0;border-bottom:1px solid var(--bg-main);">
-                    <span style="color:var(--text-muted);flex-shrink:0;">&#8212;</span>{item}
-                  </div>
-                ))}
+          ].map((section, i) => (
+            <div class={`ct-block lg-rule lg-rule--${i}`}>
+              <h2 class="ct-h2">{section.title}</h2>
+              <div class="ct-body">
+                <p class="ct-p">{section.content}</p>
+                <ol class="lg-list">{section.items.map((item) => <li>{item}</li>)}</ol>
               </div>
             </div>
           ))}
         </div>
 
-        <div style="margin-top:8px;">
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:14px;font-weight:400;">Request Logo Files or Permission</h2>
-          <p style="font-size:15.5px;color:var(--text-secondary);line-height:1.7;margin-bottom:24px;">
-            To request the Institute's logo files or to seek permission for a specific use not covered by these guidelines, contact the Institute Office at <span style="color:var(--accent-steel);">office@panorama-sg.com</span>. Please describe the intended use, the context, and the estimated reach or distribution.
+        <div class="lg-request">
+          <h2 class="lg-request__h">Request Logo Files or Permission</h2>
+          <p class="lg-request__p">
+            To request the Institute's logo files or to seek permission for a specific use not covered by these guidelines, contact the Institute Office at <span class="lg-mail">office@panorama-sg.com</span>. Please describe the intended use, the context, and the estimated reach or distribution.
           </p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div class="lg-request__actions">
             <a href="/collaboration/submit" class="btn btn-primary">Request Permission</a>
-            <a href="/governance/name-logo-usage" class="btn btn-secondary">Governance Policy</a>
-            <a href="/resources" class="btn btn-secondary">All Resources</a>
+            <a href="/governance/name-logo-usage" class="btn pi-btn-ghost">Governance Policy</a>
+            <a href="/resources" class="btn pi-btn-ghost">All Resources</a>
           </div>
         </div>
       </div>
@@ -180,103 +177,3 @@ const variants = [
   </section>
 </BaseLayout>
 
-<style>
-  .variant-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .variant-card {
-    border: 1px solid var(--border-light);
-    background: var(--bg-white);
-  }
-  .variant-swatch {
-    height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .variant-swatch-light { background: var(--pri-palette-shironeri); }
-  .variant-swatch-dark  { background: var(--pri-palette-fukai-ai); }
-  .variant-img-wide   { width: 100%; max-width: 220px; height: auto; }
-  .variant-img-square { height: 72px; width: auto; }
-  .variant-meta {
-    padding: 16px 18px 20px;
-    border-top: 1px solid var(--border-light);
-  }
-  .variant-name {
-    font-family: var(--font-serif);
-    font-size: 16px;
-    color: var(--text-main);
-    margin-bottom: 6px;
-  }
-  .variant-use {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 12px;
-  }
-  .variant-download {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent-steel);
-  }
-  .variant-download:hover { text-decoration: underline; }
-
-  .specs-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-  }
-
-  .clearspace-demo {
-    border: 1px dashed var(--border-dark);
-    padding: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg-white);
-  }
-  .clearspace-demo img { width: 100%; max-width: 260px; height: auto; }
-
-  .size-row {
-    display: flex;
-    gap: 28px;
-    align-items: flex-end;
-    margin-top: 20px;
-    flex-wrap: wrap;
-  }
-  .size-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .size-item span { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
-
-  .dodont-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .dodont-cell { border: 1px solid var(--border-light); background: var(--bg-white); padding: 14px; }
-  .dodont-ok   { border-color: var(--success); }
-  .dodont-frame {
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .dodont-frame img { max-width: 85%; height: auto; }
-  .dodont-tag { display: block; margin-top: 10px; font-size: 12px; line-height: 1.5; }
-  .dodont-tag-ok  { color: var(--success); }
-  .dodont-tag-bad { color: var(--danger); }
-
-  @media (max-width: 900px) {
-    .variant-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 860px) {
-    .specs-grid { grid-template-columns: 1fr; gap: 40px; }
-  }
-  @media (max-width: 560px) {
-    .variant-grid { grid-template-columns: 1fr; }
-    .dodont-grid { grid-template-columns: 1fr; }
-  }
-</style>

@@ -17,7 +17,7 @@ interface Props {
   note?: string;
   filterAll?: string;       // label of the "all" chip; filters appear when rows carry tags
   aboutTitle?: string;
-  cta?: { title: string; facts?: { label: string; value: string }[]; label: string; href: string };
+  cta?: { title: string; text?: string; facts?: { label: string; value: string }[]; label: string; href: string };
 }
 const { listTitle, count, columns, cols = '56px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr)', rows, empty, note, filterAll, aboutTitle, cta } = Astro.props;
 const tags = [...new Set(rows.map((r) => r.tag).filter(Boolean))] as string[];
@@ -65,6 +65,7 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
     {cta && (
       <aside class="ls-cta">
         <p class="ls-cta__title">{cta.title}</p>
+        {cta.text && <p class="ls-cta__text">{cta.text}</p>}
         {cta.facts && (
           <dl>
             {cta.facts.map((f) => <div><dt>{f.label}</dt><dd>{isMail(f.value) ? <a href={`mailto:${f.value.trim()}`}>{f.value}</a> : f.value}</dd></div>)}

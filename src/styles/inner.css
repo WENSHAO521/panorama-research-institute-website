@@ -219,3 +219,10 @@ html[data-page="doc"] main .ls-about h3 { margin: 24px 0 8px !important; font: 7
   .ls-about { padding: 20px; }
   .ls-cta { padding: 20px; }
 }
+.ls-cta__text { margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: var(--p-inv-muted) !important; }
+.ls-defs { margin-top: 8px; border-top: 1px solid var(--pri-border); }
+.ls-defs > div { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--pri-border); font-size: 15px; line-height: 1.65; }
+.ls-defs strong { font-weight: 600; }
+.ls-about h3 + div > div strong { font-weight: 600; }
+.ls-text a { color: var(--p-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--p-accent); text-underline-offset: 3px; }
+@media (max-width: 639px) { .ls-defs > div { grid-template-columns: 1fr; gap: 4px; } }

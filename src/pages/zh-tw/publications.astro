@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import { journalArticles } from '../../data/journalArticles';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
 
 const categories = ["全部", "研究報告", "工作論文", "政策簡報", "主編文集", "年度報告", "期刊論文"];
 
 const publications: { type: string; title: string; team: string; year: string; status: string }[] = [];
 import JournalArticleList from '../../components/JournalArticleList.astro';
+const pubSlugs = ['research-reports', 'working-papers', 'policy-briefs', 'edited-volumes', 'annual-reports', 'journal-articles'];
+const lead = journalArticles.filter((a) => a.instituteAuthors)[0] ?? journalArticles[0];
 ---
 
 <BaseLayout
@@ -18,20 +22,19 @@ import JournalArticleList from '../../components/JournalArticleList.astro';
     breadcrumbs={[{ label: "出版成果" }]}
   />
 
-  <!-- Category Filter -->
-  {publications.length > 0 && (
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div class="pub-filter" style="display:flex;gap:8px;flex-wrap:wrap;">
-        {categories.map((c, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button" data-cat={c}>{c}</button>
-        ))}
-      </div>
-    </div>
-  </section>
-  )}
-
-  <!-- Publications List -->
+  <SectionIndex
+    feature={{ kicker: "研究院成員最新論文", meta: `${lead.journal}, ${lead.volume}, ${lead.year}`, title: lead.title, text: lead.authors, href: lead.url, linkLabel: "閱讀全文" }}
+    factsTitle="概況"
+    facts={[
+      { label: "成員論文", value: String(journalArticles.filter((a) => a.instituteAuthors).length) },
+      { label: "資助論文", value: String(journalArticles.length), href: "/zh-tw/sponsorship/journal-articles" },
+      { label: "引用指南", value: "如何引用", href: "/zh-tw/publications/citation" },
+    ]}
+    itemsTitle="出版物類別"
+    itemsLead="每類出版物都有專頁，報告、論文和簡報取得 DOI 後會列在那裡。"
+    items={categories.slice(1).map((c, i) => ({ title: typeof c === "string" ? c : c.label, href: `/zh-tw/publications/${pubSlugs[i]}` }))}
+    band={{ title: "出版指南", text: "以研究院名義發布出版成果的標準與程序。", actions: [{ label: "查看指南", href: "/zh-tw/publications/guidelines", primary: true }, { label: "提交提案", href: "/zh-tw/collaboration/research-project-proposal" }] }}
+  >
   <section class="section" style="background:var(--bg-main);">
     <div class="container">
       <JournalArticleList lang="zh-tw" membersOnly />
@@ -62,25 +65,6 @@ import JournalArticleList from '../../components/JournalArticleList.astro';
       ))}
     </div>
   </section>
-
-  <script>
-    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.pub-filter [data-cat]');
-    const items = document.querySelectorAll<HTMLElement>('.publication-item[data-type]');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        filterButtons.forEach((b) => b.classList.remove('tag-active'));
-        btn.classList.add('tag-active');
-        items.forEach((item) => {
-          const show = cat === '全部' || item.dataset.type === cat;
-          item.style.display = show ? '' : 'none';
-        });
-      });
-    });
-  </script>
-
-  <!-- Citation Format -->
   <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div style="max-width:760px;">
@@ -95,20 +79,5 @@ import JournalArticleList from '../../components/JournalArticleList.astro';
       </div>
     </div>
   </section>
-
-  <!-- Publication Guidelines -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">出版指南</h2>
-          <p style="font-size:14.5px;color:var(--text-secondary);">以研究院名義發布出版成果的標準與程序。</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/zh-tw/publications/guidelines" class="btn btn-primary">查看指南</a>
-          <a href="/zh-tw/collaboration/research-project-proposal" class="btn btn-secondary">提交提案</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>

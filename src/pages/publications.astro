@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import { journalArticles } from '../data/journalArticles';
+import SectionIndex from '../components/inner/SectionIndex.astro';
 
 const categories = [
   { label: "All", value: "All" },
@@ -14,6 +16,8 @@ const categories = [
 
 const publications: { type: string; title: string; team: string; year: string; status: string }[] = [];
 import JournalArticleList from '../components/JournalArticleList.astro';
+const pubSlugs = ['research-reports', 'working-papers', 'policy-briefs', 'edited-volumes', 'annual-reports', 'journal-articles'];
+const lead = journalArticles.filter((a) => a.instituteAuthors)[0] ?? journalArticles[0];
 ---
 
 <BaseLayout
@@ -26,20 +30,19 @@ import JournalArticleList from '../components/JournalArticleList.astro';
     breadcrumbs={[{ label: "Publications" }]}
   />
 
-  <!-- Category Filter -->
-  {publications.length > 0 && (
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div class="pub-filter" style="display:flex;gap:8px;flex-wrap:wrap;">
-        {categories.map((c, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button" data-cat={c.value}>{c.label}</button>
-        ))}
-      </div>
-    </div>
-  </section>
-  )}
-
-  <!-- Publications List -->
+  <SectionIndex
+    feature={{ kicker: "Latest by Institute members", meta: `${lead.journal}, ${lead.volume}, ${lead.year}`, title: lead.title, text: lead.authors, href: lead.url, linkLabel: "Read the article" }}
+    factsTitle="At a glance"
+    facts={[
+      { label: "Articles by members", value: String(journalArticles.filter((a) => a.instituteAuthors).length) },
+      { label: "Sponsored articles", value: String(journalArticles.length), href: "/sponsorship/journal-articles" },
+      { label: "Citation guide", value: "How to cite", href: "/publications/citation" },
+    ]}
+    itemsTitle="Publication types"
+    itemsLead="Each type has its own page. Reports, papers and briefs appear there once they have a DOI."
+    items={categories.slice(1).map((c, i) => ({ title: typeof c === "string" ? c : c.label, href: `/publications/${pubSlugs[i]}` }))}
+    band={{ title: "Publication Guidelines", text: "Standards and procedures for publications produced under the Institute's name.", actions: [{ label: "View Guidelines", href: "/publications/guidelines", primary: true }, { label: "Submit a Proposal", href: "/collaboration/research-project-proposal" }] }}
+  >
   <section class="section" style="background:var(--bg-main);">
     <div class="container">
       <JournalArticleList lang="en" membersOnly />
@@ -70,25 +73,6 @@ import JournalArticleList from '../components/JournalArticleList.astro';
       ))}
     </div>
   </section>
-
-  <script>
-    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.pub-filter [data-cat]');
-    const items = document.querySelectorAll<HTMLElement>('.publication-item[data-type]');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.dataset.cat;
-        filterButtons.forEach((b) => b.classList.remove('tag-active'));
-        btn.classList.add('tag-active');
-        items.forEach((item) => {
-          const show = cat === 'All' || item.dataset.type === cat;
-          item.style.display = show ? '' : 'none';
-        });
-      });
-    });
-  </script>
-
-  <!-- Citation Format -->
   <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div style="max-width:760px;">
@@ -103,20 +87,5 @@ import JournalArticleList from '../components/JournalArticleList.astro';
       </div>
     </div>
   </section>
-
-  <!-- Publication Guidelines -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">Publication Guidelines</h2>
-          <p style="font-size:14.5px;color:var(--text-secondary);">Standards and procedures for publications produced under the Institute's name.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/publications/guidelines" class="btn btn-primary">View Guidelines</a>
-          <a href="/collaboration/research-project-proposal" class="btn btn-secondary">Submit a Proposal</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>

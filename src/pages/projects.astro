@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionIndex from '../components/inner/SectionIndex.astro';
 import { getFeaturedProjects } from '../data/site';
 import type { Lang } from '../i18n/utils';
 
@@ -17,7 +18,6 @@ const allProjects = [
   },
 ];
 
-const filters = ["All", "Active", "In Development", "Call for Participation", "Completed"];
 ---
 
 <BaseLayout
@@ -31,41 +31,19 @@ const filters = ["All", "Active", "In Development", "Call for Participation", "C
   />
 
   <!-- Filter Bar -->
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        {filters.map((f, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button">
-            {f}
-          </button>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Project List -->
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);">
-        {allProjects.map((p) => (
-          <div class="project-card" style="border:none;border-radius:0;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-              <span class={`tag ${p.status === 'Active' || p.status === 'Awaiting Launch' ? 'tag-active' : p.status === 'Call for Participation' ? 'tag-steel' : ''}`}>
-                {p.status}
-              </span>
-            </div>
-            <h2 class="project-title">{p.title}</h2>
-            <p class="project-desc">{p.desc}</p>
-            <a href={p.href} style="display:inline-flex;align-items:center;gap:6px;margin-top:24px;font-size:13.5px;font-weight:500;color:var(--accent-steel);font-family:var(--font-sans);">
-              View Project Details
-            </a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Fields Guide -->
+  <SectionIndex
+    feature={{ kicker: "Featured project", meta: allProjects[0].status, title: allProjects[0].title, text: allProjects[0].desc, href: allProjects[0].href, linkLabel: "View the project" }}
+    factsTitle="At a glance"
+    facts={[
+      { label: "Projects listed", value: String(allProjects.length) },
+      { label: "Active", value: String(allProjects.filter((p) => p.status === "Active").length) },
+      { label: "Project archive", value: "Completed projects", href: "/projects/archive" },
+    ]}
+    itemsTitle="All research projects"
+    itemsLead="Each project belongs to a research centre and has its own page with its aims, team and outputs."
+    items={allProjects.map((p) => ({ title: p.title, desc: p.desc, href: p.href, meta: p.status }))}
+    band={{ title: "Have a research project proposal?", text: "The Institute welcomes proposals for new research projects aligned with its research areas.", actions: [{ label: "Submit a Proposal", href: "/collaboration/research-project-proposal", primary: true }] }}
+  >
   <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Project Information</div>
@@ -90,24 +68,5 @@ const filters = ["All", "Active", "In Development", "Call for Participation", "C
       </div>
     </div>
   </section>
-
-  <!-- Submit Proposal CTA -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:8px;">Have a research project proposal?</h2>
-          <p style="font-size:15px;color:var(--text-secondary);">The Institute welcomes proposals for new research projects aligned with its research areas.</p>
-        </div>
-        <a href="/collaboration/research-project-proposal" class="btn btn-primary">Submit a Proposal</a>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>
-
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:repeat(2,1fr)"] { grid-template-columns: 1fr !important; }
-  div[style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
-}
-</style>

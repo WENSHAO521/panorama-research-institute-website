@@ -106,7 +106,7 @@ html[data-page="doc"] main > .dt { padding: 40px 0 56px; }
 }
 
 /* ── type 3: policy document (sticky clause index + numbered clauses) ── */
-html[data-page="doc"] main > .pd { padding: 40px 0 64px; }
+html[data-page="doc"] main > .pd { padding: 40px 0 96px !important; }
 .pd__grid { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
 .pd-toc { grid-column: 1 / span 3; position: sticky; top: calc(var(--nav) + 24px); background: var(--p-surface); border-top: 3px solid var(--p-ink); padding: 16px 20px 20px; }
 .pd-toc ol { list-style: none; margin: 0; padding: 0; }
@@ -152,7 +152,7 @@ html[data-page="doc"] main .ch-title { margin: 6px 0 10px; font-family: var(--fo
 .ch .ch-art p { margin-left: 0; color: var(--p-ink) !important; font-size: 16px !important; }
 .ch .ch-art .statement-box { border-left: 6px solid var(--p-accent); background: var(--p-surface); border-radius: 0; padding: 16px 20px; }
 .ch .ch-art [style*="border-bottom:1px solid var(--bg-soft)"] { border-bottom-color: var(--pri-border) !important; }
-.ch-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 3px solid var(--p-ink); }
+.ch-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 28px; border-top: 3px solid var(--p-ink); }
 @media (max-width: 1023px) {
   .ch .pd-toc ol { columns: 2; column-gap: 24px; }
   .ch .pd-toc li { break-inside: avoid; }
@@ -163,4 +163,6 @@ html[data-page="doc"] main .ch-title { margin: 6px 0 10px; font-family: var(--fo
   .ch .ch-art > :not(h2) { margin-left: 0 !important; }
   html[data-page="doc"] main .ch .ch-art h2 { flex-direction: column; gap: 4px; }
 }
-html[data-page="doc"] main section.pd.ch { padding-top: 40px !important; }
+html[data-page="doc"] main section.pd.ch { padding-top: 40px !important; padding-bottom: 96px !important; }
+@media (max-width: 639px) { html[data-page="doc"] main section.pd.ch { padding-bottom: 64px !important; } }
+.ch .ch-art p + p { margin-top: 12px; }

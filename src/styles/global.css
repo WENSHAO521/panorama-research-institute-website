@@ -663,14 +663,15 @@ html[data-page="doc"] main > :is(section, .section) > :is(.membership-policy-gri
 html[data-page="doc"] main > .section         { padding-block: 96px; }
 html[data-page="doc"] main > .section-compact { padding-block: 64px; }
 html[data-page="doc"] main > .section-large   { padding-block: 128px; }
-html[data-page="doc"] footer.closing { padding: 96px 0 48px; border-top: 1px solid var(--line); }
+html[data-page="doc"] footer.closing { padding: 80px 0 32px; border-top: 1px solid var(--line); }
+html[data-page="doc"] footer.closing > .wrap { display: block !important; height: auto !important; min-height: 0 !important; }
 html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
 @media (max-width: 768px) {
   html[data-page="doc"] main > .page-hero { padding-block: 48px 40px; }
   html[data-page="doc"] main > .section         { padding-block: 56px; }
   html[data-page="doc"] main > .section-compact { padding-block: 40px; }
   html[data-page="doc"] main > .section-large   { padding-block: 72px; }
-  html[data-page="doc"] footer.closing { padding: 64px 0 32px; }
+  html[data-page="doc"] footer.closing { padding: 56px 0 24px; }
 }
 
 /* ── Site bar extras: the Institute's logo, the language picker and the theme toggle ── */

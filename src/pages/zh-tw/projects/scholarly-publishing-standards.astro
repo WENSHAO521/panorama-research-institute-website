@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import DetailLayout from '../../../components/inner/DetailLayout.astro';
 ---
 <BaseLayout title="學術出版標準項目" description="為學術期刊與出版機構制定編輯標準、出版倫理指南及學術傳播框架的研究項目。">
   <PageHero
@@ -11,33 +12,22 @@ import PageHero from '../../../components/PageHero.astro';
   >
   </PageHero>
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">項目詳情</div>
-          <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px;">
-            {[
-              { label: "狀態",       value: "進行中" },
-              { label: "開始日期",   value: "2026" },
-              { label: "牽頭中心",  value: "學術出版研究中心" },
-              { label: "項目類型", value: "研究與標準建設" },
-              { label: "成果類型", value: "標準、指南、工作論文" },
-              { label: "聯絡",      value: "research@panorama-sg.com" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;">
-            <a href="/zh-tw/research-centers/scholarly-publishing-studies" class="btn btn-primary" style="justify-content:center;">牽頭中心</a>
-            <a href="/zh-tw/resources/guidelines" class="btn btn-secondary" style="justify-content:center;">項目指南</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於項目</h2>
+  <DetailLayout
+    factsTitle="項目詳情"
+    facts={[
+    { label: "狀態", value: "進行中" },
+    { label: "開始日期", value: "2026" },
+    { label: "牽頭中心", value: "學術出版研究中心" },
+    { label: "項目類型", value: "研究與標準建設" },
+    { label: "成果類型", value: "標準、指南、工作論文" },
+    { label: "聯絡", value: "research@panorama-sg.com" },
+    ]}
+    actions={[
+    { label: "牽頭中心", href: "/zh-tw/research-centers/scholarly-publishing-studies", primary: true },
+    { label: "項目指南", href: "/zh-tw/resources/guidelines" },
+    ]}
+  >
+  <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於項目</h2>
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
             學術出版標準項目是由學術出版研究中心牽頭的研究與標準建設綜合項目。其核心目標是形成實用、循證的標準和指南文件，供期刊編輯、出版社和學術機構用於提升出版實踐的品質、透明度和倫理完整性。
           </p>
@@ -47,11 +37,7 @@ import PageHero from '../../../components/PageHero.astro';
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);">
             所有項目成果均以開放取用方式提供。本項目歡迎全球期刊編輯、出版社和研究人員反饋與參與，並可根據具體學科或區域情境進行調整。
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  
   <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">標準領域</div>
@@ -77,7 +63,6 @@ import PageHero from '../../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">研究出版成果</div>
@@ -102,6 +87,7 @@ import PageHero from '../../../components/PageHero.astro';
       </div>
     </div>
   </section>
+  </DetailLayout>
 </BaseLayout>
 <style>
 @media (max-width: 900px) {

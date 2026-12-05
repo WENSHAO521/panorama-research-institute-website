@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import DetailLayout from '../../../components/inner/DetailLayout.astro';
 ---
 <BaseLayout title="POSI 學術索引項目" description="全景開放學術索引項目 — 已於 2026 年 9 月 27 日正式上線的開放學術資料庫。">
   <PageHero
@@ -11,34 +12,23 @@ import PageHero from '../../../components/PageHero.astro';
   >
   </PageHero>
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">項目詳情</div>
-          <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px;">
-            {[
-              { label: "狀態",          value: "已正式上線，向公眾開放" },
-              { label: "階段",           value: "上線後營運" },
-              { label: "開始日期",      value: "2026" },
-              { label: "上線日期", value: "2026 年 9 月 27 日" },
-              { label: "牽頭中心",     value: "學術索引與評價研究中心" },
-              { label: "項目類型",    value: "開放學術基礎設施" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;">
-            <a href="https://posi.panorama-sg.com" class="btn btn-primary" style="justify-content:center;" target="_blank" rel="noopener">前往 POSI 資料庫</a>
-            <a href="/zh-tw/research-centers/scholarly-indexing-evaluation" class="btn btn-secondary" style="justify-content:center;">牽頭中心</a>
-            <a href="/zh-tw/collaboration/research-project-proposal" class="btn btn-secondary" style="justify-content:center;">合作</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於項目</h2>
+  <DetailLayout
+    factsTitle="項目詳情"
+    facts={[
+    { label: "狀態", value: "已正式上線，向公眾開放" },
+    { label: "階段", value: "上線後營運" },
+    { label: "開始日期", value: "2026" },
+    { label: "上線日期", value: "2026 年 9 月 27 日" },
+    { label: "牽頭中心", value: "學術索引與評價研究中心" },
+    { label: "項目類型", value: "開放學術基礎設施" },
+    ]}
+    actions={[
+    { label: "前往 POSI 資料庫", href: "https://posi.panorama-sg.com", primary: true, external: true },
+    { label: "牽頭中心", href: "/zh-tw/research-centers/scholarly-indexing-evaluation" },
+    { label: "合作", href: "/zh-tw/collaboration/research-project-proposal" },
+    ]}
+  >
+  <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於項目</h2>
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
             全景開放學術索引（POSI）項目是全景研究院的旗艦研究與基礎設施項目。其主要目標是開發一個全面、可供公眾存取且方法透明的學術期刊索引，涵蓋期刊編輯實踐、索引狀態、同儕評審標準、開放取用政策、出版倫理承諾以及其他與學術品質相關的維度。
           </p>
@@ -48,11 +38,7 @@ import PageHero from '../../../components/PageHero.astro';
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);">
             POSI 被設計為一個長期基礎設施項目。在完成方法文件、資料品質、存取流程和公開呈現等最終檢查後，資料庫已於 2026 年 9 月 27 日正式上線。後續階段將擴大覆蓋範圍，深化資料維度，並開發更多資料存取和視覺化工具。
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  
   <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">研究方法</div>
@@ -75,7 +61,6 @@ import PageHero from '../../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">項目路線圖</div>
@@ -107,6 +92,7 @@ import PageHero from '../../../components/PageHero.astro';
       </div>
     </div>
   </section>
+  </DetailLayout>
 </BaseLayout>
 <style>
 @media (max-width: 900px) {

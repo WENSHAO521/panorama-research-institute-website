@@ -3,6 +3,7 @@ import { countForCenter } from '../../../data/journalArticles';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 const pubCount = countForCenter('health-medical-research');
+import DetailLayout from '../../../components/inner/DetailLayout.astro';
 ---
 <BaseLayout title="健康與醫學研究中心" description="專注於心理健康、精神病學、公共衛生與臨床研究的研究中心。">
   <PageHero
@@ -13,33 +14,21 @@ const pubCount = countForCenter('health-medical-research');
   >
   </PageHero>
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">概覽</div>
-          <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px;">
-            {[
-              { label: "中心狀態",   value: "進行中" },
-              { label: "已設立",     value: "2026" },
-              { label: "研究領域",   value: "健康與醫學研究" },
-              { label: "進行中的項目", value: "規劃中" },
-              { label: "出版成果",    value: pubCount > 0 ? `${pubCount} 篇期刊論文` : "即將發布", href: pubCount > 0 ? "/zh-tw/publications/journal-articles" : undefined },
-              { label: "聯絡",         value: "research@panorama-sg.com" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.href ? <a href={item.href}>{item.value}</a> : item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;">
-            <a href="/zh-tw/collaboration/research-fellow-application"  class="btn btn-primary" style="justify-content:center;">研究員</a>
-            <a href="/zh-tw/collaboration/visiting-scholar-application" class="btn btn-secondary" style="justify-content:center;">訪問學者</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於中心</h2>
+  <DetailLayout
+    factsTitle="概覽"
+    facts={[
+    { label: "中心狀態", value: "進行中" },
+    { label: "已設立", value: "2026" },
+    { label: "研究領域", value: "健康與醫學研究" },
+    { label: "進行中的項目", value: "規劃中" },
+    { label: "聯絡", value: "research@panorama-sg.com" },
+    ]}
+    actions={[
+    { label: "研究員", href: "/zh-tw/collaboration/research-fellow-application", primary: true },
+    { label: "訪問學者", href: "/zh-tw/collaboration/visiting-scholar-application" },
+    ]}
+  >
+  <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於中心</h2>
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
             健康與醫學研究中心是全景研究院第六個研究中心，聚焦心理健康、精神病學、公共衛生與臨床研究，將醫學與健康福祉作為具有學術意義與公共關切的研究領域。中心從臨床與人群層面兩個角度考察醫學與健康福祉。
           </p>
@@ -49,11 +38,7 @@ const pubCount = countForCenter('health-medical-research');
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);">
             中心的研究具有跨學科性，借鑒精神病學、臨床心理學、流行病學、公共衛生和衛生政策等領域。中心與研究院其他中心的研究人員密切合作，共同開展涉及健康的社會、政策和文化維度的項目。
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  
   <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">研究重點</div>
@@ -75,7 +60,6 @@ const pubCount = countForCenter('health-medical-research');
       </div>
     </div>
   </section>
-
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div style="max-width:700px;">
@@ -92,6 +76,7 @@ const pubCount = countForCenter('health-medical-research');
       </div>
     </div>
   </section>
+  </DetailLayout>
 </BaseLayout>
 <style>
 @media (max-width: 900px) {

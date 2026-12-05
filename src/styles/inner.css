@@ -75,3 +75,32 @@ html[data-page="doc"] main .pi-band__p { margin: 6px 0 0; font-size: 15px; color
   .si-grid > li:nth-child(2) { border-top: 0; }
   .si-grid a { padding: 16px; }
 }
+
+/* ── type 2: detail (main column + sticky facts card) ── */
+html[data-page="doc"] main > .dt { padding: 40px 0 56px; }
+.dt__grid { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.dt-main { grid-column: 1 / span 8; min-width: 0; }
+.dt-aside { grid-column: 10 / -1; position: sticky; top: calc(var(--nav) + 24px); }
+.dt-card { background: var(--p-surface); border-top: 6px solid var(--p-accent); padding: 20px 24px 24px; }
+.dt-card dl { margin: 0; }
+.dt-card dl > div { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--pri-border); }
+.dt-card dt { font-size: 12px; color: var(--p-muted); }
+.dt-card dd { margin: 0; font-size: 15px; font-weight: 500; color: var(--p-ink); overflow-wrap: anywhere; }
+.dt-card dd a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.dt-card__actions { display: grid; gap: 8px; margin-top: 16px; }
+.dt-card__actions .btn { justify-content: center; width: 100%; }
+/* the page's own later sections, moved into the main column */
+.dt-main > section { padding: 28px 0 0 !important; margin-top: 36px; background: transparent !important; border-top: 3px solid var(--p-ink) !important; }
+.dt-main > section > .container { padding: 0 !important; max-width: none !important; margin: 0 !important; width: auto !important; }
+.dt-main h2 { font-size: clamp(24px, 1.2vw + 16px, 30px) !important; line-height: 1.2 !important; margin-bottom: 16px !important; font-family: var(--font-display) !important; color: var(--p-ink) !important; }
+.dt-main p { color: var(--p-ink); }
+.dt-main div[style*="repeat(3,1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.dt-main div[style*="repeat(4,1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.dt-main .card, .dt-main .project-card { background: var(--p-bg) !important; }
+@media (max-width: 1023px) {
+  .dt-main, .dt-aside { grid-column: 1 / -1; }
+  .dt-aside { position: static; order: -1; margin-bottom: 32px; }
+}
+@media (max-width: 639px) {
+  .dt-main div[style*="repeat(2,1fr)"], .dt-main div[style*="repeat(3,1fr)"], .dt-main div[style*="repeat(4,1fr)"] { grid-template-columns: 1fr !important; }
+}

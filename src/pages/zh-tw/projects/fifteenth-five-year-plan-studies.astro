@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import DetailLayout from '../../../components/inner/DetailLayout.astro';
 ---
 <BaseLayout title="第十五個五年規劃研究" description="探討中國「十五五」規劃及其對研究、高等教育和社會政策影響的研究項目。">
   <PageHero
@@ -11,33 +12,22 @@ import PageHero from '../../../components/PageHero.astro';
   >
   </PageHero>
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">項目詳情</div>
-          <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px;">
-            {[
-              { label: "狀態",       value: "進行中" },
-              { label: "開始日期",   value: "2026" },
-              { label: "規劃週期",  value: "2026–2030" },
-              { label: "牽頭中心",  value: "政策與社會研究中心" },
-              { label: "重點領域",  value: "高等教育、科學政策、社會發展" },
-              { label: "項目類型", value: "政策研究" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;">
-            <a href="/zh-tw/research-centers/policy-social-research" class="btn btn-primary" style="justify-content:center;">牽頭中心</a>
-            <a href="/zh-tw/publications" class="btn btn-secondary" style="justify-content:center;">出版成果</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於項目</h2>
+  <DetailLayout
+    factsTitle="項目詳情"
+    facts={[
+    { label: "狀態", value: "進行中" },
+    { label: "開始日期", value: "2026" },
+    { label: "規劃週期", value: "2026–2030" },
+    { label: "牽頭中心", value: "政策與社會研究中心" },
+    { label: "重點領域", value: "高等教育、科學政策、社會發展" },
+    { label: "項目類型", value: "政策研究" },
+    ]}
+    actions={[
+    { label: "牽頭中心", href: "/zh-tw/research-centers/policy-social-research", primary: true },
+    { label: "出版成果", href: "/zh-tw/publications" },
+    ]}
+  >
+  <h2 style="font-family:var(--font-serif);font-size:28px;color:var(--text-main);margin-bottom:20px;font-weight:400;">關於項目</h2>
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
             第十五個五年規劃研究項目是一項系統研究中國第十五個五年規劃（2026–2030）及其對高等教育、科學研究、社會治理和學術出版影響的研究項目。本項目建立在對以往五年規劃的積累研究基礎上，並將結構化分析框架應用於新的規劃週期。
           </p>
@@ -47,11 +37,7 @@ import PageHero from '../../../components/PageHero.astro';
           <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);">
             本項目成果旨在服務研究中國高等教育和科學政策的學者、應對規劃所塑造政策環境的機構，以及關注中國學術領域的政策制定者和國際組織。
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  
   <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">研究範圍</div>
@@ -73,7 +59,6 @@ import PageHero from '../../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">項目成果</div>
@@ -95,6 +80,7 @@ import PageHero from '../../../components/PageHero.astro';
       </div>
     </div>
   </section>
+  </DetailLayout>
 </BaseLayout>
 <style>
 @media (max-width: 900px) {

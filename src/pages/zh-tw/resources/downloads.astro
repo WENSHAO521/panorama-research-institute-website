@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Downloads from '../../../components/inner/Downloads.astro';
 import PageHero from '../../../components/PageHero.astro';
 const lang = Astro.currentLocale ?? 'en';
 
@@ -47,6 +48,7 @@ const sections: DownloadSection[] = [
     ]
   },
 ];
+const dlGroups = sections.map((s) => ({ title: s.cat, items: s.items.filter((i) => !i.langVariant || i.langVariant === lang).map((i) => ({ ...i, meta: i.size && i.size !== '—' ? i.size : undefined })) }));
 ---
 <BaseLayout title="下載" description="全景研究院提供的全部可下載資源。">
   <PageHero
@@ -55,27 +57,5 @@ const sections: DownloadSection[] = [
     breadcrumbs={[{ label: "資源", href: "/zh-tw/resources" }, { label: "下載" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      {sections.map((section) => (
-        <div style="margin-bottom:48px;">
-          <div class="section-label" style="margin-bottom:12px;">{section.cat}</div>
-          <div style="border:1px solid var(--border-light);">
-            {section.items.filter((item) => !item.langVariant || item.langVariant === lang).map((item) => (
-              <div style="display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border-light);">
-                <div style="font-size:15px;color:var(--text-main);">{item.name}</div>
-                <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);">{item.type}</div>
-                <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener' : undefined} download={item.download ? true : undefined} class="btn btn-secondary" style="font-size:13px;white-space:nowrap;">下載</a>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
+  <Downloads navTitle="分類" columns={["文件", "格式", "操作"]} download="下載" view="打開" groups={dlGroups} />
 </BaseLayout>
-<style>
-@media (max-width: 600px) {
-  div[style*="grid-template-columns:1fr auto auto"] { grid-template-columns: 1fr !important; }
-}
-</style>

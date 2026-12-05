@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Downloads from '../../components/inner/Downloads.astro';
 import PageHero from '../../components/PageHero.astro';
 const lang = Astro.currentLocale ?? 'en';
 
@@ -40,6 +41,7 @@ const groups: FormGroup[] = [
     { name:"General Contact / Inquiry",     href:"/collaboration/submit" },
   ]},
 ];
+const dlGroups = groups.map((g) => ({ title: g.category, items: g.forms.filter((f) => !f.langVariant || f.langVariant === lang).map((f) => ({ ...f, type: f.download ? 'DOCX' : undefined })) }));
 ---
 <BaseLayout title="Forms" description="Application and submission forms for Panorama Research Institute.">
   <PageHero
@@ -48,29 +50,5 @@ const groups: FormGroup[] = [
     breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: "Forms" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);max-width:720px;margin-bottom:48px;">
-        All forms are available as online web forms accessible via the links below. PDF versions are also available for download where indicated. Online form submissions are preferred.
-      </p>
-
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);">
-        {groups.map((group) => (
-          <div class="card" style="border:none;border-radius:0;">
-            <h3 style="font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:12px;">{group.category}</h3>
-            <div style="display:flex;flex-direction:column;gap:0;">
-              {group.forms.filter((f) => !f.langVariant || f.langVariant === lang).map((f) => (
-                <a href={f.href} target={f.external ? '_blank' : undefined} rel={f.external ? 'noopener' : undefined} download={f.download ? true : undefined} style="display:block;font-size:14px;color:var(--accent-steel);padding:8px 0;border-bottom:1px solid var(--border-light);">{f.name}</a>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Downloads navTitle="Categories" columns={["Document", "Format", "Action"]} download="Download" view="Open" groups={dlGroups} lead={"All forms are available as online web forms accessible via the links below. PDF versions are also available for download where indicated. Online form submissions are preferred."} />
 </BaseLayout>
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:repeat(2,1fr)"] { grid-template-columns: 1fr !important; }
-}
-</style>

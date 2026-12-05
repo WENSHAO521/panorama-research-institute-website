@@ -1,18 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Downloads from '../../../components/inner/Downloads.astro';
 import PageHero from '../../../components/PageHero.astro';
----
-<BaseLayout title="指南" description="全景研究院的编辑与机构指南。">
-  <PageHero
-    title="指南"
-    description="全景研究院发布的编辑指南、投稿要求、机构政策和学术标准文件，供贡献者、研究员和合作伙伴使用。"
-    breadcrumbs={[{ label: "资源", href: "/zh-cn/resources" }, { label: "指南" }]}
-  />
-
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:flex;flex-direction:column;gap:48px;">
-        {[
+const dlItems: any[] = [
           {
             category: "出版指南",
             items: [
@@ -38,28 +28,15 @@ import PageHero from '../../../components/PageHero.astro';
               { name:"学术独立政策",                            desc:"研究院保护其研究和研究人员学术独立性的承诺。",                                                        href:"/zh-cn/governance/academic-independence" },
             ]
           },
-        ].map((section) => (
-          <div>
-            <div class="section-label" style="margin-bottom:12px;">{section.category}</div>
-            <div style="border:1px solid var(--border-light);">
-              {section.items.map((item) => (
-                <a href={item.href} style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border-light);text-decoration:none;">
-                  <div>
-                    <div style="font-size:15px;font-weight:500;color:var(--text-main);margin-bottom:4px;">{item.name}</div>
-                    <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">{item.desc}</div>
-                  </div>
-                  <span style="font-size:13px;color:var(--accent-steel);white-space:nowrap;flex-shrink:0;">查看</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+        ];
+const dlGroups = dlItems.map((g) => ({ title: g.category, items: g.items }));
+---
+<BaseLayout title="指南" description="全景研究院的编辑与机构指南。">
+  <PageHero
+    title="指南"
+    description="全景研究院发布的编辑指南、投稿要求、机构政策和学术标准文件，供贡献者、研究员和合作伙伴使用。"
+    breadcrumbs={[{ label: "资源", href: "/zh-cn/resources" }, { label: "指南" }]}
+  />
+
+  <Downloads navTitle="分类" columns={["文件", "格式", "操作"]} download="下载" view="查看" groups={dlGroups}></Downloads>
 </BaseLayout>
-<style>
-@media (max-width: 600px) {
-  a[style*="grid-template-columns:1fr auto"] { grid-template-columns: 1fr !important; }
-}
-</style>

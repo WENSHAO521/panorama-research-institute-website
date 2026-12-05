@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import { getResearchAreas } from '../data/site';
+import SectionIndex from '../components/inner/SectionIndex.astro';
+import { getResearchAreas, getResearchCenters, getFeaturedProjects } from '../data/site';
 import type { Lang } from '../i18n/utils';
 
 const lang = (Astro.currentLocale as Lang) ?? 'en';
 const researchAreas = getResearchAreas(lang);
+const centers = getResearchCenters(lang);
+const areaCentre = [0, 1, 2, 3, null, 4, 5].map((i) => (i === null ? null : centers[i]));
 ---
 
 <BaseLayout
@@ -18,26 +21,19 @@ const researchAreas = getResearchAreas(lang);
     breadcrumbs={[{ label: "Research" }, { label: "Research Areas" }]}
   />
 
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);">
-        {researchAreas.map((area) => (
-          <div class="area-card" style="border:none;border-radius:0;">
-            <div class="area-num">{area.num}</div>
-            <h2 class="area-title">{area.title}</h2>
-            <p class="area-text">{area.desc}</p>
-            <div style="margin-top:24px;">
-              <a href="/research-centers" class="btn-ghost btn" style="padding-left:0;font-size:13.5px;">
-                Related Centers
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Cross-cutting themes -->
+  <SectionIndex
+    feature={{ kicker: "Founding area", meta: researchAreas[0].num, title: researchAreas[0].title, text: researchAreas[0].desc, href: centers[0].href, linkLabel: "Visit its research centre" }}
+    factsTitle="At a glance"
+    facts={[
+      { label: "Research areas", value: String(researchAreas.length) },
+      { label: "Research centres", value: String(centers.length), href: "/research-centers" },
+      { label: "Research projects", value: String(getFeaturedProjects(lang).length + 1), href: "/projects" },
+    ]}
+    itemsTitle="All seven areas"
+    itemsLead="Six areas have a research centre; Education and Learning has none yet. Each item opens the area's centre."
+    items={researchAreas.map((a, i) => ({ title: a.title, desc: a.desc, href: areaCentre[i]?.href ?? "/research-centers", meta: areaCentre[i]?.name }))}
+    band={{ title: "Interested in collaborating on research?", text: "Submit a research project proposal or contact the Institute.", actions: [{ label: "Submit a Proposal", href: "/collaboration/research-project-proposal", primary: true }, { label: "View Research Centers", href: "/research-centers" }] }}
+  >
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Cross-cutting Themes</div>
@@ -60,22 +56,7 @@ const researchAreas = getResearchAreas(lang);
       </div>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:8px;">Interested in collaborating on research?</h2>
-          <p style="font-size:15px;color:var(--text-secondary);">Submit a research project proposal or contact the Institute.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/collaboration/research-project-proposal" class="btn btn-primary">Submit a Proposal</a>
-          <a href="/research-centers" class="btn btn-secondary">View Research Centers</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>
 
 <style>

@@ -1,6 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
+import { navigation } from '../../data/navigation';
+import { translate } from '../../i18n/dictionary';
+import type { Lang } from '../../i18n/utils';
+const lang = (Astro.currentLocale as Lang) ?? 'en';
+const pre = lang === 'en' ? '' : `/${lang}`;
+const sectionLinks = (navigation[0].groups ?? []).flatMap((g) => g.links.filter((l) => l.href !== '/about').map((l) => ({ title: translate(lang, l.label), href: pre + l.href, meta: translate(lang, g.title) })));
 ---
 
 <BaseLayout
@@ -14,29 +21,19 @@ import PageHero from '../../components/PageHero.astro';
   />
 
   <!-- Overview -->
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:16px;font-weight:400;">概覽</h2>
-          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
-            <a href="#mission"    style="font-size:14px;color:var(--accent-steel);">使命與願景</a>
-            <a href="#status"     style="font-size:14px;color:var(--accent-steel);">機構性質</a>
-            <a href="#affiliation"style="font-size:14px;color:var(--accent-steel);">隸屬關係</a>
-            <a href="#scope"      style="font-size:14px;color:var(--accent-steel);">工作範圍</a>
-            <a href="#functions"  style="font-size:14px;color:var(--accent-steel);">學術職能</a>
-          </div>
-        </div>
-        <div>
-          <p style="font-size:17px;line-height:1.8;color:var(--text-secondary);margin-bottom:28px;">
-            全景研究院（Panorama Research Institute，PRI）是由全景學術集團（Panorama Scholarly Group，PSG）設立的研究機構。研究院在 PSG 總體治理、法律與行政框架下運行，同時擁有自身的學術治理體系、研究項目、研究中心、學術人員體系、出版體系和機構身分，並在研究、出版及其他學術活動中保持獨立的學術判斷。PSG 是研究院的上級機構（parent organization），負責其法律與行政事務。PRI 不具有獨立法人資格。
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mission & Vision -->
+  <SectionIndex
+    feature={{ kicker: "概覽", title: "全景學術集團設立的研究院", text: "全景研究院（Panorama Research Institute，PRI）是由全景學術集團（Panorama Scholarly Group，PSG）設立的研究機構。研究院在 PSG 總體治理、法律與行政框架下運行，同時擁有自身的學術治理體系、研究項目、研究中心、學術人員體系、出版體系和機構身分，並在研究、出版及其他學術活動中保持獨立的學術判斷。PSG 是研究院的上級機構（parent organization），負責其法律與行政事務。PRI 不具有獨立法人資格。" }}
+    factsTitle="概況"
+    facts={[
+      { label: "設立", value: "2026 年，香港" },
+      { label: "上級機構", value: "全景學術集團", href: "https://www.panorama-sg.com", external: true },
+      { label: "法律地位", value: "不具獨立法人資格", href: "/zh-tw/about/institutional-status" },
+      { label: "聯絡", value: "聯絡研究院", href: "/zh-tw/contact" },
+    ]}
+    itemsTitle="研究院欄目"
+    itemsLead="使命、機構性質、框架與治理，各有專頁。"
+    items={sectionLinks}
+  >
   <section id="mission" class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;">
@@ -61,8 +58,6 @@ import PageHero from '../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Institutional Status -->
   <section id="status" class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">機構性質</div>
@@ -79,8 +74,6 @@ import PageHero from '../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Affiliation -->
   <section id="affiliation" class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">隸屬關係</div>
@@ -95,8 +88,6 @@ import PageHero from '../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Scope of Work -->
   <section id="scope" class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">工作範圍</div>
@@ -118,8 +109,6 @@ import PageHero from '../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Academic Functions -->
   <section id="functions" class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">學術職能</div>
@@ -147,7 +136,7 @@ import PageHero from '../../components/PageHero.astro';
       </div>
     </div>
   </section>
-
+  </SectionIndex>
 </BaseLayout>
 
 <style>

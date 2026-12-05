@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import { getResearchAreas } from '../../data/site';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
+import { getResearchAreas, getResearchCenters, getFeaturedProjects } from '../../data/site';
 import type { Lang } from '../../i18n/utils';
 
 const lang = (Astro.currentLocale as Lang) ?? 'en';
 const researchAreas = getResearchAreas(lang);
+const centers = getResearchCenters(lang);
+const areaCentre = [0, 1, 2, 3, null, 4, 5].map((i) => (i === null ? null : centers[i]));
 ---
 
 <BaseLayout
@@ -18,26 +21,19 @@ const researchAreas = getResearchAreas(lang);
     breadcrumbs={[{ label: "研究" }, { label: "研究領域" }]}
   />
 
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);">
-        {researchAreas.map((area) => (
-          <div class="area-card" style="border:none;border-radius:0;">
-            <div class="area-num">{area.num}</div>
-            <h2 class="area-title">{area.title}</h2>
-            <p class="area-text">{area.desc}</p>
-            <div style="margin-top:24px;">
-              <a href="/zh-tw/research-centers" class="btn-ghost btn" style="padding-left:0;font-size:13.5px;">
-                相關研究中心
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Cross-cutting themes -->
+  <SectionIndex
+    feature={{ kicker: "創始領域", meta: researchAreas[0].num, title: researchAreas[0].title, text: researchAreas[0].desc, href: centers[0].href, linkLabel: "進入研究中心" }}
+    factsTitle="概況"
+    facts={[
+      { label: "研究領域", value: String(researchAreas.length) },
+      { label: "研究中心", value: String(centers.length), href: "/zh-tw/research-centers" },
+      { label: "研究項目", value: String(getFeaturedProjects(lang).length + 1), href: "/zh-tw/projects" },
+    ]}
+    itemsTitle="全部七個領域"
+    itemsLead="六個領域設有研究中心，教育與學習領域暫未設立。點擊各領域可進入其研究中心。"
+    items={researchAreas.map((a, i) => ({ title: a.title, desc: a.desc, href: areaCentre[i]?.href ?? "/zh-tw/research-centers", meta: areaCentre[i]?.name }))}
+    band={{ title: "有意開展研究合作？", text: "提交研究項目提案或聯絡研究院。", actions: [{ label: "提交提案", href: "/zh-tw/collaboration/research-project-proposal", primary: true }, { label: "查看研究中心", href: "/zh-tw/research-centers" }] }}
+  >
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">跨領域主題</div>
@@ -60,22 +56,7 @@ const researchAreas = getResearchAreas(lang);
       </div>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:8px;">有意開展研究合作？</h2>
-          <p style="font-size:15px;color:var(--text-secondary);">提交研究項目提案或聯絡研究院。</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/zh-tw/collaboration/research-project-proposal" class="btn btn-primary">提交提案</a>
-          <a href="/zh-tw/research-centers" class="btn btn-secondary">查看研究中心</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>
 
 <style>

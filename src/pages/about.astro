@@ -1,6 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionIndex from '../components/inner/SectionIndex.astro';
+import { navigation } from '../data/navigation';
+import { translate } from '../i18n/dictionary';
+import type { Lang } from '../i18n/utils';
+const lang = (Astro.currentLocale as Lang) ?? 'en';
+const pre = lang === 'en' ? '' : `/${lang}`;
+const sectionLinks = (navigation[0].groups ?? []).flatMap((g) => g.links.filter((l) => l.href !== '/about').map((l) => ({ title: translate(lang, l.label), href: pre + l.href, meta: translate(lang, g.title) })));
 ---
 
 <BaseLayout
@@ -14,29 +21,19 @@ import PageHero from '../components/PageHero.astro';
   />
 
   <!-- Overview -->
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:72px;align-items:start;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:16px;font-weight:400;">Overview</h2>
-          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
-            <a href="#mission"    style="font-size:14px;color:var(--accent-steel);">Mission &amp; Vision</a>
-            <a href="#status"     style="font-size:14px;color:var(--accent-steel);">Institutional Status</a>
-            <a href="#affiliation"style="font-size:14px;color:var(--accent-steel);">Affiliation</a>
-            <a href="#scope"      style="font-size:14px;color:var(--accent-steel);">Scope of Work</a>
-            <a href="#functions"  style="font-size:14px;color:var(--accent-steel);">Academic Functions</a>
-          </div>
-        </div>
-        <div>
-          <p style="font-size:17px;line-height:1.8;color:var(--text-secondary);margin-bottom:28px;">
-            Panorama Research Institute (PRI) is a research institute established by Panorama Scholarly Group (PSG). The Institute operates within PSG's overall governance, legal, and administrative framework while maintaining its own academic governance, research programs, research centers, scholarly appointments, publications, and institutional identity. PRI exercises independent academic judgment in research, publication, and scholarly activities. PSG serves as its parent organization and legal and administrative entity. PRI is not a separate legal entity.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mission & Vision -->
+  <SectionIndex
+    feature={{ kicker: "Overview", title: "A research institute of Panorama Scholarly Group", text: "Panorama Research Institute (PRI) is a research institute established by Panorama Scholarly Group (PSG). The Institute operates within PSG's overall governance, legal, and administrative framework while maintaining its own academic governance, research programs, research centers, scholarly appointments, publications, and institutional identity. PRI exercises independent academic judgment in research, publication, and scholarly activities. PSG serves as its parent organization and legal and administrative entity. PRI is not a separate legal entity." }}
+    factsTitle="At a glance"
+    facts={[
+      { label: "Established", value: "2026, Hong Kong" },
+      { label: "Parent organisation", value: "Panorama Scholarly Group", href: "https://www.panorama-sg.com", external: true },
+      { label: "Legal status", value: "Not a separate legal entity", href: "/about/institutional-status" },
+      { label: "Contact", value: "Contact the Institute", href: "/contact" },
+    ]}
+    itemsTitle="The Institute section"
+    itemsLead="Mission, status, framework and governance, each on its own page."
+    items={sectionLinks}
+  >
   <section id="mission" class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;">
@@ -61,8 +58,6 @@ import PageHero from '../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Institutional Status -->
   <section id="status" class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Institutional Status</div>
@@ -79,8 +74,6 @@ import PageHero from '../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Affiliation -->
   <section id="affiliation" class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Affiliation</div>
@@ -95,8 +88,6 @@ import PageHero from '../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Scope of Work -->
   <section id="scope" class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Scope of Work</div>
@@ -118,8 +109,6 @@ import PageHero from '../components/PageHero.astro';
       </div>
     </div>
   </section>
-
-  <!-- Academic Functions -->
   <section id="functions" class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Academic Functions</div>
@@ -147,7 +136,7 @@ import PageHero from '../components/PageHero.astro';
       </div>
     </div>
   </section>
-
+  </SectionIndex>
 </BaseLayout>
 
 <style>

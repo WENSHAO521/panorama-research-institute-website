@@ -304,3 +304,6 @@ html[data-page="doc"] main > section.fm { padding: 40px 0 96px !important; }
 .fm__grid--contact > div:first-child > div > a { color: var(--p-ink) !important; border-color: var(--pri-border) !important; }
 .fm__grid--contact > div:first-child > div > a::after { content: '→'; color: var(--p-accent); }
 @media (max-width: 1023px) { .fm__grid > form:last-child, .fm__grid--contact > div:first-child { grid-column: 1 / -1; } }
+.fm--member .membership-form { border: 0 !important; border-top: 3px solid var(--p-ink) !important; border-radius: 0 !important; background: transparent !important; padding: 24px 0 0 !important; box-shadow: none !important; }
+.fm--member .membership-form-grid { padding: 0 !important; }
+.fm--member .membership-form-grid > div, .fm--member .membership-form > div { padding-bottom: 0 !important; }

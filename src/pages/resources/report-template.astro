@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/inner.css';
 import PageHero from '../../components/PageHero.astro';
 ---
 <BaseLayout title="Research Report Template" description="Download the official research report template from Panorama Research Institute.">
@@ -9,9 +10,9 @@ import PageHero from '../../components/PageHero.astro';
     breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: "Templates", href: "/resources/templates" }, { label: "Research Report Template" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
+      <div class="fm__grid">
         <div>
           <div class="section-label">Template Details</div>
           <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">

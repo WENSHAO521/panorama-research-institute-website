@@ -192,39 +192,23 @@ const img = (id: string) => ({
   </div>
 </section>
 
-<!-- ── How the Institute works (photo-chapters moment) ── -->
-<section class="section" id="work" data-moment="photo-chapters" aria-labelledby="work-h">
-  <div class="wrap mo-ph">
-    <div class="mo-ph__head"><h2 id="work-h">{c.workH}</h2><p>{c.workLead}</p></div>
-    <ol class="mo-ph__list">
+<!-- ── How the Institute works: four kinds of work, each a linked photo card ── -->
+<section class="section" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section-head work-head"><h2 id="work-h">{c.workH}</h2><p>{c.workLead}</p></div>
+    <ul class="grid work-grid">
       {c.chapters.map((ch, i) => (
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src={img(chapterPhotos[i]).src} srcset={img(chapterPhotos[i]).srcset} sizes="(max-width: 639px) 250vw, 100vw" alt={ch.alt} width="1280" height="960" decoding="async" data-source="stand-in" data-subject={ch.h} /></figure>
-          <h3><a href={href(ch.href)}>{ch.h}</a></h3>
-          <p>{ch.p}</p>
+        <li class="span-3 work-card">
+          <a class="work-card__link" href={href(ch.href)}>
+            <span class="frame frame--photo work-card__photo"><img class="frame__img" src={img(chapterPhotos[i]).src} srcset={img(chapterPhotos[i]).srcset} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 320px" alt={ch.alt} width="1280" height="960" loading="lazy" decoding="async" data-source="stand-in" data-subject={ch.h} /></span>
+            <span class="work-card__h">{ch.h}</span>
+          </a>
+          <p class="work-card__p">{ch.p}</p>
         </li>
       ))}
-    </ol>
+    </ul>
   </div>
 </section>
-<script is:inline>
-  // While the photo chapters run, only the chapter on screen is in the tab order; the hidden ones wait.
-  (() => {
-    const root = document.getElementById('work');
-    if (!root) return;
-    const chs = [...root.querySelectorAll('.mo-ph__ch')];
-    const sync = () => {
-      const live = root.classList.contains('is-live');
-      chs.forEach((c) => {
-        const hide = live && !c.classList.contains('is-on');
-        c.querySelectorAll('a').forEach((a) => (hide ? a.setAttribute('tabindex', '-1') : a.removeAttribute('tabindex')));
-      });
-    };
-    const mo = new MutationObserver(sync);
-    [root, ...chs].forEach((el) => mo.observe(el, { attributes: true, attributeFilter: ['class'] }));
-    sync();
-  })();
-</script>
 
 <!-- ── Sponsored journal articles: the Institute's own catalogue cards ── -->
 <section class="section" id="articles" aria-labelledby="articles-h">

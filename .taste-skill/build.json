@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "service",
+ "category": "research institute",
+ "primary": "Submit a proposal",
+ "rounds": 3,
+ "start": "2026-12-05T04:48:47.068Z",
+ "by": "gate.mjs --start"
+}

@@ -62,7 +62,7 @@ const columns: { title: string; links: { label: string; href: string; external?:
 ];
 ---
 
-<footer class={`footer closing site-footer${home ? ' g2' : ' closing--links'}`} id="contact" aria-labelledby={home ? 'close-h' : undefined}>
+<footer class={`footer closing site-footer${home ? '' : ' closing--links'}`} id="contact" aria-labelledby={home ? 'close-h' : undefined}>
   <div class="wrap">
     {home && (
       <div class="closing__cta close--photo">

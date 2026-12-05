@@ -1,0 +1,81 @@
+---
+/*
+  Page type 1, "section index" (Dec 2026 redesign from zero): the table of contents of one part of
+  the site. Under the PageHero: a feature block (the part's most important entry) beside a facts
+  panel, a numbered grid of the part's sub-pages, an optional slot for extra notes, and a black
+  action band. Swiss style: ink rules, one red, no photographs.
+*/
+import '../../styles/inner.css';
+
+interface Item { title: string; desc?: string; href: string; meta?: string; external?: boolean }
+interface Action { label: string; href: string; primary?: boolean; external?: boolean }
+interface Props {
+  feature: { kicker: string; title: string; text: string; href?: string; linkLabel?: string; meta?: string };
+  factsTitle: string;
+  facts: { label: string; value: string; href?: string; external?: boolean }[];
+  itemsTitle: string;
+  itemsLead?: string;
+  items: Item[];
+  band?: { title: string; text?: string; actions: Action[] };
+}
+const { feature, factsTitle, facts, itemsTitle, itemsLead, items, band } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+const ext = (e?: boolean) => (e ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<section class="si-top">
+  <div class="container si-top__grid">
+    <article class="si-feature">
+      <p class="pi-kick">{feature.kicker}</p>
+      {feature.meta && <p class="si-feature__meta">{feature.meta}</p>}
+      <h2 class="si-feature__h">{feature.href ? <a href={feature.href}>{feature.title}</a> : feature.title}</h2>
+      <p class="si-feature__p">{feature.text}</p>
+      {feature.href && feature.linkLabel && <a class="pi-more" href={feature.href}>{feature.linkLabel}</a>}
+    </article>
+    <aside class="si-facts" aria-label={factsTitle}>
+      <p class="pi-kick">{factsTitle}</p>
+      <dl>
+        {facts.map((f) => (
+          <div><dt>{f.label}</dt><dd>{f.href ? <a href={f.href} {...ext(f.external)}>{f.value}</a> : f.value}</dd></div>
+        ))}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="si-items" aria-labelledby="si-items-h">
+  <div class="container">
+    <div class="pi-head">
+      <h2 id="si-items-h" class="pi-h2">{itemsTitle}</h2>
+      {itemsLead && <p class="pi-lead">{itemsLead}</p>}
+    </div>
+    <ol class="si-grid">
+      {items.map((it, i) => (
+        <li>
+          <a href={it.href} {...ext(it.external)}>
+            <span class="si-grid__no">{pad(i + 1)}</span>
+            <span class="si-grid__t">{it.title}</span>
+            {it.desc && <span class="si-grid__d">{it.desc}</span>}
+            {it.meta && <span class="si-grid__m">{it.meta}</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<slot />
+
+{band && (
+  <section class="pi-band">
+    <div class="container pi-band__in">
+      <div>
+        <h2 class="pi-band__h">{band.title}</h2>
+        {band.text && <p class="pi-band__p">{band.text}</p>}
+      </div>
+      <div class="pi-band__actions">
+        {band.actions.map((a) => <a class={`btn ${a.primary ? 'btn-primary' : 'pi-btn-ghost'}`} href={a.href} {...ext(a.external)}>{a.label}</a>)}
+      </div>
+    </div>
+  </section>
+)}

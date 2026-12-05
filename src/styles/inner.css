@@ -246,3 +246,6 @@ html[data-page="doc"] main .ls-about h3 { margin: 24px 0 8px !important; font: 7
 .ls-list .publications-empty-title { font: 600 17px/1.4 var(--font-display); color: var(--p-ink); margin-bottom: 6px; }
 .ls-list .publications-empty p { margin: 0; color: var(--p-muted); font-size: 15px; line-height: 1.7; }
 @media (max-width: 767px) { .ls-row { align-items: start; } }
+.ls-cta__more { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 500; color: var(--p-inv-ink) !important; text-decoration: underline; text-decoration-color: var(--p-accent); text-underline-offset: 3px; }
+.ls-foot__grid > .ls-cta:only-child { grid-column: 1 / span 6; position: static; }
+@media (max-width: 1023px) { .ls-foot__grid > .ls-cta:only-child { grid-column: 1 / -1; } }

@@ -17,7 +17,7 @@ interface Props {
   note?: string;
   filterAll?: string;       // label of the "all" chip; filters appear when rows carry tags
   aboutTitle?: string;
-  cta?: { title: string; text?: string; facts?: { label: string; value: string }[]; label?: string; href?: string };
+  cta?: { title: string; text?: string; facts?: { label: string; value: string }[]; label?: string; href?: string; more?: { label: string; href: string } };
 }
 const { listTitle, count, columns = [], cols = '56px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr)', rows = [], empty, note, filterAll, aboutTitle, cta } = Astro.props;
 const tags = [...new Set(rows.map((r) => r.tag).filter(Boolean))] as string[];
@@ -63,10 +63,12 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
 {hasFoot && (
 <section class="ls-foot">
   <div class="container ls-foot__grid">
+    {(aboutTitle || Astro.slots.has('default')) && (
     <div class="ls-about">
       {aboutTitle && <h2 class="pi-h2">{aboutTitle}</h2>}
       <slot />
     </div>
+    )}
     {cta && (
       <aside class="ls-cta">
         <p class="ls-cta__title">{cta.title}</p>
@@ -77,6 +79,7 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
           </dl>
         )}
         {cta.label && cta.href && <a class="ls-cta__btn" href={cta.href}>{cta.label} <span aria-hidden="true">→</span></a>}
+        {cta.more && <a class="ls-cta__more" href={cta.more.href}>{cta.more.label} →</a>}
       </aside>
     )}
   </div>

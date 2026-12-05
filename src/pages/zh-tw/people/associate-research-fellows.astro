@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 ---
 <BaseLayout title="副研究員" description="隸屬於全景研究院的副研究員。">
@@ -9,129 +10,37 @@ import PageHero from '../../../components/PageHero.astro';
     breadcrumbs={[{ label: "學術成員", href: "/zh-tw/people" }, { label: "副研究員" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">研究員計劃資訊</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label:"頭銜",       value:"全景研究院副研究員" },
-              { label:"面向對象",      value:"博士生與早期職涯研究者" },
-              { label:"時長",    value:"通常 1 年，可續期" },
-              { label:"形式",      value:"遠端 / 分散式" },
-              { label:"成果要求",      value:"積極參與研究院項目" },
-              { label:"申請", value:"開放申請（滾動評審）" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:28px;display:flex;flex-direction:column;gap:8px;">
-            <a href="/zh-tw/collaboration/research-fellow-application" class="btn btn-primary" style="width:100%;justify-content:center;">立即申請</a>
-            <a href="/zh-tw/people/research-fellows" class="btn btn-secondary" style="width:100%;justify-content:center;">研究員</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">關於副研究員</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
-            副研究員身份面向正在研究院相關領域積極開展工作的博士生和早期職業研究者，並希望為研究院項目作出貢獻。副研究員參與進行中的項目、參加研究院活動，並可在研究院工作論文系列發表成果。
-          </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
-            副研究員是入門級學術隸屬身份，使新興學者能夠在研究院共同體中建立研究檔案。持續為研究院項目作出貢獻的副研究員，可被考慮晉升為研究員。
-          </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
-            研究院特別鼓勵研究主題與本院研究領域相關的博士生，以及希望建立活躍研究出版記錄的早期職業研究者申請。
-          </p>
-
-          <div style="padding:24px;background:var(--bg-soft);border:1px solid var(--border-light);">
-            <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:8px;">目前成員</div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Hengjie Wang, M.A.</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">全景研究院副研究員</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：中國哲學與思想史，尤以道家與儒家思想研究為重點。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Dr. Xinhuan Zeng</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">全景研究院副研究員</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：舞蹈學與表演藝術研究；非物質文化遺產的保護與傳承。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Qilong Wang</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員 · 健康與醫學研究中心主任</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：甘肅中醫藥大學，甘肅省蘭州市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：臨床精神病學；情緒障礙研究，尤以憂鬱症為重點。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Dr. Cheng Chen</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">全景研究院副研究員</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：編導與創作實踐；場域特定舞蹈；舞蹈教育；中韓傳統舞蹈身體技術比較研究；數位舞蹈。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Dr. Junyu Zhu</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員 · 政策與社會研究中心主任</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：北京師範大學政府管理學院，北京市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：公共行政與公共治理研究。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Dr. Yanlin Feng</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">全景研究院副研究員</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：古典音樂研究；聲樂藝術與演唱實踐。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Jiahong Ao</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：廣州應用科技學院音樂學院，廣東省肇慶市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：音樂分析與分析理論；音樂時間性研究；公共音樂理論及其社會傳播。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Xiaoyue Yan</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：廣州應用科技學院音樂學院，廣東省肇慶市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：鋼琴教學法；高等音樂教育；音樂專業人才的職業發展與可遷移能力培養；藝術傳播。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Dr. Jiale Li</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">全景研究院副研究員</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：聲樂表演與教學；歌劇研究。</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Mengzhou Wu</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：中共寧國市委黨校（寧國行政學院），安徽省宣城市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：馬克思主義哲學；政治理論；當代中國政治思想；治理與現代公共生活</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Xinmeng Wang</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：安徽工業經濟職業技術學院馬克思主義學院，安徽省合肥市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：馬克思主義理論；思想政治教育；政治哲學；高等教育治理</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Rongli Xu</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：中共寧國市委黨校（寧國行政學院），安徽省宣城市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：新經濟形態（「四新經濟」）；技術與產業變革；經濟治理與制度創新</p>
-            </div>
-            <div style="padding:16px 0;border-bottom:1px solid var(--border-light);">
-              <h3 style="font-family:var(--font-sans);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:4px;">Feifei Chen</h3>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">全景研究院副研究員</div>
-              <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">所屬單位：武漢東湖學院護理與健康管理學院，湖北省武漢市，中國</div>
-              <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">研究方向：護理與健康管理；臨床護理實踐；助產與孕產婦健康護理。</p>
-            </div>
-            <p style="font-size:14.5px;color:var(--text-secondary);margin:16px 0 0;line-height:1.7;">
-              研究院將持續滾動接受副研究員計劃的申請。獲聘副研究員將在任命後列於本頁。
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ListPage
+    listTitle="目前成員"
+    count="共 13 人"
+    columns={["序號", "姓名", "職銜與單位", "研究興趣"]}
+    rows={[
+      { title: "Hengjie Wang, M.A.", lines: ["全景研究院副研究員"], text: "中國哲學與思想史，尤以道家與儒家思想研究為重點。" },
+      { title: "Dr. Xinhuan Zeng", lines: ["全景研究院副研究員"], text: "舞蹈學與表演藝術研究；非物質文化遺產的保護與傳承。" },
+      { title: "Qilong Wang", lines: ["全景研究院副研究員 · 健康與醫學研究中心主任", "所屬單位：甘肅中醫藥大學，甘肅省蘭州市，中國"], text: "臨床精神病學；情緒障礙研究，尤以憂鬱症為重點。" },
+      { title: "Dr. Cheng Chen", lines: ["全景研究院副研究員"], text: "編導與創作實踐；場域特定舞蹈；舞蹈教育；中韓傳統舞蹈身體技術比較研究；數位舞蹈。" },
+      { title: "Dr. Junyu Zhu", lines: ["全景研究院副研究員 · 政策與社會研究中心主任", "所屬單位：北京師範大學政府管理學院，北京市，中國"], text: "公共行政與公共治理研究。" },
+      { title: "Dr. Yanlin Feng", lines: ["全景研究院副研究員"], text: "古典音樂研究；聲樂藝術與演唱實踐。" },
+      { title: "Jiahong Ao", lines: ["全景研究院副研究員", "所屬單位：廣州應用科技學院音樂學院，廣東省肇慶市，中國"], text: "音樂分析與分析理論；音樂時間性研究；公共音樂理論及其社會傳播。" },
+      { title: "Xiaoyue Yan", lines: ["全景研究院副研究員", "所屬單位：廣州應用科技學院音樂學院，廣東省肇慶市，中國"], text: "鋼琴教學法；高等音樂教育；音樂專業人才的職業發展與可遷移能力培養；藝術傳播。" },
+      { title: "Dr. Jiale Li", lines: ["全景研究院副研究員"], text: "聲樂表演與教學；歌劇研究。" },
+      { title: "Mengzhou Wu", lines: ["全景研究院副研究員", "所屬單位：中共寧國市委黨校（寧國行政學院），安徽省宣城市，中國"], text: "馬克思主義哲學；政治理論；當代中國政治思想；治理與現代公共生活" },
+      { title: "Xinmeng Wang", lines: ["全景研究院副研究員", "所屬單位：安徽工業經濟職業技術學院馬克思主義學院，安徽省合肥市，中國"], text: "馬克思主義理論；思想政治教育；政治哲學；高等教育治理" },
+      { title: "Rongli Xu", lines: ["全景研究院副研究員", "所屬單位：中共寧國市委黨校（寧國行政學院），安徽省宣城市，中國"], text: "新經濟形態（「四新經濟」）；技術與產業變革；經濟治理與制度創新" },
+      { title: "Feifei Chen", lines: ["全景研究院副研究員", "所屬單位：武漢東湖學院護理與健康管理學院，湖北省武漢市，中國"], text: "護理與健康管理；臨床護理實踐；助產與孕產婦健康護理。" }
+    ]}
+    note="研究院將持續滾動接受副研究員計劃的申請。獲聘副研究員將在任命後列於本頁。"
+    aboutTitle="關於副研究員"
+    cta={{ title: "研究員計劃資訊", facts: [{ label: "頭銜", value: "全景研究院副研究員" }, { label: "面向對象", value: "博士生與早期職涯研究者" }, { label: "時長", value: "通常 1 年，可續期" }, { label: "形式", value: "遠端 / 分散式" }, { label: "成果要求", value: "積極參與研究院項目" }, { label: "申請", value: "開放申請（滾動評審）" }], label: "立即申請", href: "/zh-tw/collaboration/research-fellow-application" }}
+  >
+      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+        副研究員身份面向正在研究院相關領域積極開展工作的博士生和早期職業研究者，並希望為研究院項目作出貢獻。副研究員參與進行中的項目、參加研究院活動，並可在研究院工作論文系列發表成果。
+      </p>
+      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+        副研究員是入門級學術隸屬身份，使新興學者能夠在研究院共同體中建立研究檔案。持續為研究院項目作出貢獻的副研究員，可被考慮晉升為研究員。
+      </p>
+      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+        研究院特別鼓勵研究主題與本院研究領域相關的博士生，以及希望建立活躍研究出版記錄的早期職業研究者申請。
+      </p>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:1fr 2fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

@@ -675,8 +675,8 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
 
 /* ── Site bar extras: the Institute's logo, the language picker and the theme toggle ── */
 .site-nav .nav__logo { flex: none; }
-.site-nav .nav__logo img { height: 46px; width: auto; max-width: none; margin-left: -7px; }
-.footer__logo img { height: 48px; width: auto; max-width: none; }
+.site-nav .nav__logo img { height: 26px; width: auto; max-width: none; }
+.footer__logo img { height: 30px; width: auto; max-width: none; }
 .site-nav .nav__actions { gap: var(--s-2); }
 .site-nav .nav__actions .btn { margin-left: var(--s-2); }
 .site-nav .menu-col a[aria-current="page"] { color: var(--action); }
@@ -687,7 +687,7 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
   .site-nav .nav__actions .lang-current-short { display: inline; }
 }
 @media (max-width: 1023px) {
-  .site-nav .nav__logo img { height: 40px; }
+  .site-nav .nav__logo img { height: 24px; }
   .nav.is-open .nav__actions .lang-picker, .nav.is-open .nav__actions .theme-toggle { justify-self: start; }
   .nav.is-open .nav__actions { grid-template-columns: auto auto 1fr; align-items: center; }
   .nav.is-open .nav__actions .btn { grid-column: 1 / -1; margin-left: 0; }
@@ -709,7 +709,7 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
 .site-nav .lang-trigger:hover, .site-nav .theme-toggle:hover, .site-nav .lang-picker[open] .lang-trigger { border-color: var(--line-strong); background: none; }
 .site-nav .theme-toggle { width: 44px; }
 @media (max-width: 639px) {
-  .site-nav .nav__logo img { height: 32px; margin-left: -5px; }
+  .site-nav .nav__logo img { height: 22px; }
   .site-nav:not(.is-open) .nav__actions .btn { padding-inline: 14px; font-size: 14px; margin-left: 0; }
 }
 @media (max-width: 379px) {

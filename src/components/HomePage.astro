@@ -129,30 +129,28 @@ const sw = {
   en: { kicker: 'Panorama Research Institute', place: 'Hong Kong, since 2026', parent: 'A research institute of Panorama Scholarly Group',
         labels: ['Research', 'Work', 'Sponsorship', 'Announcements', 'Governance'],
         cols: ['No.', 'Article', 'Journal', 'Year'],
-        facts: [['7', 'research areas', '/research-areas'], ['6', 'research centres', '/research-centers'], ['4', 'projects running', '/projects'], ['7', 'governance policies', '/charter'], ['2026', 'founded in Hong Kong', '/about']],
-        factsLabel: 'The Institute in figures',
+        latest: 'Latest from the Institute', latestArt: 'Sponsored article',
         stLabel: 'Mission',
         st: ['Panorama Research Institute studies how scholarship is published, indexed and judged, and it keeps ', 'its academic judgment its own', ' while Panorama Scholarly Group carries the legal and administrative work.'] },
   'zh-cn': { kicker: '全景研究院', place: '香港，2026 年设立', parent: '全景学术集团设立的研究院',
         labels: ['研究', '工作', '资助', '公告', '治理'],
         cols: ['编号', '论文', '期刊', '年份'],
-        facts: [['7', '个研究领域', '/research-areas'], ['6', '个研究中心', '/research-centers'], ['4', '个进行中的项目', '/projects'], ['7', '项治理政策', '/charter'], ['2026', '年在香港设立', '/about']],
-        factsLabel: '研究院概况',
+        latest: '研究院最新动态', latestArt: '资助论文',
         stLabel: '使命',
         st: ['全景研究院研究学术成果如何出版、索引与评价；全景学术集团承担法律与行政事务，研究院则', '保有独立的学术判断', '。'] },
   'zh-tw': { kicker: '全景研究院', place: '香港，2026 年設立', parent: '全景學術集團設立的研究院',
         labels: ['研究', '工作', '資助', '公告', '治理'],
         cols: ['編號', '論文', '期刊', '年份'],
-        facts: [['7', '個研究領域', '/research-areas'], ['6', '個研究中心', '/research-centers'], ['4', '個進行中的項目', '/projects'], ['7', '項治理政策', '/charter'], ['2026', '年在香港設立', '/about']],
-        factsLabel: '研究院概況',
+        latest: '研究院最新動態', latestArt: '資助論文',
         stLabel: '使命',
         st: ['全景研究院研究學術成果如何出版、索引與評價；全景學術集團承擔法律與行政事務，研究院則', '保有獨立的學術判斷', '。'] },
 }[lang];
+const latestArticle = articles[0];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<!-- ── Hero: the name set large on the left, the Institute in figures as a ruled index on the right;
-     the founding year is the one red block (the page's focal point) ── -->
+<!-- ── Hero: the name set large on the left, the latest from the Institute on the right as
+     the one red block (the page's focal point) ── -->
 <section class="sw-hero" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="sw-hero__meta">
@@ -169,13 +167,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <a class="sw-link" href="#areas">{c.secondary}</a>
         </div>
       </div>
-      <ul class="sw-facts" aria-label={sw.factsLabel}>
-        {sw.facts.map(([n, label, path], i) => (
-          <li class={i === sw.facts.length - 1 ? 'sw-facts__red' : undefined}>
-            <a href={href(path)}><span class="sw-facts__n">{n}</span><span class="sw-facts__l">{label}</span></a>
-          </li>
-        ))}
-      </ul>
+      <aside class="sw-latest" aria-labelledby="latest-h">
+        <p id="latest-h" class="sw-latest__label">{sw.latest}</p>
+        <a class="sw-latest__lead" href={latestArticle.url} target="_blank" rel="noopener noreferrer">
+          <span class="sw-latest__tag">{sw.latestArt}</span>
+          <span class="sw-latest__title">{latestArticle.title}</span>
+          <span class="sw-latest__meta">{latestArticle.journal}, {latestArticle.year}</span>
+        </a>
+        <ul class="sw-latest__list">
+          {announcements.slice(0, 2).map((item) => (
+            <li><a href={localizeAnnouncementHref(lang, item.slug)}><time>{item.date}</time><span>{item.title}</span></a></li>
+          ))}
+        </ul>
+        <a class="sw-latest__all" href={href('/announcements')}>{c.annAll}</a>
+      </aside>
     </div>
   </div>
 </section>

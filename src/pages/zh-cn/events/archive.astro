@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 ---
 <BaseLayout title="活动档案" description="全景研究院举办的历史活动。">
@@ -9,26 +10,18 @@ import PageHero from '../../../components/PageHero.astro';
     breadcrumbs={[{ label: "学术活动", href: "/zh-cn/events" }, { label: "档案" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:720px;">
-        <div class="statement-box" style="margin-bottom:40px;">
-          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:10px;">档案说明</div>
-          <p style="font-size:15.5px;line-height:1.8;color:var(--text-secondary);margin:0;">
-            全景研究院成立于 2026 年，目前处于基础建设阶段。尚无已完成并归档的活动。研究院首批活动结束后，本页面将更新。
-          </p>
-        </div>
-
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:24px;">
+  <ListPage
+    listTitle="往期活动"
+    columns={["序号", "名称", "类型", "说明", "时间"]}
+    cols="56px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.4fr) 120px"
+    rows={[]}
+    empty="全景研究院成立于 2026 年，目前处于基础建设阶段。尚无已完成并归档的活动。研究院首批活动结束后，本页面将更新。"
+    cta={{ title: "参与方式", label: "即将开展的活动", href: "/zh-cn/events" }}
+  >
+      <p>
           已完成活动将在此归档，并记录活动日期、议程、参与者以及形成的成果，包括可提供的会议论文集、摘要或录音录像。
         </p>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/zh-cn/events" class="btn btn-primary">即将开展的活动</a>
-          <a href="/zh-cn/events/conferences" class="btn btn-secondary">学术会议</a>
-          <a href="/zh-cn/events/seminars" class="btn btn-secondary">学术研讨会</a>
-        </div>
-      </div>
-    </div>
-  </section>
+      <p><a class="pi-more" href="/zh-cn/events/conferences">学术会议 →</a></p>
+      <p><a class="pi-more" href="/zh-cn/events/seminars">学术研讨会 →</a></p>
+  </ListPage>
 </BaseLayout>

@@ -6,7 +6,7 @@
 */
 import '../../styles/inner.css';
 
-interface Row { title: string; href?: string; external?: boolean; lines?: string[]; text?: string; aside?: string; tag?: string }
+interface Row { title: string; href?: string; external?: boolean; lines?: string[] | null; text?: string; aside?: string; tag?: string }
 interface Props {
   listTitle: string;
   count?: string;
@@ -49,8 +49,8 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
           <span class="ls-name" role="cell">
             {r.href ? <a href={r.href} target={r.external ? '_blank' : undefined} rel={r.external ? 'noopener' : undefined} set:html={r.title} /> : <strong set:html={r.title} />}
           </span>
-          <span class="ls-lines" role="cell">{(r.lines || []).map((l) => <span set:html={l} />)}</span>
-          <span class="ls-text" role="cell" set:html={r.text || ''} />
+          {r.lines != null && <span class="ls-lines" role="cell">{r.lines.map((l) => <span set:html={l} />)}</span>}
+          {r.text !== undefined && <span class="ls-text" role="cell" set:html={r.text} />}
           {r.aside !== undefined && <span class="ls-aside" role="cell" set:html={r.aside} />}
         </div>
       ))}

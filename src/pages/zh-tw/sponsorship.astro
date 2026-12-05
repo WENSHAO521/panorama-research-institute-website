@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
 import { journalArticles } from '../../data/journalArticles';
 import { sponsoredBooks } from '../../data/sponsoredBooks';
 
@@ -14,27 +15,19 @@ const bookCount = sponsoredBooks.length;
     breadcrumbs={[{ label: "資助" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:760px;margin-bottom:40px;">
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);">
-          研究院資助本院成員以外的學者和機構的學術成果，包括期刊論文和圖書。每項資助均以資助編號記錄，並在成果中披露。資助支持成果的出版，但不賦予對其編輯決策或同行評審結果的任何權限。研究院成員的成果列於“出版成果”。
-        </p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
-        <a href="/zh-tw/sponsorship/journal-articles" style="display:block;padding:28px;border:1px solid var(--border-light);background:var(--bg-main);text-decoration:none;">
-          <div style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">期刊論文</div>
-          <div style="font-size:14.5px;color:var(--text-secondary);">{articleCount > 0 ? `${articleCount} 篇資助論文` : "暫無"}</div>
-        </a>
-        <a href="/zh-tw/sponsorship/books" style="display:block;padding:28px;border:1px solid var(--border-light);background:var(--bg-main);text-decoration:none;">
-          <div style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">圖書</div>
-          <div style="font-size:14.5px;color:var(--text-secondary);">{bookCount > 0 ? `${bookCount} 部資助圖書` : "暫無"}</div>
-        </a>
-        <a href="/zh-tw/publications" style="display:block;padding:28px;border:1px solid var(--border-light);background:var(--bg-main);text-decoration:none;">
-          <div style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">研究院成員的成果</div>
-          <div style="font-size:14.5px;color:var(--text-secondary);">查看出版成果</div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <SectionIndex
+    feature={{ kicker: "資助說明", title: "研究院資助的作品", text: "研究院資助本院成員以外的學者和機構的學術成果，包括期刊論文和圖書。每項資助均以資助編號記錄，並在成果中披露。資助支持成果的出版，但不賦予對其編輯決策或同行評審結果的任何權限。研究院成員的成果列於“出版成果”。" }}
+    factsTitle="概況"
+    facts={[
+      { label: "資助論文", value: String(articleCount), href: "/zh-tw/sponsorship/journal-articles" },
+      { label: "資助圖書", value: String(bookCount), href: "/zh-tw/sponsorship/books" },
+    ]}
+    itemsTitle="資助作品"
+    itemsLead="研究院成員的作品列在出版成果欄目。"
+    items={[
+      { title: "期刊論文", href: "/zh-tw/sponsorship/journal-articles", meta: articleCount > 0 ? String(articleCount) : "暫無" },
+      { title: "圖書", href: "/zh-tw/sponsorship/books", meta: bookCount > 0 ? String(bookCount) : "暫無" },
+      { title: "研究院成員的成果", href: "/zh-tw/publications", meta: "查看出版成果" },
+    ]}
+  />
 </BaseLayout>

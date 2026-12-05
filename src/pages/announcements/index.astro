@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 import { getAnnouncementCategories, getAnnouncementsByCategory, localizeAnnouncementHref } from '../../data/announcements';
 import type { Lang } from '../../i18n/utils';
 
 const lang = (Astro.currentLocale as Lang) ?? 'en';
 const categories = getAnnouncementCategories(lang);
+const rows = categories.flatMap((cat) => getAnnouncementsByCategory(lang, cat.key).map((item) => ({
+  title: item.title, href: localizeAnnouncementHref(lang, item.slug), lines: [item.date], text: item.summary || '', aside: cat.label, tag: cat.label,
+}))).sort((x, y) => (x.lines[0] < y.lines[0] ? 1 : -1));
 ---
 
 <BaseLayout
@@ -18,36 +22,18 @@ const categories = getAnnouncementCategories(lang);
     breadcrumbs={[{ label: "Announcements" }]}
   />
 
-  {categories.map((cat, i) => {
-    const items = getAnnouncementsByCategory(lang, cat.key);
-    return (
-      <section class="section" style={`background:${i % 2 === 0 ? 'var(--bg-white)' : 'var(--bg-main)'};${i > 0 ? 'border-top:1px solid var(--border-light);' : ''}`}>
-        <div class="container">
-          <div style="margin-bottom:32px;">
-            <h2 class="section-title" style="margin-bottom:12px;">{cat.label}</h2>
-            <p class="section-desc">{cat.desc}</p>
-          </div>
-          {items.length > 0 ? (
-            <div>
-              {items.map((item) => (
-                <a href={localizeAnnouncementHref(lang, item.slug)} class="announcement-item">
-                  <div class="announcement-meta">
-                    <span class="announcement-date">{item.date}</span>
-                    <span class="tag tag-steel">{item.tag}</span>
-                  </div>
-                  <div>
-                    <h3 class="announcement-title">{item.title}</h3>
-                    {item.summary && <p class="announcement-desc">{item.summary}</p>}
-                    <span class="announcement-link">Read more</span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p style="font-size:14.5px;color:var(--text-muted);">No announcements in this category yet.</p>
-          )}
-        </div>
-      </section>
-    );
-  })}
+  <ListPage
+    listTitle="Announcements"
+    count={"{n} announcements".replace('{n}', String(rows.length))}
+    filterAll="All"
+    columns={["No.", "Title", "Date", "Summary", "Category"]}
+    cols="56px minmax(0,1.6fr) 120px minmax(0,1.8fr) 120px"
+    rows={rows}
+    aboutTitle="About the categories"
+    cta={{ title: "Subscribe", text: "New announcements appear in the RSS feed automatically.", label: "RSS feed", href: "/announcements/feed.xml" }}
+  >
+    <div class="ls-defs">
+      {categories.map((cat) => <div><strong>{cat.label}</strong><span>{cat.desc}</span></div>)}
+    </div>
+  </ListPage>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/inner.css';
 import PageHero from '../../../components/PageHero.astro';
 ---
 <BaseLayout title="研究報告範本" description="下載全景研究院官方研究報告範本。">
@@ -9,9 +10,9 @@ import PageHero from '../../../components/PageHero.astro';
     breadcrumbs={[{ label: "資源", href: "/zh-tw/resources" }, { label: "範本", href: "/zh-tw/resources/templates" }, { label: "研究報告範本" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
+      <div class="fm__grid">
         <div>
           <div class="section-label">範本資訊</div>
           <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">

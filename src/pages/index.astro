@@ -7,6 +7,6 @@ import type { Lang } from '../i18n/utils';
 const lang = (Astro.currentLocale as Lang) ?? 'en';
 ---
 
-<BaseLayout title="Panorama Research Institute" description={getSiteDescription(lang)}>
+<BaseLayout title="Panorama Research Institute" description={getSiteDescription(lang)} home>
   <HomePage lang={lang} />
 </BaseLayout>

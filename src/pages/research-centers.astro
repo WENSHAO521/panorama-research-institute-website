@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionIndex from '../components/inner/SectionIndex.astro';
 import { getResearchCenters } from '../data/site';
 import type { Lang } from '../i18n/utils';
 
@@ -19,84 +20,23 @@ const researchCenters = getResearchCenters(lang);
   />
 
   <!-- Overview -->
-  <section class="section-compact" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:760px;">
-        <p style="font-size:17px;line-height:1.8;color:var(--text-secondary);">
-          Each research center has a focused thematic mandate, a dedicated team of researchers, and operates with academic independence within the Institute's governance framework. Centers support research projects, produce publications, organize events, and build partnerships relevant to their domain.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Centers -->
-  <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Core Research Centers</div>
-      <h2 class="section-title">Active Centers</h2>
-      <div style="margin-top:8px;">
-        {researchCenters.filter(c => !c.upcoming).map((center) => (
-          <div class="center-card">
-            <div class="center-num">{center.num}</div>
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:6px;">{center.name}</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                {center.areas.map((a) => <span class="tag">{a}</span>)}
-              </div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-              <a href={center.href} class="btn btn-secondary" style="white-space:nowrap;">View Center</a>
-              <span class="tag tag-active" style="align-self:flex-end;">Active</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Upcoming Centers -->
-  <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Future Research Centers</div>
-      <h2 class="section-title">Planned Expansion</h2>
-      <p class="section-desc" style="margin-bottom:40px;">
-        The following centers are planned as part of the Institute's development roadmap.
-      </p>
-      <div style="margin-top:8px;">
-        {researchCenters.filter(c => c.upcoming).map((center) => (
-          <div class="center-card" style="opacity:0.7;">
-            <div class="center-num">{center.num}</div>
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:6px;">{center.name}</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                {center.areas.map((a) => <span class="tag">{a}</span>)}
-              </div>
-            </div>
-            <div>
-              <span class="tag">Upcoming</span>
-            </div>
-          </div>
-        ))}
-
-        {[
-          { num: "07", name: "Center for Education and Learning Research", areas: ["Education Policy", "Higher Education", "Learning Science"] },
-        ].map((center) => (
-          <div class="center-card" style="opacity:0.65;">
-            <div class="center-num">{center.num}</div>
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:6px;">{center.name}</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                {center.areas.map((a) => <span class="tag">{a}</span>)}
-              </div>
-            </div>
-            <span class="tag">Planned</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Center Governance -->
+  <SectionIndex
+    feature={{ kicker: "Research centres", title: "How centres work", text: "Each research center has a focused thematic mandate, a dedicated team of researchers, and operates with academic independence within the Institute's governance framework. Centers support research projects, produce publications, organize events, and build partnerships relevant to their domain." }}
+    factsTitle="At a glance"
+    facts={[
+      { label: "Active centres", value: String(researchCenters.filter((c) => !c.upcoming).length) },
+      { label: "Opening soon", value: String(researchCenters.filter((c) => c.upcoming).length) },
+      { label: "Planned", value: "1" },
+      { label: "Research areas", value: "7", href: "/research-areas" },
+    ]}
+    itemsTitle="All research centres"
+    itemsLead="Five centres run now, one opens soon and one is planned. Each has its own page with its team, projects and papers."
+    items={[
+      ...researchCenters.map((c) => ({ title: c.name, desc: c.areas.join(' · '), href: c.href, meta: c.upcoming ? "Opening soon" : "Active" })),
+      { title: "Center for Education and Learning Research", desc: "Education Policy · Higher Education · Learning Science", href: "/research-areas", meta: "Planned" },
+    ]}
+    band={{ title: "Interested in joining a research center?", text: "Apply as a visiting scholar, research fellow, or submit a research project proposal.", actions: [{ label: "Visiting Scholar", href: "/collaboration/visiting-scholar-application", primary: true }, { label: "Research Fellow", href: "/collaboration/research-fellow-application" }] }}
+  >
   <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Center Governance</div>
@@ -118,20 +58,5 @@ const researchCenters = getResearchCenters(lang);
       </div>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:8px;">Interested in joining a research center?</h2>
-          <p style="font-size:15px;color:var(--text-secondary);">Apply as a visiting scholar, research fellow, or submit a research project proposal.</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/collaboration/visiting-scholar-application" class="btn btn-primary">Visiting Scholar</a>
-          <a href="/collaboration/research-fellow-application"  class="btn btn-secondary">Research Fellow</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>

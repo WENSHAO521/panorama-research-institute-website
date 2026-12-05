@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 import SponsoredBookList from '../../../components/SponsoredBookList.astro';
 ---
@@ -10,9 +11,9 @@ import SponsoredBookList from '../../../components/SponsoredBookList.astro';
     breadcrumbs={[{ label: "资助", href: "/zh-cn/sponsorship" }, { label: "资助图书" }]}
   />
 
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
+  <ListPage listTitle="资助图书">
+    <Fragment slot="list">
       <SponsoredBookList lang="zh-cn" />
-    </div>
-  </section>
+    </Fragment>
+  </ListPage>
 </BaseLayout>

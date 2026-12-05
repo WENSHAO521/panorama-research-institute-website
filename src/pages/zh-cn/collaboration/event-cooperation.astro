@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/inner.css';
 import PageHero from '../../../components/PageHero.astro';
 import FormSubmitFields from '../../../components/FormSubmitFields.astro';
 import FormPrivacyNotice from '../../../components/FormPrivacyNotice.astro';
@@ -11,9 +12,9 @@ import FormPrivacyNotice from '../../../components/FormPrivacyNotice.astro';
     breadcrumbs={[{ label: "学术合作", href: "/zh-cn/collaboration" }, { label: "活动合作" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
+      <div class="fm__grid">
         <div>
           <div class="section-label">活动类型</div>
           <div style="display:flex;flex-direction:column;gap:0;margin-top:8px;border:1px solid var(--border-light);">

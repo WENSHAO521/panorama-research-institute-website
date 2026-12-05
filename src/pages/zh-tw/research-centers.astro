@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
 import { getResearchCenters } from '../../data/site';
 import type { Lang } from '../../i18n/utils';
 
@@ -19,84 +20,23 @@ const researchCenters = getResearchCenters(lang);
   />
 
   <!-- Overview -->
-  <section class="section-compact" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:760px;">
-        <p style="font-size:17px;line-height:1.8;color:var(--text-secondary);">
-          每個研究中心都有聚焦的主題任務和專門研究團隊，並在研究院治理框架內保持學術獨立。各中心支持研究項目、產出出版成果、組織活動，並建設與其領域相關的夥伴關係。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Centers -->
-  <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">核心研究中心</div>
-      <h2 class="section-title">運行中的研究中心</h2>
-      <div style="margin-top:8px;">
-        {researchCenters.filter(c => !c.upcoming).map((center) => (
-          <div class="center-card">
-            <div class="center-num">{center.num}</div>
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:6px;">{center.name}</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                {center.areas.map((a) => <span class="tag">{a}</span>)}
-              </div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
-              <a href={center.href} class="btn btn-secondary" style="white-space:nowrap;">查看中心</a>
-              <span class="tag tag-active" style="align-self:flex-end;">進行中</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Upcoming Centers -->
-  <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">未來研究中心</div>
-      <h2 class="section-title">規劃拓展</h2>
-      <p class="section-desc" style="margin-bottom:40px;">
-        以下中心是研究院發展路線圖中的規劃組成部分。
-      </p>
-      <div style="margin-top:8px;">
-        {researchCenters.filter(c => c.upcoming).map((center) => (
-          <div class="center-card" style="opacity:0.7;">
-            <div class="center-num">{center.num}</div>
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:6px;">{center.name}</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                {center.areas.map((a) => <span class="tag">{a}</span>)}
-              </div>
-            </div>
-            <div>
-              <span class="tag">即將開展</span>
-            </div>
-          </div>
-        ))}
-
-        {[
-          { num: "07", name: "教育與學習研究中心", areas: ["教育政策", "高等教育", "學習科學"] },
-        ].map((center) => (
-          <div class="center-card" style="opacity:0.65;">
-            <div class="center-num">{center.num}</div>
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:6px;">{center.name}</h2>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                {center.areas.map((a) => <span class="tag">{a}</span>)}
-              </div>
-            </div>
-            <span class="tag">規劃中</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Center Governance -->
+  <SectionIndex
+    feature={{ kicker: "研究中心", title: "中心如何運作", text: "每個研究中心都有聚焦的主題任務和專門研究團隊，並在研究院治理框架內保持學術獨立。各中心支持研究項目、產出出版成果、組織活動，並建設與其領域相關的夥伴關係。" }}
+    factsTitle="概況"
+    facts={[
+      { label: "運行中的中心", value: String(researchCenters.filter((c) => !c.upcoming).length) },
+      { label: "即將成立", value: String(researchCenters.filter((c) => c.upcoming).length) },
+      { label: "規劃中", value: "1" },
+      { label: "研究領域", value: "7", href: "/zh-tw/research-areas" },
+    ]}
+    itemsTitle="全部研究中心"
+    itemsLead="五個中心正在運行，一個即將成立，一個在規劃中。每個中心都有專頁，介紹團隊、項目和論文。"
+    items={[
+      ...researchCenters.map((c) => ({ title: c.name, desc: c.areas.join(' · '), href: c.href, meta: c.upcoming ? "即將成立" : "運行中" })),
+      { title: "教育與學習研究中心", desc: "教育政策 · 高等教育 · 學習科學", href: "/zh-tw/research-areas", meta: "規劃中" },
+    ]}
+    band={{ title: "有意加入研究中心？", text: "申請訪問學者、研究員，或提交研究項目提案。", actions: [{ label: "訪問學者", href: "/zh-tw/collaboration/visiting-scholar-application", primary: true }, { label: "研究員", href: "/zh-tw/collaboration/research-fellow-application" }] }}
+  >
   <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">研究中心治理</div>
@@ -118,20 +58,5 @@ const researchCenters = getResearchCenters(lang);
       </div>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:8px;">有意加入研究中心？</h2>
-          <p style="font-size:15px;color:var(--text-secondary);">申請訪問學者、研究員，或提交研究項目提案。</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/zh-tw/collaboration/visiting-scholar-application" class="btn btn-primary">訪問學者</a>
-          <a href="/zh-tw/collaboration/research-fellow-application"  class="btn btn-secondary">研究員</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>

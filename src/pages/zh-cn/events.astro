@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
 import { getUpcomingEvents } from '../../data/site';
 import type { Lang } from '../../i18n/utils';
 
@@ -22,17 +23,27 @@ import EventsEmpty from '../../components/EventsEmpty.astro';
   />
 
   <!-- Event types nav -->
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        {["全部活动", "学术会议", "学术研讨会", "工作坊", "论文征稿", "章节征集", "培训项目", "往期活动"].map((t, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button">{t}</button>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Upcoming Events -->
+  <SectionIndex
+    feature={{ kicker: "培训", title: "能力建设与培训", text: "研究院为研究人员、期刊编辑和学术专业人员提供培训工作坊和项目，领域包括学术出版、研究方法、同行评审和出版伦理。", href: "/zh-cn/events/training-programs", linkLabel: "查看培训项目" }}
+    factsTitle="概况"
+    facts={[
+      { label: "即将举行的活动", value: String(upcomingEvents.length) },
+      { label: "开放征稿", value: String(calls.length), href: "/zh-cn/events/calls-for-papers" },
+      { label: "活动档案", value: "往期活动", href: "/zh-cn/events/archive" },
+    ]}
+    itemsTitle="活动类别"
+    itemsLead="每类活动都有专页，介绍日程、征稿和参与方式。"
+    items={[
+      { title: "学术会议", href: "/zh-cn/events/conferences" },
+      { title: "学术研讨会", href: "/zh-cn/events/seminars" },
+      { title: "工作坊", href: "/zh-cn/events/workshops" },
+      { title: "论文征稿", href: "/zh-cn/events/calls-for-papers" },
+      { title: "章节征集", href: "/zh-cn/events/calls-for-chapters" },
+      { title: "培训项目", href: "/zh-cn/events/training-programs" },
+      { title: "往期活动", href: "/zh-cn/events/archive" },
+    ]}
+    band={{ title: "有意联合举办活动？", text: "研究院欢迎提交学术活动合作提案。", actions: [{ label: "活动合作提案", href: "/zh-cn/collaboration/event-cooperation", primary: true }] }}
+  >
   <section class="section" style="background:var(--bg-main);">
     <div class="container">
       <div class="section-label">即将开展的活动</div>
@@ -61,8 +72,6 @@ import EventsEmpty from '../../components/EventsEmpty.astro';
       </div>
     </div>
   </section>
-
-  <!-- Calls -->
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">当前征集</div>
@@ -92,35 +101,5 @@ import EventsEmpty from '../../components/EventsEmpty.astro';
       </div>
     </div>
   </section>
-
-  <!-- Training Programs -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">培训项目</div>
-      <h2 style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:16px;font-weight:400;">能力建设与培训</h2>
-      <p style="font-size:16px;line-height:1.75;color:var(--text-secondary);max-width:640px;margin-bottom:28px;">
-        研究院为研究人员、期刊编辑和学术专业人员提供培训工作坊和项目，领域包括学术出版、研究方法、同行评审和出版伦理。
-      </p>
-      <a href="/zh-cn/events/training-programs" class="btn btn-secondary">查看培训项目</a>
-    </div>
-  </section>
-
-  <!-- Propose an Event -->
-  <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">有意联合举办活动？</h2>
-          <p style="font-size:14.5px;color:var(--text-secondary);">研究院欢迎提交学术活动合作提案。</p>
-        </div>
-        <a href="/zh-cn/collaboration/event-cooperation" class="btn btn-primary">活动合作提案</a>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>
-
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:120px 1fr 180px"] { grid-template-columns: 1fr !important; }
-}
-</style>

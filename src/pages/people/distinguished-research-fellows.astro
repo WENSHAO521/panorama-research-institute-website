@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 ---
 <BaseLayout title="Distinguished Research Fellows" description="Distinguished Research Fellows honored by Panorama Research Institute.">
@@ -10,52 +11,21 @@ import PageHero from '../../components/PageHero.astro';
     tag="By Invitation"
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">Appointment Details</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label:"Title",       value:"Distinguished Research Fellow, Panorama Research Institute" },
-              { label:"Target",      value:"Senior scholars of exceptional academic standing" },
-              { label:"Duration",    value:"2–3 years, renewable" },
-              { label:"Format",      value:"Remote or in-person, flexible" },
-              { label:"Selection",   value:"By invitation of Institute leadership" },
-              { label:"Contact",     value:"fellows@panorama-sg.com" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:28px;">
-            <a href="/contact" class="btn btn-primary" style="width:100%;justify-content:center;">Contact the Institute</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">About the Distinguished Research Fellow Appointment</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
-            Distinguished Research Fellow is an honorary title conferred on senior scholars who have demonstrated exceptional academic achievement and are recognized for sustained contribution to fields aligned with the Institute's research areas. The appointment is intended to strengthen the intellectual standing of the Institute's fellowship community and to recognize scholars whose stature and guidance benefit the Institute's programs.
-          </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
-            Distinguished Research Fellows are appointed by invitation of Institute leadership, rather than through the Institute's open application process. Senior scholars who believe they may be suited to this appointment, or who wish to nominate a colleague, may contact the Institute directly.
-          </p>
+  <ListPage
+    listTitle="Current Fellows"
+    columns={["No.", "Name", "Title and affiliation", "Research interests"]}
+    rows={[
 
-          <div style="padding:24px;background:var(--bg-soft);border:1px solid var(--border-light);">
-            <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:8px;">Current Fellows</div>
-            <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">
-              The Institute has not yet extended a Distinguished Research Fellow appointment. Appointed fellows will be listed on this page.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    ]}
+    empty="The Institute has not yet extended a Distinguished Research Fellow appointment. Appointed fellows will be listed on this page."
+    aboutTitle="About the Distinguished Research Fellow Appointment"
+    cta={{ title: "Appointment Details", facts: [{ label: "Title", value: "Distinguished Research Fellow, Panorama Research Institute" }, { label: "Target", value: "Senior scholars of exceptional academic standing" }, { label: "Duration", value: "2–3 years, renewable" }, { label: "Format", value: "Remote or in-person, flexible" }, { label: "Selection", value: "By invitation of Institute leadership" }, { label: "Contact", value: "fellows@panorama-sg.com" }], label: "Contact the Institute", href: "/contact" }}
+  >
+      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+        Distinguished Research Fellow is an honorary title conferred on senior scholars who have demonstrated exceptional academic achievement and are recognized for sustained contribution to fields aligned with the Institute's research areas. The appointment is intended to strengthen the intellectual standing of the Institute's fellowship community and to recognize scholars whose stature and guidance benefit the Institute's programs.
+      </p>
+      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+        Distinguished Research Fellows are appointed by invitation of Institute leadership, rather than through the Institute's open application process. Senior scholars who believe they may be suited to this appointment, or who wish to nominate a colleague, may contact the Institute directly.
+      </p>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:1fr 2fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

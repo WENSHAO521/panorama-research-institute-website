@@ -1,0 +1,38 @@
+---
+/*
+  Page type 2, "detail" (Dec 2026 redesign from zero): one research centre or project.
+  Main text on the left (8 columns), a facts card on the right that stays in view while the
+  page scrolls, with the page's actions under it. Later sections of the page sit in the main
+  column, each under a 3px ink rule.
+*/
+import '../../styles/inner.css';
+
+interface Props {
+  factsTitle: string;
+  facts: { label: string; value: string }[];
+  actions: { label: string; href: string; primary?: boolean; external?: boolean }[];
+}
+const { factsTitle, facts, actions } = Astro.props;
+const isUrl = (v: string) => /^[\w.+-]+@[\w-]+\.[\w.]+$/.test(v);
+---
+
+<section class="dt">
+  <div class="container dt__grid">
+    <div class="dt-main"><slot /></div>
+    <aside class="dt-aside" aria-label={factsTitle}>
+      <div class="dt-card">
+        <p class="pi-kick">{factsTitle}</p>
+        <dl>
+          {facts.map((f) => (
+            <div><dt>{f.label}</dt><dd>{isUrl(f.value) ? <a href={`mailto:${f.value}`}>{f.value}</a> : f.value}</dd></div>
+          ))}
+        </dl>
+        <div class="dt-card__actions">
+          {actions.map((a) => (
+            <a class={`btn ${a.primary ? 'btn-primary' : 'btn-secondary'}`} href={a.href} target={a.external ? '_blank' : undefined} rel={a.external ? 'noopener' : undefined}>{a.label}</a>
+          ))}
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

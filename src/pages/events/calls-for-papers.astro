@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 import journalAnnouncements from '../../data/journalAnnouncements.json';
 
@@ -16,19 +17,16 @@ function formatDate(iso: string) {
     breadcrumbs={[{ label: "Events", href: "/events" }, { label: "Calls for Papers" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:860px;">
-        <div style="padding:32px;background:var(--bg-soft);border:1px solid var(--border-light);margin-bottom:48px;">
-          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:12px;">Current Status</div>
-          <p style="font-size:15.5px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;">
-            Panorama Research Institute is currently in its foundational phase. No calls for papers are currently open. Calls for papers will be published here and distributed via the Institute's mailing list when announced.
-          </p>
-          <p style="font-size:14px;color:var(--text-muted);margin:0;line-height:1.6;">
-            The Institute's first major conference is in planning. Calls for papers will be issued approximately six months before the event.
-          </p>
-        </div>
-
+  <ListPage
+    listTitle="Planned Future Calls"
+    columns={["No.", "Title", "Type", "Details", "When"]}
+    cols="56px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.4fr) 120px"
+    rows={[{"title": "First Panorama International Conference on Scholarly Communication", "lines": ["Call for Papers"], "text": "In planning", "aside": "To be announced"}, {"title": "Panorama Research Seminar Series — Inaugural Session", "lines": ["Speaker Proposals"], "text": "In planning", "aside": "To be announced"}, {"title": "First Workshop on Journal Evaluation and Indexing", "lines": ["Workshop Proposals"], "text": "In planning", "aside": "To be announced"}]}
+    note="Panorama Research Institute is currently in its foundational phase. No calls for papers are currently open. Calls for papers will be published here and distributed via the Institute's mailing list when announced. The Institute's first major conference is in planning. Calls for papers will be issued approximately six months before the event."
+    aboutTitle="How Calls Work"
+    cta={{ title: "Take part", label: "Conferences", href: "/events/conferences" }}
+  >
+      <div class="ls-journal">
         <div style="border:1px solid var(--border-light);margin-bottom:48px;">
           <div style="padding:24px 28px;border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
             <div>
@@ -57,43 +55,13 @@ function formatDate(iso: string) {
             Automatically updated monthly from journals.panorama-sg.com. Last checked {formatDate(journalAnnouncements.fetchedAt.slice(0, 10))}.
           </p>
         </div>
-
-        <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">How Calls Work</h2>
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+      </div>
+      <p>
           When a call for papers is open, it will be listed here with the event name, submission deadline, format requirements, themes, and submission link. Submissions may be for full papers, extended abstracts, or panel proposals, depending on the event.
         </p>
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+        <p>
           All submissions are reviewed by the event's scientific committee. Accepted papers will be notified and invited to present. Selected presentations from Institute-organized conferences and seminars may be developed into publications in the Institute's working paper or other series.
         </p>
-
-        <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">Planned Future Calls</h2>
-        <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--border-light);">
-          {[
-            { event:"First Panorama International Conference on Scholarly Communication", type:"Call for Papers", year:"To be announced", status:"In planning" },
-            { event:"Panorama Research Seminar Series — Inaugural Session", type:"Speaker Proposals", year:"To be announced", status:"In planning" },
-            { event:"First Workshop on Journal Evaluation and Indexing", type:"Workshop Proposals", year:"To be announced", status:"In planning" },
-          ].map((item) => (
-            <div style="display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:20px 24px;border-bottom:1px solid var(--border-light);">
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:6px;">{item.type}</div>
-                <div style="font-size:15px;color:var(--text-main);font-weight:500;">{item.event}</div>
-                <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">{item.year}</div>
-              </div>
-              <span class="tag tag-steel">{item.status}</span>
-            </div>
-          ))}
-        </div>
-
-        <div style="margin-top:40px;display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/events/conferences" class="btn btn-primary">Conferences</a>
-          <a href="/events/calls-for-chapters" class="btn btn-secondary">Calls for Chapters</a>
-        </div>
-      </div>
-    </div>
-  </section>
+      <p><a class="pi-more" href="/events/calls-for-chapters">Calls for Chapters →</a></p>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 600px) {
-  div[style*="grid-template-columns:1fr auto"] { grid-template-columns: 1fr !important; }
-}
-</style>

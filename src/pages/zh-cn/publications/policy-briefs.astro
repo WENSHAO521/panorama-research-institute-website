@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PublicationsEmpty from '../../../components/PublicationsEmpty.astro';
 ---
@@ -10,43 +11,20 @@ import PublicationsEmpty from '../../../components/PublicationsEmpty.astro';
     breadcrumbs={[{ label: "出版成果", href: "/zh-cn/publications" }, { label: "政策简报" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">关于本系列</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label: "形式",          value: "政策简报" },
-              { label: "通常篇幅",  value: "1,500–4,000 词" },
-              { label: "评审",          value: "内部编辑评审" },
-              { label: "获取方式",          value: "开放获取" },
-              { label: "目标读者", value: "政策制定者、机构领导者、学术共同体" },
-              { label: "DOI",             value: "通过 Zenodo 分配" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">关于政策简报</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+  <ListPage
+    listTitle="出版目录"
+    columns={["序号", "题名", "系列 / 状态", "说明", "年份"]}
+    cols="56px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.4fr) 96px"
+    rows={[]}
+    aboutTitle="关于政策简报"
+    cta={{ title: "关于本系列", facts: [{"label": "形式", "value": "政策简报"}, {"label": "通常篇幅", "value": "1,500–4,000 词"}, {"label": "评审", "value": "内部编辑评审"}, {"label": "获取方式", "value": "开放获取"}, {"label": "目标读者", "value": "政策制定者、机构领导者、学术共同体"}, {"label": "DOI", "value": "通过 Zenodo 分配"}] }}
+  >
+
+      <p>
             政策简报是全景研究院面向政策研究的重要成果形式。它们将研究发现转化为简明易读的文件，面向政策制定者、机构决策者和学术传播生态中的相关方。每份政策简报提出具体政策挑战或问题，总结相关证据，并提供清晰、可操作的建议。
           </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+          <p>
             政策简报以开放获取形式发布，供政策讨论、机构审议和倡议工作使用。它们是研究院参与相关研究领域现实政策讨论的重要机制。
           </p>
-          <PublicationsEmpty lang="zh-cn" />
-        </div>
-      </div>
-    </div>
-  </section>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:1fr 2fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

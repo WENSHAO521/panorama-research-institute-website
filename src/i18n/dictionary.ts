@@ -5,6 +5,7 @@ import { clientTranslationsCharter } from './clientTranslationsCharter';
 import { clientTranslationsMembership } from './clientTranslationsMembership';
 import { clientTranslationsForms } from './clientTranslationsForms';
 import { clientTranslationsManual } from './clientTranslationsManual';
+import { clientTranslationsRedesign } from './clientTranslationsRedesign';
 import type { Lang } from './utils';
 
 export const dictionary: Record<Lang, Record<string, string>> = {
@@ -17,6 +18,7 @@ export const dictionary: Record<Lang, Record<string, string>> = {
     ...clientTranslationsMembership['zh-cn'],
     ...clientTranslationsForms['zh-cn'],
     ...clientTranslationsManual['zh-cn'],
+    ...clientTranslationsRedesign['zh-cn'],
   },
   'zh-tw': {
     ...clientTranslations['zh-tw'],
@@ -26,6 +28,7 @@ export const dictionary: Record<Lang, Record<string, string>> = {
     ...clientTranslationsMembership['zh-tw'],
     ...clientTranslationsForms['zh-tw'],
     ...clientTranslationsManual['zh-tw'],
+    ...clientTranslationsRedesign['zh-tw'],
   },
 };
 

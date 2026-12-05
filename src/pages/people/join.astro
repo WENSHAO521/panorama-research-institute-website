@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 ---
 <BaseLayout title="Join the Institute" description="How to join Panorama Research Institute as a Research Fellow, Associate Fellow, Visiting Scholar, or Research Assistant.">
@@ -9,131 +10,23 @@ import PageHero from '../../components/PageHero.astro';
     breadcrumbs={[{ label: "People", href: "/people" }, { label: "Join the Institute" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);max-width:720px;margin-bottom:48px;">
-        The Institute is actively building its scholarly community in its foundational phase. We welcome applications from researchers across all career stages who are working in the Institute's research areas and wish to contribute to a rigorous, collaborative, and independent research environment.
-      </p>
-
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);">
-        {[
-          {
-            role:   "Research Fellow",
-            target: "Mid- and senior-career researchers with a PhD or equivalent",
-            commit: "Minimum 1 publication per year; participate in Institute events",
-            format: "Remote (distributed) — no relocation required",
-            duration:"1–3 years, renewable",
-            href:   "/collaboration/research-fellow-application",
-            cta:    "Apply as Research Fellow",
-          },
-          {
-            role:   "Associate Research Fellow",
-            target: "Doctoral students and early-career researchers",
-            commit: "Active contribution to Institute projects",
-            format: "Remote (distributed)",
-            duration:"1 year, renewable",
-            href:   "/collaboration/research-fellow-application",
-            cta:    "Apply as Associate Fellow",
-          },
-          {
-            role:   "Young Research Fellow",
-            target: "Postdoctoral or early-career researchers, typically within five years of completing a PhD",
-            commit: "Minimum 1 publication every two years; active participation in Institute events",
-            format: "Remote (distributed) — no relocation required",
-            duration:"1–2 years, renewable",
-            href:   "/collaboration/research-fellow-application",
-            cta:    "Apply as Young Research Fellow",
-          },
-          {
-            role:   "Part-time Research Fellow",
-            target: "Researchers or practitioners holding a primary academic or professional position elsewhere",
-            commit: "Reduced or project-based output; participation in select Institute activities",
-            format: "Remote (distributed), flexible schedule",
-            duration:"1 year, renewable",
-            href:   "/collaboration/research-fellow-application",
-            cta:    "Apply as Part-time Fellow",
-          },
-          {
-            role:   "Visiting Scholar",
-            target: "Established researchers (PhD or equivalent) from other institutions",
-            commit: "Active research contribution during affiliation period",
-            format: "Remote or in-person (3–12 months)",
-            duration:"3–12 months",
-            href:   "/collaboration/visiting-scholar-application",
-            cta:    "Apply as Visiting Scholar",
-          },
-          {
-            role:   "Research Assistant",
-            target: "Masters/PhD students or recent graduates with research experience",
-            commit: "Project-specific tasks under Fellow supervision",
-            format: "Remote (distributed)",
-            duration:"Project-based",
-            href:   "/people/research-assistants",
-            cta:    "Apply Now",
-          },
-          {
-            role:   "Undergraduate Research Intern",
-            target: "Currently enrolled undergraduate students with a genuine interest in the Institute's research areas",
-            commit: "Support tasks such as literature review, data collection, and editorial assistance under supervision",
-            format: "Remote (distributed)",
-            duration:"One semester or project-based, renewable",
-            href:   "/collaboration/undergraduate-research-intern-application",
-            cta:    "Apply as Undergraduate Intern",
-          },
-        ].map((item) => (
-          <div class="card" style="border:none;border-radius:0;display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:20px;font-weight:400;">{item.role}</h2>
-              <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
-                {[
-                  { label:"Suitable for", value:item.target },
-                  { label:"Commitment",   value:item.commit },
-                  { label:"Format",       value:item.format },
-                  { label:"Duration",     value:item.duration },
-                ].map((d) => (
-                  <div>
-                    <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:3px;">{d.label}</div>
-                    <div style="font-size:14px;color:var(--text-secondary);">{d.value}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <a href={item.href} class="btn btn-primary" style="margin-top:auto;">{item.cta}</a>
-          </div>
-        ))}
+  <ListPage
+    listTitle="Appointment tracks"
+    count="7 tracks, open to application"
+    columns={["No.", "Role", "Suitable for", "Commitment and format", "Term"]}
+    cols="56px minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.5fr) minmax(150px,.8fr)"
+    rows={[{"title": "Research Fellow", "href": "/collaboration/research-fellow-application", "lines": ["Mid- and senior-career researchers with a PhD or equivalent"], "text": "Minimum 1 publication per year; participate in Institute events<br><span class=\"ls-sub\">Remote (distributed) — no relocation required</span>", "aside": "1–3 years, renewable<br><a href=\"/collaboration/research-fellow-application\">Apply as Research Fellow →</a>"}, {"title": "Associate Research Fellow", "href": "/collaboration/research-fellow-application", "lines": ["Doctoral students and early-career researchers"], "text": "Active contribution to Institute projects<br><span class=\"ls-sub\">Remote (distributed)</span>", "aside": "1 year, renewable<br><a href=\"/collaboration/research-fellow-application\">Apply as Associate Fellow →</a>"}, {"title": "Young Research Fellow", "href": "/collaboration/research-fellow-application", "lines": ["Postdoctoral or early-career researchers, typically within five years of completing a PhD"], "text": "Minimum 1 publication every two years; active participation in Institute events<br><span class=\"ls-sub\">Remote (distributed) — no relocation required</span>", "aside": "1–2 years, renewable<br><a href=\"/collaboration/research-fellow-application\">Apply as Young Research Fellow →</a>"}, {"title": "Part-time Research Fellow", "href": "/collaboration/research-fellow-application", "lines": ["Researchers or practitioners holding a primary academic or professional position elsewhere"], "text": "Reduced or project-based output; participation in select Institute activities<br><span class=\"ls-sub\">Remote (distributed), flexible schedule</span>", "aside": "1 year, renewable<br><a href=\"/collaboration/research-fellow-application\">Apply as Part-time Fellow →</a>"}, {"title": "Visiting Scholar", "href": "/collaboration/visiting-scholar-application", "lines": ["Established researchers (PhD or equivalent) from other institutions"], "text": "Active research contribution during affiliation period<br><span class=\"ls-sub\">Remote or in-person (3–12 months)</span>", "aside": "3–12 months<br><a href=\"/collaboration/visiting-scholar-application\">Apply as Visiting Scholar →</a>"}, {"title": "Research Assistant", "href": "/people/research-assistants", "lines": ["Masters/PhD students or recent graduates with research experience"], "text": "Project-specific tasks under Fellow supervision<br><span class=\"ls-sub\">Remote (distributed)</span>", "aside": "Project-based<br><a href=\"/people/research-assistants\">Apply Now →</a>"}, {"title": "Undergraduate Research Intern", "href": "/collaboration/undergraduate-research-intern-application", "lines": ["Currently enrolled undergraduate students with a genuine interest in the Institute's research areas"], "text": "Support tasks such as literature review, data collection, and editorial assistance under supervision<br><span class=\"ls-sub\">Remote (distributed)</span>", "aside": "One semester or project-based, renewable<br><a href=\"/collaboration/undergraduate-research-intern-application\">Apply as Undergraduate Intern →</a>"}]}
+    cta={{"title": "Distinguished Research Fellow (by invitation)", "text": "An honorary appointment recognizing senior scholars of exceptional academic standing and sustained contribution to the Institute's research areas. Distinguished Research Fellows are appointed by invitation of Institute leadership rather than through the open application process above. Senior scholars who wish to be considered may contact the Institute directly.", "label": "Contact the Institute", "href": "/contact"}}
+    aboutTitle="What the Institute Offers"
+  >
+      <p>The Institute is actively building its scholarly community in its foundational phase. We welcome applications from researchers across all career stages who are working in the Institute's research areas and wish to contribute to a rigorous, collaborative, and independent research environment.</p>
+      <div>
+        <div><span>—</span> Formal institutional affiliation with Panorama Research Institute</div>
+        <div><span>—</span> Publication support in the Institute's working paper, report, and policy brief series</div>
+        <div><span>—</span> Access to the Institute's scholarly community, network, and resources</div>
+        <div><span>—</span> Participation in Institute-organized seminars, workshops, and conferences</div>
+        <div><span>—</span> Co-authorship and collaborative research opportunities</div>
+        <div><span>—</span> A research environment committed to academic independence and integrity</div>
       </div>
-
-      <div style="margin-top:48px;padding:32px;background:var(--bg-soft);border:1px solid var(--border-light);max-width:720px;">
-        <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:10px;">By Invitation</div>
-        <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:12px;font-weight:400;">Distinguished Research Fellow</h2>
-        <p style="font-size:15px;line-height:1.8;color:var(--text-secondary);margin-bottom:20px;">
-          An honorary appointment recognizing senior scholars of exceptional academic standing and sustained contribution to the Institute's research areas. Distinguished Research Fellows are appointed by invitation of Institute leadership rather than through the open application process above. Senior scholars who wish to be considered may contact the Institute directly.
-        </p>
-        <a href="/contact" class="btn btn-secondary">Contact the Institute</a>
-      </div>
-
-      <div style="margin-top:32px;max-width:720px;">
-        <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:14px;font-weight:400;">What the Institute Offers</h2>
-        <div style="display:flex;flex-direction:column;gap:4px;">
-          {[
-            "Formal institutional affiliation with Panorama Research Institute",
-            "Publication support in the Institute's working paper, report, and policy brief series",
-            "Access to the Institute's scholarly community, network, and resources",
-            "Participation in Institute-organized seminars, workshops, and conferences",
-            "Co-authorship and collaborative research opportunities",
-            "A research environment committed to academic independence and integrity",
-          ].map((item) => (
-            <div style="display:flex;gap:10px;font-size:15px;color:var(--text-secondary);padding:8px 0;border-bottom:1px solid var(--bg-main);">
-              <span style="color:var(--text-muted);flex-shrink:0;">&#8212;</span>{item}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:repeat(2,1fr)"] { grid-template-columns: 1fr !important; }
-}
-</style>

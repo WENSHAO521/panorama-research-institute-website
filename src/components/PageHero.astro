@@ -1,4 +1,6 @@
 ---
+// The inner pages' head: breadcrumb, title and one line on the left, and a photograph of the kind
+// of work the section covers on the right (the same licensed stand-ins as the home page).
 import { translate } from '../i18n/dictionary';
 import type { Lang } from '../i18n/utils';
 
@@ -19,28 +21,32 @@ const {
   homeLabel = translate(lang, 'Home'),
   homeHref = lang === 'en' ? '/' : `/${lang}`,
 } = Astro.props;
+
+// Section of the site → its photograph.
 ---
 
 <section class="page-hero">
-  <div class="container">
-    {breadcrumbs && breadcrumbs.length > 0 && (
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href={homeHref}>{homeLabel}</a>
-        {breadcrumbs.map((crumb) => (
-          <>
-            <span class="sep" aria-hidden="true"></span>
-            {crumb.href ? (
-              <a href={crumb.href}>{crumb.label}</a>
-            ) : (
-              <span aria-current="page">{crumb.label}</span>
-            )}
-          </>
-        ))}
-      </nav>
-    )}
-    {tag && <div class="tag" style="margin-bottom:20px;">{tag}</div>}
-    <h1 class="page-hero-title">{title}</h1>
-    {description && <p class="page-hero-desc">{description}</p>}
-    <slot />
-  </div>
+  <div class="container"><div class="page-hero__grid">
+    <div class="page-hero__text">
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={homeHref}>{homeLabel}</a>
+          {breadcrumbs.map((crumb) => (
+            <>
+              <span class="sep" aria-hidden="true"></span>
+              {crumb.href ? (
+                <a href={crumb.href}>{crumb.label}</a>
+              ) : (
+                <span aria-current="page">{crumb.label}</span>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
+      {tag && <div class="tag" style="margin-bottom:20px;">{tag}</div>}
+      <h1 class="page-hero-title">{title}</h1>
+      {description && <p class="page-hero-desc">{description}</p>}
+      <slot />
+    </div>
+  </div></div>
 </section>

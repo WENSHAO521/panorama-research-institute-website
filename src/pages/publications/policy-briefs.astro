@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 import PublicationsEmpty from '../../components/PublicationsEmpty.astro';
 ---
@@ -10,43 +11,20 @@ import PublicationsEmpty from '../../components/PublicationsEmpty.astro';
     breadcrumbs={[{ label: "Publications", href: "/publications" }, { label: "Policy Briefs" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">About This Series</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label: "Format",          value: "Policy brief" },
-              { label: "Typical Length",  value: "1,500–4,000 words" },
-              { label: "Review",          value: "Internal editorial review" },
-              { label: "Access",          value: "Open access" },
-              { label: "Target Audience", value: "Policymakers, institutional leaders, scholarly community" },
-              { label: "DOI",             value: "Assigned via Zenodo" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">About Policy Briefs</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+  <ListPage
+    listTitle="Publications"
+    columns={["No.", "Title", "Series / status", "Notes", "Year"]}
+    cols="56px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.4fr) 96px"
+    rows={[]}
+    aboutTitle="About Policy Briefs"
+    cta={{ title: "About This Series", facts: [{"label": "Format", "value": "Policy brief"}, {"label": "Typical Length", "value": "1,500–4,000 words"}, {"label": "Review", "value": "Internal editorial review"}, {"label": "Access", "value": "Open access"}, {"label": "Target Audience", "value": "Policymakers, institutional leaders, scholarly community"}, {"label": "DOI", "value": "Assigned via Zenodo"}] }}
+  >
+
+      <p>
             Policy briefs are a key output of Panorama Research Institute's policy-facing research. They translate research findings into concise, accessible documents targeted at policymakers, institutional decision-makers, and stakeholders in the scholarly communication ecosystem. Each policy brief presents a specific policy challenge or question, summarizes relevant evidence, and provides clear, actionable recommendations.
           </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+          <p>
             Policy briefs are published open access and are designed for use in policy discussions, institutional deliberations, and advocacy. They are an important mechanism through which the Institute contributes to real-world policy debates in its research areas.
           </p>
-          <PublicationsEmpty lang="en" />
-        </div>
-      </div>
-    </div>
-  </section>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:1fr 2fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

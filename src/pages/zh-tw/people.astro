@@ -1,8 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectionIndex from '../../components/inner/SectionIndex.astro';
 
-const categories = ["全部", "研究院領導", "研究員", "副研究員", "訪問學者", "顧問委員會"];
+const roles = [
+          { role: "研究員",             href: "/zh-tw/people/research-fellows",             desc: "與研究院建立學術關聯，並參與研究項目、出版成果和學術活動的資深研究人員。" },
+          { role: "副研究員",   href: "/zh-tw/people/associate-research-fellows",   desc: "在資深研究員指導下參與研究院項目的早期職業階段研究人員。" },
+          { role: "青年研究員", href: "/zh-tw/people/young-research-fellows", desc: "通常為博士畢業五年以內、正在建立獨立研究方向的博士後或早期職涯研究者。" },
+          { role: "兼職研究員", href: "/zh-tw/people/part-time-research-fellows", desc: "在其他機構擔任主要職務、以較低強度參與研究院工作的研究人員。" },
+          { role: "特聘研究員", href: "/zh-tw/people/distinguished-research-fellows", desc: "授予具有傑出學術成就的資深學者的榮譽任命，由研究院受邀任命。" },
+          { role: "訪問學者",            href: "/zh-tw/people/visiting-scholars",            desc: "來自其他機構、在特定時期內訪問研究院並開展合作研究的學者。" },
+          { role: "研究助理",          href: "/zh-tw/people/research-assistants",          desc: "支持研究院研究項目和出版工作的研究生及早期職業階段研究人員。" },
+          { role: "本科研究實習生", href: "/zh-tw/people/undergraduate-research-interns", desc: "協助研究員和研究中心開展文獻綜述、資料收集等工作的在讀本科生。" },
+          { role: "顧問委員會成員",       href: "/zh-tw/people/advisory-board",               desc: "為研究院提供戰略建議和學術監督的外部資深學者。" },
+          { role: "項目貢獻者",         href: "/zh-tw/people/project-contributors",         desc: "不持正式研究員或聘任身份、但參與研究院具體項目的學者。" },
+        ];
 ---
 
 <BaseLayout
@@ -15,94 +27,24 @@ const categories = ["全部", "研究院領導", "研究員", "副研究員", "�
     breadcrumbs={[{ label: "學術成員" }]}
   />
 
-  <!-- Filter -->
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        {categories.map((c, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button">{c}</button>
-        ))}
+  <SectionIndex
+    feature={{ kicker: "研究院領導", meta: "全景研究院院長", title: "Dr. Zeyu Wang", text: "研究院院長負責整體學術方向、治理、外部代表和機構發展。", href: "/zh-tw/people/leadership", linkLabel: "查看完整領導團隊" }}
+    factsTitle="概況"
+    facts={[
+      { label: "院長", value: "Dr. Zeyu Wang", href: "/zh-tw/people/leadership" },
+      { label: "職位類別", value: "10 類" },
+      { label: "學者檔案", value: "profiles.panorama-sg.com", href: "https://profiles.panorama-sg.com", external: true },
+    ]}
+    itemsTitle="研究院的職位"
+    itemsLead="每個職位都有專頁，說明職責、任期和現任人員。"
+    items={roles.map((r) => ({ title: r.role, desc: r.desc, href: r.href }))}
+    band={{ title: "申請加入研究院", text: "申請成為訪問學者、研究員或副研究員。", actions: [{ label: "研究員", href: "/zh-tw/collaboration/research-fellow-application", primary: true }, { label: "訪問學者", href: "/zh-tw/collaboration/visiting-scholar-application" }] }}
+  >
+    <section class="pi-notes">
+      <div class="container">
+        <div class="pi-head"><h2 class="pi-h2">檔案資訊</h2><p class="pi-lead">每份學者檔案包括姓名、職位、隸屬機構、研究領域、個人簡介、代表性出版成果、研究項目、編輯角色、ORCID 和聯絡資訊。</p></div>
+        <div class="pi-notes__body"><p><a class="pi-more" href="https://profiles.panorama-sg.com" target="_blank" rel="noopener">全景學者檔案</a></p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Leadership -->
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
-      <div class="section-label">研究院領導</div>
-      <h2 class="section-title" style="margin-bottom:8px;">領導團隊</h2>
-      <p class="section-desc" style="margin-bottom:40px;">
-        全景研究院由院長領導，並由各部門協調員及研究中心主任提供支援。
-      </p>
-      <div style="border:1px solid var(--border-light);background:var(--bg-white);padding:40px;max-width:560px;">
-        <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px;">全景研究院院長</div>
-        <div style="font-size:18px;color:var(--text-main);font-weight:500;margin-bottom:12px;">Dr. Zeyu Wang</div>
-        <p style="font-size:15px;color:var(--text-secondary);margin-bottom:16px;">
-          研究院院長負責整體學術方向、治理、外部代表和機構發展。
-        </p>
-        <a href="/zh-tw/people/leadership" style="font-size:14px;color:var(--accent-steel);">查看完整領導團隊</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scholar Categories -->
-  <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">學者類別</div>
-      <h2 class="section-title">角色與職位</h2>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);margin-top:8px;">
-        {[
-          { role: "研究員",             href: "/zh-tw/people/research-fellows",             desc: "與研究院建立學術關聯，並參與研究項目、出版成果和學術活動的資深研究人員。" },
-          { role: "副研究員",   href: "/zh-tw/people/associate-research-fellows",   desc: "在資深研究員指導下參與研究院項目的早期職業階段研究人員。" },
-          { role: "青年研究員", href: "/zh-tw/people/young-research-fellows", desc: "通常為博士畢業五年以內、正在建立獨立研究方向的博士後或早期職涯研究者。" },
-          { role: "兼職研究員", href: "/zh-tw/people/part-time-research-fellows", desc: "在其他機構擔任主要職務、以較低強度參與研究院工作的研究人員。" },
-          { role: "特聘研究員", href: "/zh-tw/people/distinguished-research-fellows", desc: "授予具有傑出學術成就的資深學者的榮譽任命，由研究院受邀任命。" },
-          { role: "訪問學者",            href: "/zh-tw/people/visiting-scholars",            desc: "來自其他機構、在特定時期內訪問研究院並開展合作研究的學者。" },
-          { role: "研究助理",          href: "/zh-tw/people/research-assistants",          desc: "支持研究院研究項目和出版工作的研究生及早期職業階段研究人員。" },
-          { role: "本科研究實習生", href: "/zh-tw/people/undergraduate-research-interns", desc: "協助研究員和研究中心開展文獻綜述、資料收集等工作的在讀本科生。" },
-          { role: "顧問委員會成員",       href: "/zh-tw/people/advisory-board",               desc: "為研究院提供戰略建議和學術監督的外部資深學者。" },
-          { role: "項目貢獻者",         href: "/zh-tw/people/project-contributors",         desc: "不持正式研究員或聘任身份、但參與研究院具體項目的學者。" },
-        ].map((r) => (
-          <a href={r.href} class="card" style="border:none;border-radius:0;display:block;">
-            <h3 style="font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--text-main);margin-bottom:10px;">{r.role}</h3>
-            <p style="font-size:14px;line-height:1.7;color:var(--text-secondary);">{r.desc}</p>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Scholar Profile Fields -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">學者檔案</div>
-      <h2 style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:16px;font-weight:400;">檔案資訊</h2>
-      <p style="font-size:16px;line-height:1.75;color:var(--text-secondary);max-width:640px;margin-bottom:28px;">
-        每份學者檔案包括姓名、職位、隸屬機構、研究領域、個人簡介、代表性出版成果、研究項目、編輯角色、ORCID 和聯絡資訊。
-      </p>
-      <a href="https://profiles.panorama-sg.com" target="_blank" rel="noopener" class="btn btn-secondary">全景學者檔案</a>
-    </div>
-  </section>
-
-  <!-- Join CTA -->
-  <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:8px;">申請加入研究院</h2>
-          <p style="font-size:15px;color:var(--text-secondary);">申請成為訪問學者、研究員或副研究員。</p>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/zh-tw/collaboration/research-fellow-application"  class="btn btn-primary">研究員</a>
-          <a href="/zh-tw/collaboration/visiting-scholar-application" class="btn btn-secondary">訪問學者</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </SectionIndex>
 </BaseLayout>
-
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:repeat(2,1fr)"] { grid-template-columns: 1fr !important; }
-}
-</style>

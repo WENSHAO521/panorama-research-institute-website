@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import SectionIndex from '../components/inner/SectionIndex.astro';
 import { getUpcomingEvents } from '../data/site';
 import type { Lang } from '../i18n/utils';
 
@@ -16,23 +17,33 @@ import EventsEmpty from '../components/EventsEmpty.astro';
   description="Upcoming conferences, seminars, workshops, calls for papers, and training programs organized or supported by Panorama Research Institute."
 >
   <PageHero
-    title="Events &amp; Calls"
+    title="Events & Calls"
     description="Upcoming conferences, seminars, workshops, calls for papers and chapters, and training programs organized or supported by the Institute."
     breadcrumbs={[{ label: "Events" }]}
   />
 
   <!-- Event types nav -->
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        {["All Events", "Conferences", "Seminars", "Workshops", "Calls for Papers", "Calls for Chapters", "Training Programs", "Past Events"].map((t, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button">{t}</button>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Upcoming Events -->
+  <SectionIndex
+    feature={{ kicker: "Training", title: "Capacity Building and Training", text: "The Institute offers training workshops and programs for researchers, journal editors, and academic professionals in areas including scholarly publishing, research methodology, peer review, and publication ethics.", href: "/events/training-programs", linkLabel: "View Training Programs" }}
+    factsTitle="At a glance"
+    facts={[
+      { label: "Upcoming events", value: String(upcomingEvents.length) },
+      { label: "Open calls", value: String(calls.length), href: "/events/calls-for-papers" },
+      { label: "Events archive", value: "Past events", href: "/events/archive" },
+    ]}
+    itemsTitle="Event types"
+    itemsLead="Each type of event has its own page with its schedule, calls and how to take part."
+    items={[
+      { title: "Conferences", href: "/events/conferences" },
+      { title: "Seminars", href: "/events/seminars" },
+      { title: "Workshops", href: "/events/workshops" },
+      { title: "Calls for Papers", href: "/events/calls-for-papers" },
+      { title: "Calls for Chapters", href: "/events/calls-for-chapters" },
+      { title: "Training Programs", href: "/events/training-programs" },
+      { title: "Past Events", href: "/events/archive" },
+    ]}
+    band={{ title: "Interested in co-organizing an event?", text: "The Institute welcomes proposals for academic event cooperation.", actions: [{ label: "Event Cooperation Proposal", href: "/collaboration/event-cooperation", primary: true }] }}
+  >
   <section class="section" style="background:var(--bg-main);">
     <div class="container">
       <div class="section-label">Upcoming Events</div>
@@ -61,8 +72,6 @@ import EventsEmpty from '../components/EventsEmpty.astro';
       </div>
     </div>
   </section>
-
-  <!-- Calls -->
   <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
     <div class="container">
       <div class="section-label">Active Calls</div>
@@ -92,35 +101,5 @@ import EventsEmpty from '../components/EventsEmpty.astro';
       </div>
     </div>
   </section>
-
-  <!-- Training Programs -->
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Training Programs</div>
-      <h2 style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:16px;font-weight:400;">Capacity Building and Training</h2>
-      <p style="font-size:16px;line-height:1.75;color:var(--text-secondary);max-width:640px;margin-bottom:28px;">
-        The Institute offers training workshops and programs for researchers, journal editors, and academic professionals in areas including scholarly publishing, research methodology, peer review, and publication ethics.
-      </p>
-      <a href="/events/training-programs" class="btn btn-secondary">View Training Programs</a>
-    </div>
-  </section>
-
-  <!-- Propose an Event -->
-  <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">Interested in co-organizing an event?</h2>
-          <p style="font-size:14.5px;color:var(--text-secondary);">The Institute welcomes proposals for academic event cooperation.</p>
-        </div>
-        <a href="/collaboration/event-cooperation" class="btn btn-primary">Event Cooperation Proposal</a>
-      </div>
-    </div>
-  </section>
+  </SectionIndex>
 </BaseLayout>
-
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:120px 1fr 180px"] { grid-template-columns: 1fr !important; }
-}
-</style>

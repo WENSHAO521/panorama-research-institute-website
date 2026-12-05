@@ -1,0 +1,50 @@
+---
+/*
+  Page type 6, "downloads" (Dec 2026 redesign from zero): a file cabinet. Category index on the
+  left (stays in view), one row per document on the right: name and purpose, format, action.
+*/
+import '../../styles/inner.css';
+
+interface Item { name: string; desc?: string; type?: string; meta?: string; href: string; download?: boolean; external?: boolean; action?: string }
+interface Props {
+  navTitle: string;
+  columns: string[];            // [name, format, action]
+  groups: { title: string; items: Item[] }[];
+  download: string;             // label for downloadable files
+  view: string;                 // label for pages
+  lead?: string;
+}
+const { navTitle, columns, groups, download, view, lead } = Astro.props;
+const slug = (t: string, i: number) => `cat-${i + 1}`;
+---
+
+<section class="dl">
+  <div class="container dl__grid">
+    <nav class="dl-nav" aria-label={navTitle}>
+      <p class="pi-kick">{navTitle}</p>
+      <ol>{groups.map((g, i) => <li><a href={`#${slug(g.title, i)}`}><span>{String(i + 1).padStart(2, '0')}</span>{g.title}<em>{g.items.length}</em></a></li>)}</ol>
+    </nav>
+    <div class="dl-body">
+      {lead && <p class="dl-lead">{lead}</p>}
+      <div class="dl-row dl-row--head"><span>{columns[0]}</span><span>{columns[1]}</span><span>{columns[2]}</span></div>
+      {groups.map((g, i) => (
+        <div class="dl-group" id={slug(g.title, i)}>
+          <h2 class="dl-group__title"><span>{String(i + 1).padStart(2, '0')}</span>{g.title}</h2>
+          {g.items.map((it) => {
+            const isDl = it.download || it.type === 'DOCX';
+            return (
+              <div class="dl-row">
+                <div class="dl-name"><strong>{it.name}</strong>{it.desc && <span>{it.desc}</span>}</div>
+                <div class="dl-type">{it.type && <span class="dl-badge">{it.type}</span>}{it.meta && <span class="dl-meta">{it.meta}</span>}</div>
+                <a class="dl-act" href={it.href} target={it.external ? '_blank' : undefined} rel={it.external ? 'noopener' : undefined} download={it.download ? true : undefined}>
+                  {it.action || (isDl ? download : view)} <span aria-hidden="true">{isDl ? '↓' : '→'}</span>
+                </a>
+              </div>
+            );
+          })}
+        </div>
+      ))}
+      <slot />
+    </div>
+  </div>
+</section>

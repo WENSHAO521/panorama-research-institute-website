@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Downloads from '../components/inner/Downloads.astro';
 import PageHero from '../components/PageHero.astro';
 
 interface ResourceItem {
@@ -32,6 +33,7 @@ const resources: ResourceItem[] = [
 
 const categories = ["All", "Governance", "Templates", "Forms", "Guidelines", "Brand"];
 const lang = Astro.currentLocale ?? 'en';
+const groups = categories.slice(1).map((cat) => ({ title: cat, items: resources.filter((r) => r.cat === cat && (!r.langVariant || r.langVariant === lang)) }));
 ---
 
 <BaseLayout
@@ -45,56 +47,7 @@ const lang = Astro.currentLocale ?? 'en';
   />
 
   <!-- Category Filter -->
-  <section style="background:var(--bg-white);border-bottom:1px solid var(--border-light);padding:20px 0;">
-    <div class="container">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        {categories.map((c, i) => (
-          <button class={`tag ${i === 0 ? 'tag-active' : ''}`} style="cursor:pointer;" type="button">{c}</button>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Resources List -->
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
-      {categories.slice(1).map((cat) => {
-        const items = resources.filter(r => r.cat === cat && (!r.langVariant || r.langVariant === lang));
-        return (
-          <div style="margin-bottom:56px;">
-            <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--text-main);">
-              <div class="section-label" style="margin-bottom:0;">{cat}</div>
-            </div>
-            {items.map((r) => (
-              <div style="display:grid;grid-template-columns:1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid var(--border-light);align-items:center;">
-                <div>
-                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-                    <h3 style="font-family:var(--font-sans);font-size:15.5px;font-weight:600;color:var(--text-main);">{r.name}</h3>
-                    <span class="tag" style="font-family:var(--font-mono);font-size:10px;">{r.type}</span>
-                  </div>
-                  <p style="font-size:13.5px;color:var(--text-secondary);">{r.desc}</p>
-                </div>
-                <a href={r.href} target={r.external ? '_blank' : undefined} rel={r.external ? 'noopener' : undefined} download={r.download ? true : undefined} class="btn btn-secondary" style="white-space:nowrap;font-size:12.5px;padding:8px 16px;">
-                  {r.type === 'DOCX' || r.download ? 'Download' : 'View'}
-                </a>
-              </div>
-            ))}
-          </div>
-        );
-      })}
-    </div>
-  </section>
-
-  <!-- Request Resources -->
-  <section class="section-compact" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">Need a resource not listed here?</h2>
-          <p style="font-size:14.5px;color:var(--text-secondary);">Contact the Institute to request additional templates, forms, or guidance documents.</p>
-        </div>
-        <a href="/contact" class="btn btn-primary">Contact the Institute</a>
-      </div>
-    </div>
-  </section>
+  <Downloads navTitle="Categories" columns={["Document", "Format", "Action"]} download="Download" view="View" groups={groups}>
+    <div class="dl-note"><p><strong>Need a resource not listed here?</strong>Contact the Institute to request additional templates, forms, or guidance documents.</p><a href="/contact">Contact the Institute →</a></div>
+  </Downloads>
 </BaseLayout>

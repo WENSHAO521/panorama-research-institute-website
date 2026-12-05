@@ -1,77 +1,86 @@
 /*
- * PRI Design Tokens — Japanese Academic Minimalism
- * Single source of truth for Panorama Research Institute colour.
- * Light is the default; dark follows prefers-color-scheme, and can be
- * forced with <html data-theme="light|dark">.
+ * PRI design tokens, Dec 2026 Swiss redesign: white, black and one red; dark mode inverts.
  *
- * Layer 1: --pri-palette-*  raw 日本の伝統色 (never used directly in components)
- * Layer 2: --pri-*          semantic roles (use these in new code)
- * Layer 3: legacy aliases   (--bg-main, --text-main, …) kept so existing
- *                           pages inherit the system without per-page edits.
+ * One palette feeds two layers:
+ *   1. --p-*    the taste-skill system (public/assets/system.css) reads these: ground, ink,
+ *               muted, accent, action, and the inverse band (deep oxblood).
+ *   2. --pri-*  the site's own semantic roles, and the legacy aliases below them
+ *               (--bg-main, --text-main, …) that the inner pages use inline.
+ * Light is the default; <html data-theme="dark"> (the header toggle) switches both layers.
  */
 
-:root {
+html:root {
   color-scheme: light;
 
-  /* ── Layer 1 · Palette ── */
-  --pri-palette-ai-tetsu:     #264A54; /* 藍鉄 */
-  --pri-palette-fukai-ai:     #17353D; /* 深藍 */
-  --pri-palette-unohana:      #F7F7F2; /* 卯の花 */
-  --pri-palette-kinari:       #F3EFE5; /* 生成り */
-  --pri-palette-shironeri:    #FCFBF7; /* 白練 */
-  --pri-palette-rikyu-nezumi: #788676; /* 利休鼠 */
-  --pri-palette-sumi:         #242C2D; /* 墨色 */
-  --pri-palette-muted:        #65706E;
-  --pri-palette-nibi-kin:     #A18656; /* 鈍金 — decorative only */
-  --pri-palette-border:       #DDE2DB;
+  /* ── 1 · System palette (light) ── */
+  --p-bg: #ffffff;            /* white */
+  --p-surface: #f2f2f2;       /* light grey: panels */
+  --p-ink: #111111;           /* black */
+  --p-muted: #595959;         /* 7:1 on white */
+  --p-accent: #d50f1d;        /* Swiss red, 5.3:1 on white */
+  --p-accent-ink: #ffffff;
+  --p-action: #d50f1d;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #111111;        /* the inverse band: black */
+  --p-inv-surface: #1e1e1e;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #b3b3b3;
+  --p-inv-accent: #ff3b30;
+  --p-inv-accent-ink: #111111;
+  --p-inv-action: #ffffff;
+  --p-inv-action-ink: #111111;
 
-  /* ── Layer 2 · Semantic roles (light) ── */
-  --pri-primary:        #7A2E2A;
-  --pri-primary-dark:   #5E2220;
-  --pri-on-primary:     #FBF8F3;
+  /* ── 2 · Site roles ── */
+  --pri-primary:        var(--p-action);
+  --pri-primary-dark:   #a50c17;
+  --pri-on-primary:     var(--p-action-ink);
 
-  --pri-bg:             #F8F5EF;
-  --pri-bg-alt:         #F1ECE3;
-  --pri-bg-sunken:      #E9E2D6;
-  --pri-surface:        #FCFAF6;
+  --pri-bg:             var(--p-bg);
+  --pri-bg-alt:         var(--p-surface);
+  --pri-bg-sunken:      #e6e6e6;
+  --pri-surface:        #ffffff;
 
-  --pri-text:           #211D1B;
-  --pri-text-secondary: #4A4440;
-  --pri-text-muted:     #6A625C;   /* 4.5:1 on bg-alt */
-  --pri-text-link:      #7A2E2A;
+  --pri-text:           var(--p-ink);
+  --pri-text-secondary: #333333;
+  --pri-text-muted:     var(--p-muted);
+  --pri-text-link:      var(--p-ink);
 
-  --pri-border:         #E5DED2;
-  --pri-border-strong:  #CCC2B3;
-  --pri-accent:         #8E857A;   /* borders, rules, markers — not body text */
-  --pri-gold:           #A18656;   /* hairline ornament only — not text */
+  --pri-border:         #dcdcdc;
+  --pri-border-strong:  #111111;
+  --pri-accent:         #8c8c8c;
+  --pri-gold:           #a18656;
 
-  --pri-header-bg:      #FCFAF6;
-  --pri-footer-bg:      #2A2421;
-  --pri-footer-text:    #F3EEE6;
-  --pri-footer-muted:   #B5ABA0;
-  --pri-footer-border:  rgba(243, 238, 230, 0.14);
+  --pri-header-bg:      var(--p-bg);
+  --pri-footer-bg:      var(--p-bg);
+  --pri-footer-text:    var(--p-ink);
+  --pri-footer-muted:   var(--p-muted);
+  --pri-footer-border:  #dcdcdc;
 
-  --pri-tag-bg:         #F1ECE3;
-  --pri-tag-primary-bg: #F3E6E3;
-  --pri-tag-primary-fg: #6A2724;
+  --pri-tag-bg:         var(--p-surface);
+  --pri-tag-primary-bg: #fde8e9;
+  --pri-tag-primary-fg: #a50c17;
 
-  --pri-focus:          #7A2E2A;
-  --pri-hover-wash:     #F2EDE5;
+  --pri-focus:          var(--p-action);
+  --pri-hover-wash:     #f5f5f5;
 
-  --pri-success:        #36624A;
-  --pri-warning:        #7A5E2C;
-  --pri-danger:         #8A3A32;
-  --pri-danger-wash:    #F6ECE8;
+  --pri-success:        #36624a;
+  --pri-warning:        #7a5e2c;
+  --pri-danger:         #8a3a32;
+  --pri-danger-wash:    #f6ece8;
 
-  --pri-overlay:        rgba(33, 29, 27, 0.45);
-  --pri-shadow-pop:     0 8px 24px rgba(33, 29, 27, 0.08);
+  --pri-overlay:        rgba(0, 0, 0, 0.45);
+  --pri-shadow-pop:     0 8px 24px rgba(0, 0, 0, 0.10);
 
-  /* ── Layer 3 · Legacy aliases ── */
+  /* old palette names a few pages still reference */
+  --pri-palette-shironeri: var(--pri-surface);
+  --pri-palette-fukai-ai:  var(--p-inv-bg);
+
+  /* ── Legacy aliases ── */
   --bg-main:    var(--pri-bg);
   --bg-white:   var(--pri-surface);
   --bg-soft:    var(--pri-bg-alt);
   --bg-grey:    var(--pri-bg-sunken);
-  --bg-dark:    var(--pri-footer-bg);
+  --bg-dark:    var(--p-inv-bg);
 
   --text-main:      var(--pri-text);
   --text-secondary: var(--pri-text-secondary);
@@ -82,7 +91,7 @@
   --border-medium: var(--pri-border-strong);
   --border-dark:   var(--pri-accent);
 
-  --accent-steel: var(--pri-text-link);
+  --accent-steel: var(--p-accent);
   --accent-red:   var(--pri-danger);
   --accent-black: var(--pri-primary-dark);
 
@@ -91,84 +100,50 @@
   --danger:  var(--pri-danger);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --pri-primary:        #E9E6DF;
-    --pri-primary-dark:   #FFFFFF;
-    --pri-on-primary:     #161615;
-
-    --pri-bg:             #161615;
-    --pri-bg-alt:         #1B1B19;
-    --pri-bg-sunken:      #111110;
-    --pri-surface:        #1E1E1C;
-
-    --pri-text:           #ECE9E2;
-    --pri-text-secondary: #BFBBB2;
-    --pri-text-muted:     #949088;
-    --pri-text-link:      #DDB2AC;
-
-    --pri-border:         #2B2B28;
-    --pri-border-strong:  #3D3C38;
-    --pri-accent:         #7D7A72;
-    --pri-gold:           #B79B66;
-
-    --pri-header-bg:      #161615;
-    --pri-footer-bg:      #111110;
-    --pri-footer-text:    #ECE9E2;
-    --pri-footer-muted:   #949088;
-    --pri-footer-border:  rgba(236, 233, 226, 0.10);
-
-    --pri-tag-bg:         #242422;
-    --pri-tag-primary-bg: #2B201F;
-    --pri-tag-primary-fg: #E4BFB9;
-
-    --pri-focus:          #DDB2AC;
-    --pri-hover-wash:     #232321;
-
-    --pri-success:        #93BFA0;
-    --pri-warning:        #D2B47A;
-    --pri-danger:         #E3A59C;
-    --pri-danger-wash:    #2A1C1A;
-
-    --pri-overlay:        rgba(0, 0, 0, 0.6);
-    --pri-shadow-pop:     0 8px 24px rgba(0, 0, 0, 0.5);
-  }
-}
-
-:root[data-theme="dark"] {
+/* Dark: near-black ground, off-white ink, the same red a step brighter; the inverse band is a
+   step lighter grey-black, never a light slab on a dark page. */
+html:root[data-theme="dark"] {
   color-scheme: dark;
 
-  --pri-primary:        #E9E6DF;
-  --pri-primary-dark:   #FFFFFF;
-  --pri-on-primary:     #161615;
-  --pri-bg:             #161615;
-  --pri-bg-alt:         #1B1B19;
-  --pri-bg-sunken:      #111110;
-  --pri-surface:        #1E1E1C;
-  --pri-text:           #ECE9E2;
-  --pri-text-secondary: #BFBBB2;
-  --pri-text-muted:     #949088;
-  --pri-text-link:      #DDB2AC;
-  --pri-border:         #2B2B28;
-  --pri-border-strong:  #3D3C38;
-  --pri-accent:         #7D7A72;
-  --pri-gold:           #B79B66;
-  --pri-header-bg:      #161615;
-  --pri-footer-bg:      #111110;
-  --pri-footer-text:    #ECE9E2;
-  --pri-footer-muted:   #949088;
-  --pri-footer-border:  rgba(236, 233, 226, 0.10);
-  --pri-tag-bg:         #242422;
-  --pri-tag-primary-bg: #2B201F;
-  --pri-tag-primary-fg: #E4BFB9;
-  --pri-focus:          #DDB2AC;
-  --pri-hover-wash:     #232321;
-  --pri-success:        #93BFA0;
-  --pri-warning:        #D2B47A;
-  --pri-danger:         #E3A59C;
-  --pri-danger-wash:    #2A1C1A;
+  --p-bg: #0d0d0d;
+  --p-surface: #1a1a1a;
+  --p-ink: #f2f2f2;
+  --p-muted: #a6a6a6;
+  --p-accent: #ff4538;
+  --p-accent-ink: #0d0d0d;
+  --p-action: #e3202d;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1c1c;
+  --p-inv-surface: #262626;
+  --p-inv-ink: #f2f2f2;
+  --p-inv-muted: #a6a6a6;
+  --p-inv-accent: #ff4538;
+  --p-inv-accent-ink: #0d0d0d;
+  --p-inv-action: #f2f2f2;
+  --p-inv-action-ink: #0d0d0d;
+
+  --pri-primary-dark:   #ff6b61;
+  --pri-bg-sunken:      #000000;
+  --pri-surface:        #0d0d0d;
+  --pri-text-secondary: #cccccc;
+
+  --pri-border:         #2b2b2b;
+  --pri-border-strong:  #f2f2f2;
+  --pri-accent:         #808080;
+  --pri-gold:           #b79b66;
+
+  --pri-footer-border:  #2b2b2b;
+
+  --pri-tag-primary-bg: #2a1213;
+  --pri-tag-primary-fg: #ff8a82;
+
+  --pri-hover-wash:     #161616;
+
+  --pri-success:        #93bfa0;
+  --pri-warning:        #d2b47a;
+  --pri-danger:         #e3a59c;
+  --pri-danger-wash:    #2a1213;
+
   --pri-overlay:        rgba(0, 0, 0, 0.6);
-  --pri-shadow-pop:     0 8px 24px rgba(0, 0, 0, 0.5);
+  --pri-shadow-pop:     0 12px 32px rgba(0, 0, 0, 0.5);
 }

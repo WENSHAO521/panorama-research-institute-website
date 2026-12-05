@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/inner.css';
 import PageHero from '../../components/PageHero.astro';
 import FormSubmitFields from '../../components/FormSubmitFields.astro';
 import FormPrivacyNotice from '../../components/FormPrivacyNotice.astro';
@@ -17,9 +18,9 @@ import { site } from '../../data/site';
     breadcrumbs={[{ label: "联系" }]}
   />
 
-  <section class="section" style="background:var(--bg-main);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:72px;align-items:start;">
+      <div class="fm__grid fm__grid--contact">
 
         <!-- Left: Contact Info -->
         <div>

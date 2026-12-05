@@ -1,18 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Downloads from '../../components/inner/Downloads.astro';
 import PageHero from '../../components/PageHero.astro';
----
-<BaseLayout title="Guidelines" description="Editorial and institutional guidelines from Panorama Research Institute.">
-  <PageHero
-    title="Guidelines"
-    description="Editorial guidelines, submission requirements, institutional policies, and scholarly standards documents issued by Panorama Research Institute for use by contributors, fellows, and partners."
-    breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: "Guidelines" }]}
-  />
-
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:flex;flex-direction:column;gap:48px;">
-        {[
+const dlItems: any[] = [
           {
             category: "Publication Guidelines",
             items: [
@@ -38,28 +28,15 @@ import PageHero from '../../components/PageHero.astro';
               { name:"Academic Independence Policy",                            desc:"The Institute's commitments to protecting the academic independence of its research and researchers.",                                                        href:"/governance/academic-independence" },
             ]
           },
-        ].map((section) => (
-          <div>
-            <div class="section-label" style="margin-bottom:12px;">{section.category}</div>
-            <div style="border:1px solid var(--border-light);">
-              {section.items.map((item) => (
-                <a href={item.href} style="display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border-light);text-decoration:none;">
-                  <div>
-                    <div style="font-size:15px;font-weight:500;color:var(--text-main);margin-bottom:4px;">{item.name}</div>
-                    <div style="font-size:13px;color:var(--text-muted);line-height:1.55;">{item.desc}</div>
-                  </div>
-                  <span style="font-size:13px;color:var(--accent-steel);white-space:nowrap;flex-shrink:0;">View</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+        ];
+const dlGroups = dlItems.map((g) => ({ title: g.category, items: g.items }));
+---
+<BaseLayout title="Guidelines" description="Editorial and institutional guidelines from Panorama Research Institute.">
+  <PageHero
+    title="Guidelines"
+    description="Editorial guidelines, submission requirements, institutional policies, and scholarly standards documents issued by Panorama Research Institute for use by contributors, fellows, and partners."
+    breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: "Guidelines" }]}
+  />
+
+  <Downloads navTitle="Categories" columns={["Document", "Format", "Action"]} download="Download" view="View" groups={dlGroups}></Downloads>
 </BaseLayout>
-<style>
-@media (max-width: 600px) {
-  a[style*="grid-template-columns:1fr auto"] { grid-template-columns: 1fr !important; }
-}
-</style>

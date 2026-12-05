@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 import PublicationsEmpty from '../../components/PublicationsEmpty.astro';
 ---
@@ -10,42 +11,21 @@ import PublicationsEmpty from '../../components/PublicationsEmpty.astro';
     breadcrumbs={[{ label: "Publications", href: "/publications" }, { label: "Conference Proceedings" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;" class="stack-mobile">
-        <div>
-          <div class="section-label">About This Series</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label: "Format", value: "Proceedings volume or event record" },
-              { label: "Source", value: "Institute-organized or co-organized events" },
-              { label: "Review", value: "As set out in each event's call for papers" },
-              { label: "Access", value: "Open access, subject to any Protection Period" },
-              { label: "DOI", value: "Assigned via Zenodo" },
-              { label: "Production", value: "Academic Events Unit" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;">
-            <a href="/events" class="btn btn-primary" style="width:100%;justify-content:center;">Academic Events</a>
-            <a href="/publications" class="btn btn-secondary" style="width:100%;justify-content:center;">All Publications</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">About Conference Proceedings</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+  <ListPage
+    listTitle="Publications"
+    columns={["No.", "Title", "Series / status", "Notes", "Year"]}
+    cols="56px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.4fr) 96px"
+    rows={[]}
+    aboutTitle="About Conference Proceedings"
+    cta={{ title: "About This Series", facts: [{"label": "Format", "value": "Proceedings volume or event record"}, {"label": "Source", "value": "Institute-organized or co-organized events"}, {"label": "Review", "value": "As set out in each event's call for papers"}, {"label": "Access", "value": "Open access, subject to any Protection Period"}, {"label": "DOI", "value": "Assigned via Zenodo"}, {"label": "Production", "value": "Academic Events Unit"}], label: "Academic Events", href: "/events" }}
+  >
+
+      <p>
             Conference proceedings bring together the papers, abstracts, and records of academic events organized or co-organized by the Institute, including conferences, seminars, and workshops. They are produced where applicable by the Academic Events Unit, which is responsible for event records and proceedings.
           </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+          <p>
             Proceedings are published under the Institute's open access terms and receive DOIs. Where a Protection Period has been agreed in writing under Article 17 of the Charter, a proceedings volume is made public when that period ends.
           </p>
-          <PublicationsEmpty lang="en" />
-        </div>
-      </div>
-    </div>
-  </section>
+      <p><a class="pi-more" href="/publications">All Publications →</a></p>
+  </ListPage>
 </BaseLayout>

@@ -1,0 +1,44 @@
+---
+/* Organizational Structure page (Dec 2026 redesign): org chart, a units register, centre tiles. */
+import '../../styles/inner.css';
+import OrgChart from './OrgChart.astro';
+interface Props { t: any; p: string }
+const { t, p } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="fw fw--org">
+  <div class="container">
+    <div class="pi-head"><h2 class="pi-h2">{t.hierTitle}</h2><p class="pi-lead">{t.hierKick}</p></div>
+    <OrgChart parent={t.parent} institute={t.institute} units={t.orgUnits} />
+  </div>
+</section>
+
+<section class="fw fw--units">
+  <div class="container">
+    <div class="pi-head"><h2 class="pi-h2">{t.unitsTitle}</h2><p class="pi-lead">{t.unitsKick}</p></div>
+    <div class="fw-units">
+      {t.units.map((u: any, i: number) => (
+        <article class="fw-unit" id={`unit-${i + 1}`}>
+          <span class="fw-unit__no">{pad(i + 1)}</span>
+          <div class="fw-unit__name"><h3>{u.unit}</h3><p>{u.head}</p></div>
+          <p class="fw-unit__desc">{u.desc}</p>
+          <ul class="fw-unit__fn">{u.functions.map((f: string) => <li>{f}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="fw fw--centres">
+  <div class="container">
+    <div class="pi-head"><h2 class="pi-h2">{t.centresTitle}</h2><p class="pi-lead">{t.centresKick}</p></div>
+    <ul class="fw-centres">
+      {t.centres.map((c: any) => (
+        <li><a href={c.href}>
+          <span class="fw-centres__top"><span>{c.num}</span><span class:list={['fw-badge', c.active ? 'is-on' : 'is-soon']}>{c.status}</span></span>
+          <span class="fw-centres__t">{c.name}</span>
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</section>

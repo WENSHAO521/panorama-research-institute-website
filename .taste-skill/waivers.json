@@ -1,0 +1,6 @@
+[
+  {"check": "street-number", "target": "address.footer__contact", "reason": "The Institute's real office address, given by the client in src/data/site.ts and required on an institutional site."},
+  {"check": "street-number", "target": "application/ld+json", "reason": "The same real address in the schema.org ResearchOrganization record for search engines."},
+  {"check": "no-visual", "target": "section#articles", "reason": "The catalogue cards are the work itself: real sponsored articles with sponsorship numbers and DOIs."},
+  {"check": "card-visual", "target": "div.grid.cat-grid", "reason": "Each card is a citation record of a real sponsored article; a stock picture would misrepresent the paper."}
+]

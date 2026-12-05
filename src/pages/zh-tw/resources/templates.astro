@@ -1,23 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Downloads from '../../../components/inner/Downloads.astro';
 import PageHero from '../../../components/PageHero.astro';
----
-<BaseLayout title="範本" description="全景研究院官方出版與文件範本。">
-  <PageHero
-    title="範本"
-    description="全景研究院使用的研究提案、研究報告、政策簡報和其他出版格式官方文件範本。"
-    breadcrumbs={[{ label: "資源", href: "/zh-tw/resources" }, { label: "範本" }]}
-  />
-
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);max-width:720px;margin-bottom:16px;">
-        以下範本旨在幫助研究人員、研究員和貢獻者準備符合研究院格式和結構標準的文件。使用官方範本可確保提交材料完整、格式一致，並可進入研究院編輯評審流程。
-      </p>
-      <p style="font-size:13.5px;line-height:1.7;color:var(--text-muted);max-width:720px;margin-bottom:48px;">模板版本號獨立於研究院章程版本，僅在模板本身更新時變更。</p>
-
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);">
-        {[
+const dlItems: any[] = [
           {
             name:    "研究提案範本",
             desc:    "向研究院提交研究項目提案的範本，包含全部必需章節、格式指南和示例內容。",
@@ -63,35 +48,17 @@ import PageHero from '../../../components/PageHero.astro';
             href:    "/templates/PRI_Edited Volume Chapter Template_CN-TW.docx",
             file:    true,
           },
-        ].map((item) => (
-          <div class="card" style="border:none;border-radius:0;display:flex;flex-direction:column;">
-            <div style="flex:1;">
-              <h3 style="font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--text-main);margin-bottom:10px;">{item.name}</h3>
-              <p style="font-size:13.5px;line-height:1.65;color:var(--text-secondary);margin-bottom:14px;">{item.desc}</p>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--border-light);">
-              <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">{item.format} &bull; {item.version.split(/(\d{4}-\d{2}-\d{2})/).map((part, i) => i % 2 ? <span class="nowrap">{part}</span> : part)}</span>
-              <a href={item.href} download={item.file ? true : undefined} style="font-size:13px;color:var(--accent-steel);white-space:nowrap;flex-shrink:0;">下載</a>
-            </div>
-          </div>
-        ))}
-      </div>
+        ];
+const dlGroups = [{ title: '範本', items: dlItems.map((i) => ({ name: i.name, desc: i.desc, type: i.format, meta: i.version, href: i.href, download: !!i.file })) }];
+---
+<BaseLayout title="範本" description="全景研究院官方出版與文件範本。">
+  <PageHero
+    title="範本"
+    description="全景研究院使用的研究提案、研究報告、政策簡報和其他出版格式官方文件範本。"
+    breadcrumbs={[{ label: "資源", href: "/zh-tw/resources" }, { label: "範本" }]}
+  />
 
-      <div style="margin-top:48px;padding:24px;background:var(--bg-soft);border:1px solid var(--border-light);max-width:720px;">
-        <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:8px;">使用說明</div>
-        <p style="font-size:14.5px;color:var(--text-secondary);margin:0;line-height:1.7;">
-          所有範本均以 Microsoft Word（.docx）格式提供，便於編輯。如需其他格式（如 LaTeX 或 Google Docs），請聯絡學術出版事務部： <span style="color:var(--accent-steel);">publications@panorama-sg.com</span>.
-        </p>
-      </div>
-    </div>
-  </section>
+  <Downloads navTitle="分類" columns={["文件", "格式", "操作"]} download="下載" view="查看" groups={dlGroups} lead={`以下範本旨在幫助研究人員、研究員和貢獻者準備符合研究院格式和結構標準的文件。使用官方範本可確保提交材料完整、格式一致，並可進入研究院編輯評審流程。 模板版本號獨立於研究院章程版本，僅在模板本身更新時變更。`}>
+    <div class="dl-note"><p><strong>使用說明</strong>所有範本均以 Microsoft Word（.docx）格式提供，便於編輯。如需其他格式（如 LaTeX 或 Google Docs），請聯絡學術出版事務部： publications@panorama-sg.com.</p></div>
+  </Downloads>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: repeat(2,1fr) !important; }
-}
-@media (max-width: 600px) {
-  div[style*="grid-template-columns:repeat(2,1fr)"],
-  div[style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: 1fr !important; }
-}
-</style>

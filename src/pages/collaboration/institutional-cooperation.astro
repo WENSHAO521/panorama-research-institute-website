@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/inner.css';
 import PageHero from '../../components/PageHero.astro';
 ---
 <BaseLayout title="Institutional Cooperation" description="Institutional cooperation and partnership opportunities with Panorama Research Institute.">
@@ -9,9 +10,9 @@ import PageHero from '../../components/PageHero.astro';
     breadcrumbs={[{ label: "Collaboration", href: "/collaboration" }, { label: "Institutional Cooperation" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
+      <div class="fm__grid">
         <div>
           <div class="section-label">Cooperation Details</div>
           <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">

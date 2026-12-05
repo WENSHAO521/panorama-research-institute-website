@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/inner.css';
 import PageHero from '../../components/PageHero.astro';
 
 const psgInTextRules = [
@@ -51,65 +52,69 @@ const psgFixedRules = [
     breadcrumbs={[{ label: "Publications", href: "/publications" }, { label: "Citation Guide" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="ct">
     <div class="container">
-      <div style="max-width:860px;">
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:48px;">
+      <div class="ct__in">
+        <p class="ct-intro">
           Panorama Research Institute publications are assigned DOIs on release and should be cited using the citation details provided on each publication's record. The examples below provide recommended formats for each publication type using common citation styles.
         </p>
 
-        <div style="margin-bottom:56px;">
-          <div class="section-label">Author Affiliation</div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:14px;font-weight:400;">How to State a PRI Affiliation</h2>
-          <p style="font-size:15px;line-height:1.8;color:var(--text-secondary);margin-bottom:16px;">Scholars holding an authorized academic affiliation with the Institute should use the following standard form in manuscripts, submission systems, and scholar profiles, so that the affiliation can be matched consistently across publisher and indexing records.</p>
-          <div style="margin-bottom:12px;background:var(--bg-white);border:1px solid var(--border-light);padding:14px 18px;font-family:var(--font-mono);font-size:13.5px;color:var(--text-main);" data-no-translate>Panorama Research Institute, Panorama Scholarly Group, Hong Kong</div>
-          <p style="font-size:14px;line-height:1.75;color:var(--text-secondary);margin-bottom:12px;">In Chinese-language publications, use the Chinese form below. Do not abbreviate the name to "PRI" in affiliation lines, and do not list PRI as a separate legal entity.</p>
-          <div style="margin-bottom:12px;background:var(--bg-white);border:1px solid var(--border-light);padding:14px 18px;font-family:var(--font-mono);font-size:13.5px;color:var(--text-main);" data-no-translate>全景学术集团全景研究院，香港</div>
+        <div class="ct-block">
+          <div class="ct-kick">Author Affiliation</div>
+          <h2 class="ct-h2">How to State a PRI Affiliation</h2>
+<div class="ct-body">
+          <p class="ct-p">Scholars holding an authorized academic affiliation with the Institute should use the following standard form in manuscripts, submission systems, and scholar profiles, so that the affiliation can be matched consistently across publisher and indexing records.</p>
+          <div class="ct-code" data-no-translate>Panorama Research Institute, Panorama Scholarly Group, Hong Kong</div>
+          <p class="ct-p">In Chinese-language publications, use the Chinese form below. Do not abbreviate the name to "PRI" in affiliation lines, and do not list PRI as a separate legal entity.</p>
+          <div class="ct-code" data-no-translate>全景学术集团全景研究院，香港</div>
         </div>
+</div>
 
-        <div style="margin-bottom:56px;padding:28px;border:1px solid var(--border-light);background:var(--bg-soft);">
-          <div class="section-label">Panorama Scholarly Group Format</div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:14px;font-weight:400;">PSG Author-Date Citation Format</h2>
-          <p style="font-size:15.5px;line-height:1.8;color:var(--text-secondary);margin-bottom:20px;">
+        <div class="ct-block ct-block--psg">
+          <div class="ct-kick">Panorama Scholarly Group Format</div>
+          <h2 class="ct-h2">PSG Author-Date Citation Format</h2>
+<div class="ct-body">
+          <p class="ct-p">
             PSG Format is the official author-date citation format of Panorama Scholarly Group. It uses a Chicago-style author-date structure, APA-informed digital metadata practices, and PSG-specific rules for DOI normalization, multilingual references, datasets, software, AI tools, and reference integrity.
           </p>
-          <div style="background:var(--bg-white);border:1px solid var(--border-light);padding:16px 20px;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:var(--text-secondary);margin-bottom:24px;">
+          <div class="ct-code ct-code--tpl">
             Author. Year. “Article Title.” <em>Journal Name</em> Volume, no. Issue: Pages. https://doi.org/...
           </div>
 
-          <h3 style="font-family:var(--font-sans);font-size:15px;color:var(--text-main);margin-bottom:12px;font-weight:600;">In-text citations</h3>
-          <div class="psg-guide-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-light);border:1px solid var(--border-light);margin-bottom:24px;">
+          <h3 class="ct-h3">In-text citations</h3>
+          <div class="ct-grid">
             {psgInTextRules.map((item) => (
-              <div style="background:var(--bg-white);padding:12px 14px;">
-                <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:5px;">{item.type}</div>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--text-main);">{item.format}</div>
+              <div class="ct-cell">
+                <div class="ct-cell__k">{item.type}</div>
+                <div class="ct-cell__v ct-mono">{item.format}</div>
               </div>
             ))}
           </div>
 
-          <h3 style="font-family:var(--font-sans);font-size:15px;color:var(--text-main);margin-bottom:12px;font-weight:600;">Reference list examples</h3>
-          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
+          <h3 class="ct-h3">Reference list examples</h3>
+          <div class="ct-exs">
             {psgReferenceExamples.map((item) => (
-              <div style="background:var(--bg-white);border:1px solid var(--border-light);padding:14px 16px;">
-                <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:6px;">{item.type}</div>
-                <div style="font-family:var(--font-sans);font-size:14px;color:var(--text-secondary);line-height:1.7;" set:html={item.example}></div>
+              <div class="ct-ex">
+                <div class="ct-cell__k">{item.type}</div>
+                <div class="ct-ex__v" set:html={item.example}></div>
               </div>
             ))}
           </div>
 
-          <h3 style="font-family:var(--font-sans);font-size:15px;color:var(--text-main);margin-bottom:12px;font-weight:600;">Fixed rules</h3>
-          <div class="psg-guide-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-light);border:1px solid var(--border-light);margin-bottom:22px;">
+          <h3 class="ct-h3">Fixed rules</h3>
+          <div class="ct-grid">
             {psgFixedRules.map((item) => (
-              <div style="background:var(--bg-white);padding:12px 14px;">
-                <div style="font-size:13.5px;font-weight:600;color:var(--text-main);margin-bottom:4px;">{item.element}</div>
-                <div style="font-size:13px;line-height:1.55;color:var(--text-secondary);">{item.rule}</div>
+              <div class="ct-cell">
+                <div class="ct-cell__t">{item.element}</div>
+                <div class="ct-cell__v">{item.rule}</div>
               </div>
             ))}
           </div>
           <a href="https://posi.panorama-sg.com/psg-format/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Official PSG Format</a>
         </div>
+</div>
 
-        <div style="display:flex;flex-direction:column;gap:48px;">
+        <div class="ct-list">
           {[
             {
               type: "Research Report",
@@ -130,17 +135,17 @@ const psgFixedRules = [
               mla: 'Author, A. <em>Title of Policy Brief.</em> Policy Brief No. PB-YYYY-00X, Panorama Research Institute, Year, doi:10.XXXXX/YYYYY.',
             },
           ].map((item) => (
-            <div style="padding-bottom:48px;border-bottom:1px solid var(--border-light);">
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:24px;font-weight:400;">{item.type}</h2>
-              <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="ct-block">
+              <h2 class="ct-h2">{item.type}</h2>
+              <div class="ct-body ct-styles">
                 {[
                   { style: "APA 7th Edition", content: item.apa },
                   { style: "Chicago 18th Edition", content: item.chicago },
                   { style: "MLA 9th Edition", content: item.mla },
                 ].map((cs) => (
                   <div>
-                    <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:8px;">{cs.style}</div>
-                    <div style="background:var(--bg-soft);border:1px solid var(--border-light);padding:16px 20px;font-family:var(--font-sans);font-size:14.5px;color:var(--text-secondary);line-height:1.7;" set:html={cs.content}></div>
+                    <div class="ct-cell__k">{cs.style}</div>
+                    <div class="ct-ref" set:html={cs.content}></div>
                   </div>
                 ))}
               </div>
@@ -148,20 +153,22 @@ const psgFixedRules = [
           ))}
         </div>
 
-        <div style="margin-top:48px;">
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:16px;font-weight:400;">Institutional Citation</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+        <div class="ct-block">
+          <h2 class="ct-h2">Institutional Citation</h2>
+<div class="ct-body">
+          <p class="ct-p">
             When citing the Institute as a whole (for example, in a reference to the Institute's general position or ongoing work), use the following form:
           </p>
-          <div style="background:var(--bg-soft);border:1px solid var(--border-light);padding:16px 20px;font-family:var(--font-sans);font-size:14.5px;color:var(--text-secondary);line-height:1.7;">
+          <div class="ct-ref">
             Panorama Research Institute. (Year). <em>[Description of cited content]</em>. Panorama Research Institute. Retrieved from [URL]
           </div>
-          <p style="font-size:15px;line-height:1.8;color:var(--text-secondary);margin-top:16px;">
+          <p class="ct-p">
             Note: When institutional authorship is used, the institution is listed in the author position. Panorama Research Institute may be identified as the institutional author or academic affiliation, subject to authorization and the publication's actual authorship. When a specific author is named, cite that author and record the institutional affiliation as appropriate. Citation and affiliation identify scholarly contributions; they do not establish legal or contractual capacity. PSG is PRI's parent organization and legal and administrative entity; PRI is not a separate legal entity.
           </p>
         </div>
+</div>
 
-        <div style="margin-top:40px;display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="ct-actions">
           <a href="/publications" class="btn btn-primary">All Publications</a>
           <a href="/governance/publication-report-policy" class="btn btn-secondary">Publication and Reporting Policy</a>
         </div>
@@ -170,10 +177,3 @@ const psgFixedRules = [
   </section>
 </BaseLayout>
 
-<style>
-@media (max-width: 700px) {
-  .psg-guide-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>

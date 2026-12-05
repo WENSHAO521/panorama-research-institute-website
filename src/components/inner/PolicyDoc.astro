@@ -1,0 +1,43 @@
+---
+/*
+  Page type 3, "policy document" (Dec 2026 redesign from zero): the Charter's subsidiary policies.
+  A clause index on the left that stays in view, the clauses on the right numbered §1, §2 …,
+  an optional summary box first, related documents last.
+*/
+import '../../styles/inner.css';
+
+interface Props {
+  tocTitle: string;
+  summary?: string;
+  clauses: { title: string; body: string }[];
+  relatedTitle: string;
+  related: { label: string; href: string }[];
+}
+const { tocTitle, summary, clauses, relatedTitle, related } = Astro.props;
+// clause titles in the data sometimes carry their own "3. " number; the § number replaces it
+const clean = (t: string) => t.replace(/^\s*(\d+[.、]\s*|[一二三四五六七八九十]+、\s*)/, '');
+---
+
+<section class="pd">
+  <div class="container pd__grid">
+    <nav class="pd-toc" aria-label={tocTitle}>
+      <p class="pi-kick">{tocTitle}</p>
+      <ol>
+        {clauses.map((c, i) => <li><a href={`#clause-${i + 1}`}><span>§{i + 1}</span>{clean(c.title)}</a></li>)}
+      </ol>
+    </nav>
+    <div class="pd-body">
+      {summary && <p class="pd-summary">{summary}</p>}
+      {clauses.map((c, i) => (
+        <article class="pd-clause" id={`clause-${i + 1}`}>
+          <h2><span class="pd-clause__no">§{i + 1}</span>{clean(c.title)}</h2>
+          <p>{c.body}</p>
+        </article>
+      ))}
+      <div class="pd-related">
+        <p class="pi-kick">{relatedTitle}</p>
+        <ul>{related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>

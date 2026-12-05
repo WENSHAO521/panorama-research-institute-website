@@ -1,8 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-
-const frameworkUnits = [
+import FrameworkOverview from '../components/inner/FrameworkOverview.astro';
+import { getRoadmap, roadmapDoneLabel } from '../data/roadmap';
+const t = {
+ "tocLabel": "Contents",
+ "posKick": "Institutional Positioning",
+ "posTitle": "Position within Panorama Scholarly Group",
+ "posText": "Panorama Research Institute is a research institute established by Panorama Scholarly Group, with its own academic governance, research programs, research centers, scholarly appointments, publications, and institutional identity. It supports the PSG scholarly ecosystem and exercises independent academic judgment within PSG's legal and administrative framework. PSG serves as its parent organization and legal and administrative entity; PRI is not a separate legal entity.",
+ "parent": "Panorama Scholarly Group",
+ "institute": "Panorama Research Institute",
+ "units": [
   "Institute Office",
   "Research Centers",
   "Project Teams",
@@ -10,168 +18,81 @@ const frameworkUnits = [
   "Academic Events Unit",
   "Scholar and Fellowship Program",
   "Collaboration Office",
-  "Research Ethics and Standards Office",
-];
-import { getRoadmap, roadmapDoneLabel } from '../data/roadmap';
-const roadmap = getRoadmap('en');
-const doneLabel = roadmapDoneLabel['en'];
+  "Research Ethics and Standards Office"
+ ],
+ "fnKick": "Functional Framework",
+ "fnTitle": "Core Functions",
+ "functions": [
+  {
+   "title": "Research Projects",
+   "desc": "Development, coordination, and management of original research initiatives across the Institute's research areas."
+  },
+  {
+   "title": "Scholarly Publishing Studies",
+   "desc": "Dedicated research into publication ethics, peer review, open access, editorial policy, and research integrity."
+  },
+  {
+   "title": "Indexing and Evaluation",
+   "desc": "Building frameworks for scholarly journal indexing, metadata transparency, and quality evaluation."
+  },
+  {
+   "title": "Policy and Social Research",
+   "desc": "Original policy analysis and social research on governance, youth issues, digital society, and international affairs."
+  },
+  {
+   "title": "Research Publications",
+   "desc": "Production of research reports, working papers, policy briefs, edited volumes, and annual reports, and sponsorship of journal articles."
+  },
+  {
+   "title": "Academic Collaboration",
+   "desc": "Managing institutional partnerships, research proposals, visiting scholar programs, and fellowship applications."
+  }
+ ],
+ "areaKick": "Research Areas",
+ "areaTitle": "Seven Research Domains",
+ "areaText": "The Institute's research activities are organized across seven primary research areas.",
+ "areas": [
+  "Scholarly Publishing Studies",
+  "Journal Indexing and Evaluation",
+  "Policy and Social Research",
+  "AI and Future Society",
+  "Education and Learning Research",
+  "Arts, Culture and Embodiment",
+  "Health and Medical Research"
+ ],
+ "areaLink": "View Area",
+ "areaAll": "All Research Areas",
+ "outKick": "Academic Outputs",
+ "outTitle": "Types of Outputs",
+ "outputs": [
+  {
+   "type": "Research Reports",
+   "desc": "Full-length reports on completed research projects"
+  },
+  {
+   "type": "Working Papers",
+   "desc": "Pre-publication research drafts for scholarly discussion"
+  },
+  {
+   "type": "Policy Briefs",
+   "desc": "Short evidence-based policy recommendations"
+  },
+  {
+   "type": "Edited Volumes",
+   "desc": "Multi-author scholarly volumes on research themes"
+  },
+  {
+   "type": "Annual Reports",
+   "desc": "Yearly reports on Institute activities and outputs"
+  }
+ ],
+ "rmKick": "Development Roadmap",
+ "rmTitle": "Phased Development",
+ "orgLink": "Organizational structure",
+ "rmLink": "Full development roadmap"
+};
 ---
-
-<BaseLayout
-  title="Institute Framework"
-  description="The organizational and functional framework of Panorama Research Institute, including research centers, project teams, publications, events, scholar programs, collaboration, and research ethics standards."
->
-  <PageHero
-    title="Institute Framework"
-    description="A structured research and academic development platform supporting project teams, publications, centers, events, scholar programs, institutional collaboration, and research ethics standards."
-    breadcrumbs={[{ label: "Institute", href: "/about" }, { label: "Framework" }]}
-  />
-
-  <!-- Institutional Positioning -->
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div class="section-label">Institutional Positioning</div>
-      <h2 class="section-title">Position within Panorama Scholarly Group</h2>
-      <div style="max-width:760px;margin-bottom:48px;">
-        <p style="font-size:16.5px;line-height:1.8;color:var(--text-secondary);">
-          Panorama Research Institute is a research institute established by Panorama Scholarly Group, with its own academic governance, research programs, research centers, scholarly appointments, publications, and institutional identity. It supports the PSG scholarly ecosystem and exercises independent academic judgment within PSG's legal and administrative framework. PSG serves as its parent organization and legal and administrative entity; PRI is not a separate legal entity.
-        </p>
-      </div>
-
-      <div class="org-structure-card">
-        <div class="org-hierarchy">
-          <div class="org-node org-node-parent">
-            Panorama Scholarly Group
-          </div>
-          <div class="org-connector"></div>
-          <div class="org-node org-node-institute">
-            Panorama Research Institute
-          </div>
-          <div class="org-branch"></div>
-          <div class="org-unit-grid org-unit-grid-compact">
-            {frameworkUnits.map((unit, index) => (
-              <div class="org-unit-card">
-                <div class="org-unit-index">{String(index + 1).padStart(2, '0')}</div>
-                <div class="org-unit-title">{unit}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Functional Framework -->
-  <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Functional Framework</div>
-      <h2 class="section-title">Core Functions</h2>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border-light);border:1px solid var(--border-light);margin-top:8px;">
-        {[
-          { title: "Research Projects",           desc: "Development, coordination, and management of original research initiatives across the Institute's research areas." },
-          { title: "Scholarly Publishing Studies", desc: "Dedicated research into publication ethics, peer review, open access, editorial policy, and research integrity." },
-          { title: "Indexing and Evaluation",      desc: "Building frameworks for scholarly journal indexing, metadata transparency, and quality evaluation." },
-          { title: "Policy and Social Research",   desc: "Original policy analysis and social research on governance, youth issues, digital society, and international affairs." },
-          { title: "Research Publications",        desc: "Production of research reports, working papers, policy briefs, edited volumes, and annual reports, and sponsorship of journal articles." },
-          { title: "Academic Collaboration",       desc: "Managing institutional partnerships, research proposals, visiting scholar programs, and fellowship applications." },
-        ].map((fn) => (
-          <div class="card" style="border:none;border-radius:0;">
-            <h3 style="font-family:var(--font-sans);font-size:15px;font-weight:600;color:var(--text-main);margin-bottom:10px;">{fn.title}</h3>
-            <p style="font-size:14.5px;line-height:1.7;color:var(--text-secondary);">{fn.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Research Areas -->
-  <section class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Research Areas</div>
-      <h2 class="section-title" style="margin-bottom:8px;">Seven Research Domains</h2>
-      <p class="section-desc" style="margin-bottom:48px;">
-        The Institute's research activities are organized across seven primary research areas.
-      </p>
-      <div>
-        {[
-          { num: "01", title: "Scholarly Publishing Studies" },
-          { num: "02", title: "Journal Indexing and Evaluation" },
-          { num: "03", title: "Policy and Social Research" },
-          { num: "04", title: "AI and Future Society" },
-          { num: "05", title: "Education and Learning Research" },
-          { num: "06", title: "Arts, Culture and Embodiment" },
-          { num: "07", title: "Health and Medical Research" },
-        ].map((area) => (
-          <div style="display:flex;align-items:center;gap:28px;padding:18px 0;border-bottom:1px solid var(--border-light);">
-            <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);flex-shrink:0;width:28px;">{area.num}</span>
-            <span style="font-family:var(--font-serif);font-size:19px;color:var(--text-main);">{area.title}</span>
-            <a href="/research-areas" style="margin-left:auto;font-size:13px;color:var(--accent-steel);white-space:nowrap;">View Area</a>
-          </div>
-        ))}
-      </div>
-      <div style="margin-top:32px;">
-        <a href="/research-areas" class="btn btn-secondary">All Research Areas</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Academic Outputs -->
-  <section class="section" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Academic Outputs</div>
-      <h2 class="section-title">Types of Outputs</h2>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border-light);border-left:1px solid var(--border-light);">
-        {[
-          { type: "Research Reports",  desc: "Full-length reports on completed research projects" },
-          { type: "Working Papers",    desc: "Pre-publication research drafts for scholarly discussion" },
-          { type: "Policy Briefs",     desc: "Short evidence-based policy recommendations" },
-          { type: "Edited Volumes",    desc: "Multi-author scholarly volumes on research themes" },
-          { type: "Annual Reports",    desc: "Yearly reports on Institute activities and outputs" },
-        ].map((o) => (
-          <div style="padding:24px 20px;border-right:1px solid var(--border-light);border-bottom:1px solid var(--border-light);background:var(--bg-white);">
-            <div style="font-size:14px;font-weight:600;color:var(--text-main);font-family:var(--font-sans);margin-bottom:8px;">{o.type}</div>
-            <div style="font-size:13px;color:var(--text-muted);line-height:1.5;">{o.desc}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Development Roadmap -->
-  <section id="development-roadmap" class="section" style="background:var(--bg-white);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div class="section-label">Development Roadmap</div>
-      <h2 class="section-title">Phased Development</h2>
-      <div style="max-width:720px;">
-        {roadmap.map((phase) => (
-          <div style="display:grid;grid-template-columns:120px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--border-light);">
-            <div>
-              <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:6px;">{phase.phase}</div>
-              <div style="font-size:18px;font-weight:600;color:var(--text-main);font-family:var(--font-sans);">{phase.label}</div>
-              <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);margin-top:4px;">{phase.period}</div>
-            </div>
-            <div style="padding-top:4px;">
-              {phase.goals.slice(0, 4).map((item) => (
-                <div style="display:flex;gap:10px;padding:6px 0;font-size:14.5px;color:var(--text-secondary);">
-                  <span style="color:var(--text-muted);flex-shrink:0;">&#8212;</span>
-                  <span>{item.text}{item.done && <span class="tag tag-active" style="font-size:10px;margin-left:8px;">{doneLabel}</span>}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
+<BaseLayout title="Institute Framework" description="The organizational and functional framework of Panorama Research Institute, including research centers, project teams, publications, events, scholar programs, collaboration, and research ethics standards.">
+  <PageHero title="Institute Framework" description="A structured research and academic development platform supporting project teams, publications, centers, events, scholar programs, institutional collaboration, and research ethics standards." breadcrumbs={[{ label: "Institute", href: "/about" }, { label: "Framework" }]} />
+  <FrameworkOverview t={t} p="" roadmap={getRoadmap('en')} doneLabel={roadmapDoneLabel['en']} />
 </BaseLayout>
-
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:repeat(5"] { grid-template-columns: repeat(2, 1fr) !important; }
-}
-@media (max-width: 600px) {
-  div[style*="grid-template-columns:repeat(2,1fr)"],
-  div[style*="grid-template-columns:repeat(5"] { grid-template-columns: 1fr !important; }
-}
-</style>

@@ -71,7 +71,7 @@ h3, h4, h5, h6 { line-height: 1.3; letter-spacing: 0; }
    explicitly instead of leaving each OS to pick one per glyph, and drop the negative
    tracking that is tuned for Latin capitals and squeezes Chinese characters together. */
 :root:lang(zh-CN) {
-  --font-display: 'PRI CJK Punct', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Noto Sans SC', sans-serif;
+  --font-display: 'PRI CJK Punct', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
   --font-text:    var(--font-display);
   --font-serif:   var(--font-display);
   --font-sans:    var(--font-display);
@@ -79,7 +79,7 @@ h3, h4, h5, h6 { line-height: 1.3; letter-spacing: 0; }
   --display-tracking: 0; --display-tracking-xl: 0;
 }
 :root:lang(zh-TW) {
-  --font-display: 'PRI CJK Punct TC', 'Inter', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Source Han Sans TC', 'Noto Sans TC', sans-serif;
+  --font-display: 'PRI CJK Punct TC', 'Inter', 'PingFang TC', 'Hiragino Sans CNS', 'Noto Sans TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Source Han Sans TC', sans-serif;
   --font-text:    var(--font-display);
   --font-serif:   var(--font-display);
   --font-sans:    var(--font-display);

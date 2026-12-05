@@ -112,6 +112,8 @@ const organizationJsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Inter:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    {lang === 'zh-tw' && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" />}
+    {lang === 'zh-cn' && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" />}
     <!-- taste-skill system (copied into public/assets): tokens, grid, nav, footer, buttons, motion.
          global.css (bundled by Astro, after these) maps the PRI palette onto it. -->
     <link rel="stylesheet" href="/assets/system.css" />
@@ -119,10 +121,6 @@ const organizationJsonLd = {
     <link rel="stylesheet" href="/assets/motion/motion.css" />
     <link rel="stylesheet" href="/assets/layout/layout.css" />
     <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-    {home && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
-    {home && <link rel="modulepreload" href="/assets/moments/moments.js" />}
-    {home && <link rel="modulepreload" href="/assets/moments/lib.js" />}
-    {home && <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />}
   </head>
   <body>
     <Header lang={lang} />

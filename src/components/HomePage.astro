@@ -1,12 +1,12 @@
 ---
 /*
-  Home page body, shared by /, /zh-cn and /zh-tw (Swiss redesign, Dec 2026).
-  International Typographic Style: one 12-column grid, a label column on the left with a section
-  number, large flush-left sans headings, hairline rules, black and white with one red. No
-  photographs: type, numbers and rules carry the page.
-  Copy lives in `copy` below; data comes from src/data.
+  Home page body, shared by /, /zh-cn and /zh-tw (redesign from zero, Dec 2026).
+  Layout A, "journal index": a masthead across the top, then a front page (lead article,
+  announcements, ways to take part), a four-column table of contents, and the governance band.
+  Style 1, "Swiss modern": white, ink #111, one red, Inter Tight + Noto Sans TC, 3px black rules.
+  No photographs. Copy lives in `copy` below; data comes from src/data.
 */
-import { getResearchAreas, getResearchCenters } from '../data/site';
+import { getResearchAreas, getResearchCenters, getFeaturedProjects } from '../data/site';
 import { getAnnouncements, localizeAnnouncementHref } from '../data/announcements';
 import { journalArticles } from '../data/journalArticles';
 import type { Lang } from '../i18n/utils';
@@ -18,288 +18,142 @@ const href = (path: string) => (lang === 'en' ? path : `/${lang}${path}`);
 
 const copy = {
   en: {
-    h1: 'Research institute in Hong Kong',
-    lead: 'Panorama Research Institute studies scholarly publishing, journal indexing and research policy within Panorama Scholarly Group.',
-    primary: 'Submit a proposal', secondary: 'See research areas',
-    heroAlt: 'Rows of small wooden card catalogue drawers with brass label holders',
-    areasH: 'Seven research areas',
-    areasLead: 'Six of them have a research centre that runs the projects, papers and events.',
-    areasAlt: 'Shelves of bound volumes, ring binders and archive boxes in a reading room',
-    centre: 'Research centre', upcoming: 'Centre opening soon', noCentre: 'Area only',
-    areasAll: 'See every research area',
-    workH: 'How the Institute works',
-    workLead: 'Four kinds of work, each with its own pages, forms and people to write to.',
-    chapters: [
-      { h: 'Research projects', p: 'Four projects run now, from the POSI open indexing database to youth digital governance. Each belongs to a research centre.', href: '/projects', alt: 'A quiet reading room with long wooden desks, green lamps and wall shelves' },
-      { h: 'Publications', p: 'Research reports, working papers, policy briefs and edited volumes, with a citation guide for authors.', href: '/publications', alt: 'Shelves of dark bound journal volumes in a library aisle' },
-      { h: 'Events and calls', p: 'Conferences, seminars and workshops, and open calls for papers and book chapters.', href: '/events', alt: 'An empty seminar room with desks in rows facing a screen' },
-      { h: 'Resources and templates', p: 'The charter as a PDF, application forms, and templates for proposals, reports and policy briefs.', href: '/resources', alt: 'Archive shelves filled with paper files and folders' },
-    ],
-    artH: 'Journal articles the Institute sponsors',
-    artLead: 'Every sponsored article carries a sponsorship number and its DOI.',
-    artAll: 'See all sponsored articles',
-    sponsorNo: 'Sponsorship No.', members: 'Institute members among authors',
-    annH: 'Institute announcements',
-    annLead: 'Appointments, charter versions and calls, newest first. Also as an RSS feed.',
-    annAll: 'See all announcements',
-    annAlt: 'An open old book resting on a stack of books on a wooden table',
-    govH: 'The Charter and seven policies',
-    govLead: 'PRI keeps its own academic governance and judgment inside Panorama Scholarly Group, which is its legal and administrative entity.',
-    govPolicies: ['Institute Charter', 'Governance Rules', 'Research Ethics Policy', 'Academic Independence Policy', 'Conflict of Interest Policy', 'Publication and Reporting Policy', 'Data and Documentation Policy'],
+    place: 'Hong Kong, since 2026', parent: 'A research institute of Panorama Scholarly Group', issue: 'Updated December 2026',
+    h1: 'Panorama Research Institute', h1sub: 'Research institute in Hong Kong',
+    lede: 'We study how scholarship is published, indexed and judged, and we keep our academic judgment our own.',
+    leadKick: 'Lead · Sponsored article', members: 'Institute members among the authors', read: 'Read the article', allArt: 'All sponsored articles',
+    annKick: 'Announcements', annAll: 'All announcements',
+    joinKick: 'Take part', join: [['Research project proposal', '/collaboration/research-project-proposal'], ['Research fellow application', '/collaboration/research-fellow-application'], ['Visiting scholar application', '/collaboration/visiting-scholar-application'], ['Membership programme', '/collaboration/membership']],
+    submit: 'Submit a proposal',
+    tocH: 'Contents',
+    toc: ['Research areas', 'Research centres', 'Research projects', 'Publications'],
+    upcoming: 'opening soon',
+    pubs: [['Research reports', '/publications/research-reports'], ['Working papers', '/publications/working-papers'], ['Policy briefs', '/publications/policy-briefs'], ['Edited volumes', '/publications/edited-volumes'], ['Sponsored journal articles', '/sponsorship/journal-articles'], ['Citation guide', '/publications/citation']],
+    govKick: 'Governance', govH: 'The Charter and seven policies',
+    govLead: 'PRI keeps its own academic governance inside Panorama Scholarly Group, its legal and administrative entity.',
+    gov: ['Institute Charter', 'Governance Rules', 'Research Ethics Policy', 'Academic Independence Policy', 'Conflict of Interest Policy', 'Publication and Reporting Policy', 'Data and Documentation Policy'],
     govRead: 'Read the Charter',
-    govAlt: 'A handwritten index ledger lying open on a desk',
   },
   'zh-cn': {
-    h1: '位于香港的学术研究院',
-    lead: '全景研究院研究学术出版、期刊索引与评价和研究政策，2026 年由全景学术集团设立。',
-    primary: '提交提案', secondary: '查看研究领域',
-    heroAlt: '一排排带铜质标签框的木制卡片目录抽屉',
-    areasH: '七个研究领域',
-    areasLead: '其中六个领域设有研究中心，负责项目、论文与学术活动。',
-    areasAlt: '阅览室书架上的合订本、活页夹与档案盒',
-    centre: '研究中心', upcoming: '中心即将成立', noCentre: '研究领域',
-    areasAll: '查看全部研究领域',
-    workH: '研究院如何运作',
-    workLead: '四类工作，各有专页、表格与联系人。',
-    chapters: [
-      { h: '研究项目', p: '目前有四个项目在进行，从 POSI 开放索引数据库到青少年数字治理研究，每个项目都隶属一个研究中心。', href: '/projects', alt: '安静的阅览室，长木桌、绿色台灯与靠墙书架' },
-      { h: '出版成果', p: '研究报告、工作论文、政策简报与主编文集，并为作者提供引用指南。', href: '/publications', alt: '图书馆走道里一排排深色期刊合订本' },
-      { h: '活动与征集', p: '学术会议、研讨会与工作坊，以及论文征稿和图书章节征集。', href: '/events', alt: '空无一人的研讨室，课桌成排面向屏幕' },
-      { h: '资料与模板', p: '章程 PDF、各类申请表，以及提案、报告与政策简报模板。', href: '/resources', alt: '摆满纸质档案与文件夹的档案架' },
-    ],
-    artH: '研究院资助的期刊论文',
-    artLead: '每篇资助论文都有资助编号与 DOI。',
-    artAll: '查看全部资助论文',
-    sponsorNo: '资助编号', members: '作者含研究院成员',
-    annH: '研究院公告',
-    annLead: '人事任命、章程版本与征集信息，按时间排列，并提供 RSS 订阅。',
-    annAll: '查看全部公告',
-    annAlt: '木桌上一叠旧书，最上面一本摊开',
-    govH: '研究院章程与七项政策',
-    govLead: '研究院在全景学术集团内保有自身的学术治理与独立学术判断；全景学术集团是其法律与行政主体。',
-    govPolicies: ['研究院章程', '治理规则', '研究伦理政策', '学术独立政策', '利益冲突政策', '出版与报告政策', '数据与文档政策'],
+    place: '香港，2026 年设立', parent: '全景学术集团设立的研究院', issue: '2026 年 12 月更新',
+    h1: '全景研究院', h1sub: 'Panorama Research Institute',
+    lede: '研究学术成果如何出版、索引与评价，并保有独立的学术判断。',
+    leadKick: '头条・资助论文', members: '作者含研究院成员', read: '阅读全文', allArt: '全部资助论文',
+    annKick: '最新公告', annAll: '全部公告',
+    joinKick: '参与研究院', join: [['研究项目提案', '/collaboration/research-project-proposal'], ['研究员申请', '/collaboration/research-fellow-application'], ['访问学者申请', '/collaboration/visiting-scholar-application'], ['学术会员计划', '/collaboration/membership']],
+    submit: '提交提案',
+    tocH: '目录',
+    toc: ['研究领域', '研究中心', '研究项目', '出版成果'],
+    upcoming: '筹备中',
+    pubs: [['研究报告', '/publications/research-reports'], ['工作论文', '/publications/working-papers'], ['政策简报', '/publications/policy-briefs'], ['主编文集', '/publications/edited-volumes'], ['资助期刊论文', '/sponsorship/journal-articles'], ['引用指南', '/publications/citation']],
+    govKick: '治理', govH: '研究院章程与七项政策',
+    govLead: '研究院在全景学术集团内保有自身的学术治理；全景学术集团是其法律与行政主体。',
+    gov: ['研究院章程', '治理规则', '研究伦理政策', '学术独立政策', '利益冲突政策', '出版与报告政策', '数据与文件政策'],
     govRead: '阅读章程',
-    govAlt: '桌上摊开的手写索引簿',
   },
   'zh-tw': {
-    h1: '位於香港的學術研究院',
-    lead: '全景研究院研究學術出版、期刊索引與評價和研究政策，2026 年由全景學術集團設立。',
-    primary: '提交提案', secondary: '查看研究領域',
-    heroAlt: '一排排帶銅質標籤框的木製卡片目錄抽屜',
-    areasH: '七個研究領域',
-    areasLead: '其中六個領域設有研究中心，負責項目、論文與學術活動。',
-    areasAlt: '閱覽室書架上的合訂本、活頁夾與檔案盒',
-    centre: '研究中心', upcoming: '中心即將成立', noCentre: '研究領域',
-    areasAll: '查看全部研究領域',
-    workH: '研究院如何運作',
-    workLead: '四類工作，各有專頁、表格與聯絡人。',
-    chapters: [
-      { h: '研究項目', p: '目前有四個項目在進行，從 POSI 開放索引資料庫到青少年數位治理研究，每個項目都隸屬一個研究中心。', href: '/projects', alt: '安靜的閱覽室，長木桌、綠色檯燈與靠牆書架' },
-      { h: '出版成果', p: '研究報告、工作論文、政策簡報與主編文集，並為作者提供引用指南。', href: '/publications', alt: '圖書館走道裡一排排深色期刊合訂本' },
-      { h: '活動與徵集', p: '學術會議、研討會與工作坊，以及論文徵稿和圖書章節徵集。', href: '/events', alt: '空無一人的研討室，課桌成排面向螢幕' },
-      { h: '資料與範本', p: '章程 PDF、各類申請表，以及提案、報告與政策簡報範本。', href: '/resources', alt: '擺滿紙本檔案與文件夾的檔案架' },
-    ],
-    artH: '研究院資助的期刊論文',
-    artLead: '每篇資助論文都有資助編號與 DOI。',
-    artAll: '查看全部資助論文',
-    sponsorNo: '資助編號', members: '作者含研究院成員',
-    annH: '研究院公告',
-    annLead: '人事任命、章程版本與徵集資訊，按時間排列，並提供 RSS 訂閱。',
-    annAll: '查看全部公告',
-    annAlt: '木桌上一疊舊書，最上面一本攤開',
-    govH: '研究院章程與七項政策',
-    govLead: '研究院在全景學術集團內保有自身的學術治理與獨立學術判斷；全景學術集團是其法律與行政主體。',
-    govPolicies: ['研究院章程', '治理規則', '研究倫理政策', '學術獨立政策', '利益衝突政策', '出版與報告政策', '資料與文件政策'],
+    place: '香港，2026 年設立', parent: '全景學術集團設立的研究院', issue: '2026 年 12 月更新',
+    h1: '全景研究院', h1sub: 'Panorama Research Institute',
+    lede: '研究學術成果如何出版、索引與評價，並保有獨立的學術判斷。',
+    leadKick: '頭條・資助論文', members: '作者含研究院成員', read: '閱讀全文', allArt: '全部資助論文',
+    annKick: '最新公告', annAll: '全部公告',
+    joinKick: '參與研究院', join: [['研究項目提案', '/collaboration/research-project-proposal'], ['研究員申請', '/collaboration/research-fellow-application'], ['訪問學者申請', '/collaboration/visiting-scholar-application'], ['學術會員計劃', '/collaboration/membership']],
+    submit: '提交提案',
+    tocH: '目錄',
+    toc: ['研究領域', '研究中心', '研究項目', '出版成果'],
+    upcoming: '籌備中',
+    pubs: [['研究報告', '/publications/research-reports'], ['工作論文', '/publications/working-papers'], ['政策簡報', '/publications/policy-briefs'], ['主編文集', '/publications/edited-volumes'], ['資助期刊論文', '/sponsorship/journal-articles'], ['引用指南', '/publications/citation']],
+    govKick: '治理', govH: '研究院章程與七項政策',
+    govLead: '研究院在全景學術集團內保有自身的學術治理；全景學術集團是其法律與行政主體。',
+    gov: ['研究院章程', '治理規則', '研究倫理政策', '學術獨立政策', '利益衝突政策', '出版與報告政策', '資料與文件政策'],
     govRead: '閱讀章程',
-    govAlt: '桌上攤開的手寫索引簿',
   },
-} as const;
-const c = copy[lang];
+}[lang];
 
 const areas = getResearchAreas(lang);
 const centers = getResearchCenters(lang);
-// Research area → its centre (Education and Learning has none yet).
-const areaCentre = [0, 1, 2, 3, null, 4, 5].map((i) => (i === null ? null : centers[i]));
+const projects = getFeaturedProjects(lang);
 const announcements = getAnnouncements(lang).slice(0, 3);
-const policyHrefs = ['/charter', '/governance/rules', '/governance/research-ethics', '/governance/academic-independence', '/governance/conflict-of-interest', '/governance/publication-report-policy', '/governance/data-documentation-policy'];
-
-// Sponsored articles: Institute members among the authors first.
-const articles = [...journalArticles.filter((a) => a.instituteAuthors), ...journalArticles.filter((a) => !a.instituteAuthors)].slice(0, 3);
-const sw = {
-  en: { kicker: 'Panorama Research Institute', place: 'Hong Kong, since 2026', parent: 'A research institute of Panorama Scholarly Group',
-        labels: ['Research', 'Work', 'Sponsorship', 'Announcements', 'Governance'],
-        cols: ['No.', 'Article', 'Journal', 'Year'],
-        latest: 'Latest from the Institute', latestArt: 'Sponsored article',
-        stLabel: 'Mission',
-        st: ['Panorama Research Institute studies how scholarship is published, indexed and judged, and it keeps ', 'its academic judgment its own', ' while Panorama Scholarly Group carries the legal and administrative work.'] },
-  'zh-cn': { kicker: '全景研究院', place: '香港，2026 年设立', parent: '全景学术集团设立的研究院',
-        labels: ['研究', '工作', '资助', '公告', '治理'],
-        cols: ['编号', '论文', '期刊', '年份'],
-        latest: '研究院最新动态', latestArt: '资助论文',
-        stLabel: '使命',
-        st: ['全景研究院研究学术成果如何出版、索引与评价；全景学术集团承担法律与行政事务，研究院则', '保有独立的学术判断', '。'] },
-  'zh-tw': { kicker: '全景研究院', place: '香港，2026 年設立', parent: '全景學術集團設立的研究院',
-        labels: ['研究', '工作', '資助', '公告', '治理'],
-        cols: ['編號', '論文', '期刊', '年份'],
-        latest: '研究院最新動態', latestArt: '資助論文',
-        stLabel: '使命',
-        st: ['全景研究院研究學術成果如何出版、索引與評價；全景學術集團承擔法律與行政事務，研究院則', '保有獨立的學術判斷', '。'] },
-}[lang];
-const latestArticle = articles[0];
+const govHrefs = ['/charter', '/governance/rules', '/governance/research-ethics', '/governance/academic-independence', '/governance/conflict-of-interest', '/governance/publication-report-policy', '/governance/data-documentation-policy'];
+// The lead article: Institute members among the authors first.
+const lead = [...journalArticles.filter((a) => a.instituteAuthors), ...journalArticles.filter((a) => !a.instituteAuthors)][0];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<!-- ── Hero: the name set large on the left, the latest from the Institute on the right as
-     the one red block (the page's focal point) ── -->
-<section class="sw-hero" data-enter aria-labelledby="hero-h">
+<!-- ── Masthead ── -->
+<section class="ix-mast" data-enter aria-labelledby="mast-h">
   <div class="wrap">
-    <div class="sw-hero__meta">
-      <p class="sw-hero__kicker"><span class="sw-mark" aria-hidden="true"></span>{sw.kicker}</p>
-      <p>{sw.place}</p>
-      <p>{sw.parent}</p>
-    </div>
-    <div class="sw-hero__grid">
-      <div class="sw-hero__text">
-        <h1 id="hero-h" class="sw-hero__h1">{c.h1}</h1>
-        <p class="sw-hero__lead">{c.lead}</p>
-        <div class="sw-hero__actions">
-          <a class="btn btn--primary" href={href('/collaboration/submit')}>{c.primary}</a>
-          <a class="sw-link" href="#areas">{c.secondary}</a>
-        </div>
-      </div>
-      <aside class="sw-latest" aria-labelledby="latest-h">
-        <p id="latest-h" class="sw-latest__label">{sw.latest}</p>
-        <a class="sw-latest__lead" href={latestArticle.url} target="_blank" rel="noopener noreferrer">
-          <span class="sw-latest__tag">{sw.latestArt}</span>
-          <span class="sw-latest__title">{latestArticle.title}</span>
-          <span class="sw-latest__meta">{latestArticle.journal}, {latestArticle.year}</span>
-        </a>
-        <ul class="sw-latest__list">
-          {announcements.slice(0, 2).map((item) => (
-            <li><a href={localizeAnnouncementHref(lang, item.slug)}><time>{item.date}</time><span>{item.title}</span></a></li>
-          ))}
-        </ul>
-        <a class="sw-latest__all" href={href('/announcements')}>{c.annAll}</a>
-      </aside>
-    </div>
+    <div class="ix-mast__top"><span>{copy.place}</span><span>{copy.parent}</span><span>{copy.issue}</span></div>
+    <h1 id="mast-h" class="ix-mast__h">{copy.h1}<span class="ix-mast__sub" lang={lang === 'en' ? undefined : 'en'}>{copy.h1sub}</span></h1>
+    <p class="ix-mast__lede">{copy.lede}</p>
   </div>
 </section>
 
-<!-- ── Mission: one statement that lights up word by word (word-highlight moment) ── -->
-<section class="sw-sec sw-statement" id="mission" data-moment="word-highlight" aria-label={sw.stLabel}>
-  <div class="wrap">
-    <p class="sw-statement__label"><span class="sw-mark" aria-hidden="true"></span>{sw.stLabel}</p>
-    <p class="mo-wh__text sw-statement__text">{sw.st[0]}<strong>{sw.st[1]}</strong>{sw.st[2]}</p>
-  </div>
-</section>
-
-<!-- ── 01 Research areas ── -->
-<section class="sw-sec" id="areas" aria-labelledby="areas-h">
-  <div class="wrap sw-row">
-    <p class="sw-label"><span class="sw-num">01</span>{sw.labels[0]}</p>
-    <div class="sw-body">
-      <h2 id="areas-h" class="sw-h2">{c.areasH}</h2>
-      <p class="sw-lead">{c.areasLead}</p>
-      <ol class="sw-list">
-        {areas.map((a, i) => {
-          const centre = areaCentre[i];
-          return (
-            <li>
-              <span class="sw-list__no">{pad(i + 1)}</span>
-              <a class="sw-list__name" href={centre ? centre.href : href('/research-areas')}>{a.title}</a>
-              <span class="sw-list__meta">{centre ? ('upcoming' in centre && centre.upcoming ? c.upcoming : c.centre) : c.noCentre}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <p class="sw-more"><a class="sw-link" href={href('/research-areas')}>{c.areasAll}</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ── 02 How the Institute works: four columns ── -->
-<section class="sw-sec sw-sec--grey" id="work" aria-labelledby="work-h">
-  <div class="wrap sw-row">
-    <p class="sw-label"><span class="sw-num">02</span>{sw.labels[1]}</p>
-    <div class="sw-body">
-      <h2 id="work-h" class="sw-h2">{c.workH}</h2>
-      <p class="sw-lead">{c.workLead}</p>
-      <ul class="sw-cols">
-        {c.chapters.map((ch, i) => (
-          <li>
-            <span class="sw-cols__no">{pad(i + 1)}</span>
-            <a class="sw-cols__h" href={href(ch.href)}>{ch.h}</a>
-            <p>{ch.p}</p>
-          </li>
+<!-- ── Front page: lead article, announcements, ways to take part ── -->
+<section class="ix-front" aria-label={copy.leadKick}>
+  <div class="wrap ix-front__grid">
+    <article class="ix-lead">
+      <p class="ix-kick">{copy.leadKick}</p>
+      <h2 class="ix-lead__h"><a href={lead.url} target="_blank" rel="noopener noreferrer">{lead.title}</a></h2>
+      <p class="ix-lead__by">{lead.authors}{lead.instituteAuthors && <span class="ix-lead__stamp">{copy.members}</span>}</p>
+      <p class="ix-lead__src"><i>{lead.journal}</i>, {lead.volume}, {lead.year} · DOI {lead.doi}</p>
+      <p class="ix-lead__links"><a class="ix-more" href={lead.url} target="_blank" rel="noopener noreferrer">{copy.read}</a><a class="ix-more ix-more--quiet" href={href('/sponsorship/journal-articles')}>{copy.allArt} ({journalArticles.length})</a></p>
+    </article>
+    <div class="ix-col">
+      <p class="ix-kick">{copy.annKick}</p>
+      <ul class="ix-list">
+        {announcements.map((a) => (
+          <li><a href={localizeAnnouncementHref(lang, a.slug)}><time>{a.date}</time><span>{a.title}</span></a></li>
         ))}
       </ul>
+      <a class="ix-more" href={href('/announcements')}>{copy.annAll}</a>
     </div>
-  </div>
-</section>
-
-<!-- ── 03 Sponsored journal articles: a catalogue table ── -->
-<section class="sw-sec" id="articles" aria-labelledby="articles-h">
-  <div class="wrap sw-row">
-    <p class="sw-label"><span class="sw-num">03</span>{sw.labels[2]}</p>
-    <div class="sw-body">
-      <h2 id="articles-h" class="sw-h2">{c.artH}</h2>
-      <p class="sw-lead">{c.artLead}</p>
-      <div class="sw-table" role="list">
-        <div class="sw-table__head" aria-hidden="true"><span>{sw.cols[0]}</span><span>{sw.cols[1]}</span><span>{sw.cols[2]}</span><span>{sw.cols[3]}</span></div>
-        {articles.map((a) => (
-          <a class="sw-table__row" role="listitem" href={a.url} target="_blank" rel="noopener noreferrer">
-            <span class="sw-table__no">{a.sponsorNo}</span>
-            <span class="sw-table__main">
-              <span class="sw-table__title">{a.title}</span>
-              <span class="sw-table__sub">{a.authors}</span>
-              {a.instituteAuthors && <span class="sw-table__stamp">{c.members}</span>}
-            </span>
-            <span class="sw-table__journal">{a.journal}, {a.volume}<br /><span class="sw-table__doi">DOI {a.doi}</span></span>
-            <span class="sw-table__year">{a.year}</span>
-          </a>
-        ))}
-      </div>
-      <p class="sw-more"><a class="sw-link" href={href('/sponsorship/journal-articles')}>{c.artAll}</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- ── 04 Announcements ── -->
-<section class="sw-sec sw-sec--grey" id="news" aria-labelledby="news-h">
-  <div class="wrap sw-row">
-    <p class="sw-label"><span class="sw-num">04</span>{sw.labels[3]}</p>
-    <div class="sw-body">
-      <h2 id="news-h" class="sw-h2">{c.annH}</h2>
-      <p class="sw-lead">{c.annLead}</p>
-      <ul class="sw-news">
-        {announcements.map((item) => (
-          <li>
-            <a href={localizeAnnouncementHref(lang, item.slug)}>
-              <time class="sw-news__date">{item.date}</time>
-              <span class="sw-news__tag">{item.tag}</span>
-              <span class="sw-news__title">{item.title}</span>
-            </a>
-          </li>
-        ))}
+    <div class="ix-col">
+      <p class="ix-kick">{copy.joinKick}</p>
+      <ul class="ix-list ix-list--links">
+        {copy.join.map(([label, path]) => <li><a href={href(path)}><span>{label}</span></a></li>)}
       </ul>
-      <p class="sw-more"><a class="sw-link" href={href('/announcements')}>{c.annAll}</a></p>
+      <a class="btn btn--primary ix-cta" href={href('/collaboration/submit')}>{copy.submit}</a>
     </div>
   </div>
 </section>
 
-<!-- ── 05 Charter and governance: the black band ── -->
-<section class="sw-sec sw-sec--inverse" id="governance" aria-labelledby="gov-h">
-  <div class="wrap sw-row">
-    <p class="sw-label"><span class="sw-num">05</span>{sw.labels[4]}</p>
-    <div class="sw-body">
-      <h2 id="gov-h" class="sw-h2">{c.govH}</h2>
-      <p class="sw-lead">{c.govLead}</p>
-      <ol class="sw-policies">
-        {c.govPolicies.map((label, i) => (
-          <li><a href={href(policyHrefs[i])}><span class="sw-policies__no">§ {i + 1}</span>{label}</a></li>
-        ))}
-      </ol>
-      <p class="sw-more"><a class="sw-link" href={href('/charter')}>{c.govRead}</a></p>
+<!-- ── Table of contents ── -->
+<section class="ix-toc" id="contents" aria-labelledby="toc-h">
+  <div class="wrap">
+    <h2 id="toc-h" class="ix-toc__h">{copy.tocH}</h2>
+    <div class="ix-toc__grid">
+      <div>
+        <h3 class="ix-kick"><a href={href('/research-areas')}>{copy.toc[0]}</a></h3>
+        <ol>{areas.map((a) => <li><span class="ix-no">{a.num}</span><a href={href('/research-areas')}>{a.title}</a></li>)}</ol>
+      </div>
+      <div>
+        <h3 class="ix-kick"><a href={href('/research-centers')}>{copy.toc[1]}</a></h3>
+        <ol>{centers.map((c) => <li><span class="ix-no">{c.num}</span><a href={c.href}>{c.name}{c.upcoming && <em class="ix-soon">{copy.upcoming}</em>}</a></li>)}</ol>
+      </div>
+      <div>
+        <h3 class="ix-kick"><a href={href('/projects')}>{copy.toc[2]}</a></h3>
+        <ol>{projects.map((p, i) => <li><span class="ix-no">{pad(i + 1)}</span><a href={p.href}>{p.title}<em class="ix-status">{p.status}</em></a></li>)}</ol>
+      </div>
+      <div>
+        <h3 class="ix-kick"><a href={href('/publications')}>{copy.toc[3]}</a></h3>
+        <ol>{copy.pubs.map(([label, path], i) => <li><span class="ix-no">{pad(i + 1)}</span><a href={href(path)}>{label}</a></li>)}</ol>
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- ── Governance: the black band ── -->
+<section class="ix-gov" id="governance" aria-labelledby="gov-h">
+  <div class="wrap ix-gov__in">
+    <div>
+      <p class="ix-kick">{copy.govKick}</p>
+      <h2 id="gov-h" class="ix-gov__h">{copy.govH}</h2>
+      <p class="ix-gov__lead">{copy.govLead}</p>
+      <a class="ix-more" href={href('/charter')}>{copy.govRead}</a>
+    </div>
+    <ol class="ix-gov__list">
+      {copy.gov.map((p, i) => <li><a href={href(govHrefs[i])}><span class="ix-no">§{i + 1}</span>{p}</a></li>)}
+    </ol>
   </div>
 </section>

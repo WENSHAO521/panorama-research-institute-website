@@ -128,33 +128,63 @@ const articles = [...journalArticles.filter((a) => a.instituteAuthors), ...journ
 const sw = {
   en: { kicker: 'Panorama Research Institute', place: 'Hong Kong, since 2026', parent: 'A research institute of Panorama Scholarly Group',
         labels: ['Research', 'Work', 'Sponsorship', 'Announcements', 'Governance'],
-        cols: ['No.', 'Article', 'Journal', 'Year'] },
+        cols: ['No.', 'Article', 'Journal', 'Year'],
+        facts: [['7', 'research areas', '/research-areas'], ['6', 'research centres', '/research-centers'], ['4', 'projects running', '/projects'], ['7', 'governance policies', '/charter'], ['2026', 'founded in Hong Kong', '/about']],
+        factsLabel: 'The Institute in figures',
+        stLabel: 'Mission',
+        st: ['Panorama Research Institute studies how scholarship is published, indexed and judged, and it keeps ', 'its academic judgment its own', ' while Panorama Scholarly Group carries the legal and administrative work.'] },
   'zh-cn': { kicker: '全景研究院', place: '香港，2026 年设立', parent: '全景学术集团设立的研究院',
         labels: ['研究', '工作', '资助', '公告', '治理'],
-        cols: ['编号', '论文', '期刊', '年份'] },
+        cols: ['编号', '论文', '期刊', '年份'],
+        facts: [['7', '个研究领域', '/research-areas'], ['6', '个研究中心', '/research-centers'], ['4', '个进行中的项目', '/projects'], ['7', '项治理政策', '/charter'], ['2026', '年在香港设立', '/about']],
+        factsLabel: '研究院概况',
+        stLabel: '使命',
+        st: ['全景研究院研究学术成果如何出版、索引与评价；全景学术集团承担法律与行政事务，研究院则', '保有独立的学术判断', '。'] },
   'zh-tw': { kicker: '全景研究院', place: '香港，2026 年設立', parent: '全景學術集團設立的研究院',
         labels: ['研究', '工作', '資助', '公告', '治理'],
-        cols: ['編號', '論文', '期刊', '年份'] },
+        cols: ['編號', '論文', '期刊', '年份'],
+        facts: [['7', '個研究領域', '/research-areas'], ['6', '個研究中心', '/research-centers'], ['4', '個進行中的項目', '/projects'], ['7', '項治理政策', '/charter'], ['2026', '年在香港設立', '/about']],
+        factsLabel: '研究院概況',
+        stLabel: '使命',
+        st: ['全景研究院研究學術成果如何出版、索引與評價；全景學術集團承擔法律與行政事務，研究院則', '保有獨立的學術判斷', '。'] },
 }[lang];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<!-- ── Hero: the name set large on the grid, no photograph ── -->
-<section class="sw-hero" aria-labelledby="hero-h">
+<!-- ── Hero: the name set large on the left, the Institute in figures as a ruled index on the right;
+     the founding year is the one red block (the page's focal point) ── -->
+<section class="sw-hero" data-enter aria-labelledby="hero-h">
   <div class="wrap">
     <div class="sw-hero__meta">
       <p class="sw-hero__kicker"><span class="sw-mark" aria-hidden="true"></span>{sw.kicker}</p>
       <p>{sw.place}</p>
       <p>{sw.parent}</p>
     </div>
-    <h1 id="hero-h" class="sw-hero__h1">{c.h1}</h1>
-    <div class="sw-hero__foot">
-      <p class="sw-hero__lead">{c.lead}</p>
-      <div class="sw-hero__actions">
-        <a class="btn btn--primary" href={href('/collaboration/submit')}>{c.primary}</a>
-        <a class="sw-link" href="#areas">{c.secondary}</a>
+    <div class="sw-hero__grid">
+      <div class="sw-hero__text">
+        <h1 id="hero-h" class="sw-hero__h1">{c.h1}</h1>
+        <p class="sw-hero__lead">{c.lead}</p>
+        <div class="sw-hero__actions">
+          <a class="btn btn--primary" href={href('/collaboration/submit')}>{c.primary}</a>
+          <a class="sw-link" href="#areas">{c.secondary}</a>
+        </div>
       </div>
+      <ul class="sw-facts" aria-label={sw.factsLabel}>
+        {sw.facts.map(([n, label, path], i) => (
+          <li class={i === sw.facts.length - 1 ? 'sw-facts__red' : undefined}>
+            <a href={href(path)}><span class="sw-facts__n">{n}</span><span class="sw-facts__l">{label}</span></a>
+          </li>
+        ))}
+      </ul>
     </div>
+  </div>
+</section>
+
+<!-- ── Mission: one statement that lights up word by word (word-highlight moment) ── -->
+<section class="sw-sec sw-statement" id="mission" data-moment="word-highlight" aria-label={sw.stLabel}>
+  <div class="wrap">
+    <p class="sw-statement__label"><span class="sw-mark" aria-hidden="true"></span>{sw.stLabel}</p>
+    <p class="mo-wh__text sw-statement__text">{sw.st[0]}<strong>{sw.st[1]}</strong>{sw.st[2]}</p>
   </div>
 </section>
 
@@ -183,7 +213,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <!-- ── 02 How the Institute works: four columns ── -->
-<section class="sw-sec" id="work" aria-labelledby="work-h">
+<section class="sw-sec sw-sec--grey" id="work" aria-labelledby="work-h">
   <div class="wrap sw-row">
     <p class="sw-label"><span class="sw-num">02</span>{sw.labels[1]}</p>
     <div class="sw-body">
@@ -230,7 +260,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <!-- ── 04 Announcements ── -->
-<section class="sw-sec" id="news" aria-labelledby="news-h">
+<section class="sw-sec sw-sec--grey" id="news" aria-labelledby="news-h">
   <div class="wrap sw-row">
     <p class="sw-label"><span class="sw-num">04</span>{sw.labels[3]}</p>
     <div class="sw-body">

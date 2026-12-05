@@ -119,6 +119,10 @@ const organizationJsonLd = {
     <link rel="stylesheet" href="/assets/motion/motion.css" />
     <link rel="stylesheet" href="/assets/layout/layout.css" />
     <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    {home && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
+    {home && <link rel="modulepreload" href="/assets/moments/moments.js" />}
+    {home && <link rel="modulepreload" href="/assets/moments/lib.js" />}
+    {home && <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />}
   </head>
   <body>
     <Header lang={lang} />

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/inner.css';
 import PageHero from '../../../components/PageHero.astro';
 ---
 <BaseLayout title="机构合作" description="与全景研究院开展机构合作与伙伴关系的机会。">
@@ -9,9 +10,9 @@ import PageHero from '../../../components/PageHero.astro';
     breadcrumbs={[{ label: "学术合作", href: "/zh-cn/collaboration" }, { label: "机构合作" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
+      <div class="fm__grid">
         <div>
           <div class="section-label">合作详情</div>
           <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">

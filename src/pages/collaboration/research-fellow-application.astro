@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/inner.css';
 import PageHero from '../../components/PageHero.astro';
 import FormSubmitFields from '../../components/FormSubmitFields.astro';
 import FormPrivacyNotice from '../../components/FormPrivacyNotice.astro';
@@ -13,9 +14,9 @@ const lang = Astro.currentLocale ?? 'en';
     breadcrumbs={[{ label: "Collaboration", href: "/collaboration" }, { label: "Research Fellow Application" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="section fm">
     <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
+      <div class="fm__grid">
         <div>
           <div class="section-label">Application Details</div>
           <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">

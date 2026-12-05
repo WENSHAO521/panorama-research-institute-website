@@ -1,68 +1,28 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import RoadmapPage from '../../components/inner/RoadmapPage.astro';
 import { getRoadmap, roadmapDoneLabel } from '../../data/roadmap';
-const roadmap = getRoadmap('en');
-const doneLabel = roadmapDoneLabel['en'];
+const t = {
+ "intro": "Panorama Research Institute follows a phased development approach, building institutional capacity progressively while maintaining high standards of academic quality and governance. The roadmap below outlines the key milestones, priorities, and expected outputs for each phase.",
+ "bandTitle": "Learn more about the Institute",
+ "links": [
+  {
+   "href": "/framework",
+   "label": "Institute Framework"
+  },
+  {
+   "href": "/framework/organizational-structure",
+   "label": "Organizational Structure"
+  },
+  {
+   "href": "/research-centers",
+   "label": "Research Centers"
+  }
+ ]
+};
 ---
 <BaseLayout title="Development Roadmap" description="The phased development roadmap of Panorama Research Institute.">
-  <PageHero
-    title="Development Roadmap"
-    description="The phased development plan of Panorama Research Institute, outlining priorities, milestones, and targets across a multi-year horizon."
-    breadcrumbs={[{ label: "Institute", href: "/about" }, { label: "Framework", href: "/framework" }, { label: "Development Roadmap" }]}
-  />
-
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:840px;">
-        <p style="font-size:17px;line-height:1.85;color:var(--text-secondary);margin-bottom:48px;">
-          Panorama Research Institute follows a phased development approach, building institutional capacity progressively while maintaining high standards of academic quality and governance. The roadmap below outlines the key milestones, priorities, and expected outputs for each phase.
-        </p>
-
-        {roadmap.map((phase) => (
-          <div style="margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border-light);">
-            <div style="display:grid;grid-template-columns:190px 1fr;gap:40px;align-items:start;">
-              <div>
-                <div style={`font-size:13px;color:${phase.color};margin-bottom:8px;`}>{phase.phase}</div>
-                <div style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:6px;">{phase.label}</div>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--text-muted);">{phase.period}</div>
-                <div style="margin-top:12px;">
-                  <span class={`tag ${phase.key === 'current' ? 'tag-active' : phase.key === 'upcoming' ? 'tag-steel' : ''}`}>{phase.status}</span>
-                </div>
-              </div>
-              <div>
-                {phase.goals.map((goal) => (
-                  <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bg-soft);">
-                    <span style="color:var(--text-muted);flex-shrink:0;font-size:14px;">&#8212;</span>
-                    <span style="font-size:15px;color:var(--text-secondary);line-height:1.7;">{goal.text}</span>
-                    {goal.done && <span class="tag tag-active" style="font-size:10px;margin-left:auto;flex-shrink:0;align-self:flex-start;">{doneLabel}</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">Learn more about the Institute</h2>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/framework"                          class="btn btn-primary">Institute Framework</a>
-          <a href="/framework/organizational-structure" class="btn btn-secondary">Organizational Structure</a>
-          <a href="/research-centers"                   class="btn btn-secondary">Research Centers</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero title="Development Roadmap" description="The phased development plan of Panorama Research Institute, outlining priorities, milestones, and targets across a multi-year horizon." breadcrumbs={[{ label: "Institute", href: "/about" }, { label: "Framework", href: "/framework" }, { label: "Development Roadmap" }]} />
+  <RoadmapPage t={t} roadmap={getRoadmap('en')} doneLabel={roadmapDoneLabel['en']} />
 </BaseLayout>
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:190px 1fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

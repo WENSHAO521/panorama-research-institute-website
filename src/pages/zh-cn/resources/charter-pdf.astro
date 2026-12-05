@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/inner.css';
 import PageHero from '../../../components/PageHero.astro';
 const lang = Astro.currentLocale ?? 'en';
 ---
@@ -10,10 +11,10 @@ const lang = Astro.currentLocale ?? 'en';
     breadcrumbs={[{ label: "资源", href: "/zh-cn/resources" }, { label: "章程 PDF" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="cp">
     <div class="container">
-      <div style="max-width:760px;">
-        <div style="border:1px solid var(--border-light);padding:40px;margin-bottom:40px;display:flex;gap:40px;align-items:flex-start;">
+      <div class="cp__in">
+        <div class="cp-sheet">
           <div class="charter-cover-thumb" aria-label="研究院章程封面">
             <img
               src="/images/documents/panorama-research-institute-charter-cover-cn.png"
@@ -21,10 +22,10 @@ const lang = Astro.currentLocale ?? 'en';
               loading="lazy"
             />
           </div>
-          <div style="flex:1;">
-            <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:8px;">治理文件</div>
-            <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;font-weight:400;">全景研究院章程</h2>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0;">
+          <div class="cp-sheet__body">
+            <div class="pi-kick">治理文件</div>
+            <h2 class="cp-title">全景研究院章程</h2>
+            <div class="cp-specs">
               {[
                 { label:"文件类型",  value:"研究院章程" },
                 { label:"版本",        value:"版本 1.2 · 2026-10-10 生效" },
@@ -34,12 +35,12 @@ const lang = Astro.currentLocale ?? 'en';
                 { label:"获取方式",         value:"开放" },
               ].map((item) => (
                 <div>
-                  <div style="font-size:10px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:3px;">{item.label}</div>
-                  <div style="font-size:13.5px;color:var(--text-main);">{item.value.split(/(\d{4}-\d{2}-\d{2})/).map((part, i) => i % 2 ? <span class="nowrap">{part}</span> : part)}</div>
+                  <div class="cp-specs__k">{item.label}</div>
+                  <div class="cp-specs__v">{item.value.split(/(\d{4}-\d{2}-\d{2})/).map((part, i) => i % 2 ? <span class="nowrap">{part}</span> : part)}</div>
                 </div>
               ))}
             </div>
-            <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;">
+            <div class="cp-actions">
               <a href="/zh-cn/charter" class="btn btn-primary">在线阅读</a>
               <a href="/zh-cn/charter/version-history" class="btn btn-ghost">版本历史</a>
               {lang === 'en' && <a href="/documents/panorama-research-institute-charter-en.pdf" class="btn btn-secondary" download>下载英文 PDF</a>}
@@ -49,15 +50,16 @@ const lang = Astro.currentLocale ?? 'en';
           </div>
         </div>
 
-        <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:14px;font-weight:400;">关于章程</h2>
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+        <div class="cp-about"><h2 class="cp-about__h">关于章程</h2><div class="cp-about__body">
+        <p class="cp-p">
           《全景研究院章程》是研究院的创始治理文件，确立研究院名称、使命、结构、研究领域、运行原则和治理框架。章程在全景学术集团授权下通过，是研究院的基本制度文件。
         </p>
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+        <p class="cp-p">
           章程共 20 条，涵盖研究院法律地位、使命与愿景、研究领域、组织架构、治理机构、研究伦理、出版政策、合作框架、学者计划和修订程序。章程应与研究院附属治理政策一并阅读。
         </p>
 
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        </div></div>
+        <div class="cp-actions cp-actions--foot">
           <a href="/zh-cn/charter" class="btn btn-primary">在线阅读章程</a>
           <a href="/zh-cn/governance/rules" class="btn btn-secondary">治理规则</a>
           <a href="/zh-cn/resources" class="btn btn-secondary">全部资源</a>
@@ -66,24 +68,3 @@ const lang = Astro.currentLocale ?? 'en';
     </div>
   </section>
 </BaseLayout>
-<style>
-@media (max-width: 600px) {
-  div[style*="grid-template-columns:repeat(3,1fr)"] { grid-template-columns: repeat(2,1fr) !important; }
-  div[style*="display:flex;gap:40px"] { flex-direction: column !important; }
-  .charter-cover-thumb { margin-bottom: 24px; }
-}
-.charter-cover-thumb {
-  flex-shrink: 0;
-  width: 132px;
-  aspect-ratio: 1 / 1.414;
-  border: 1px solid var(--border-light);
-  background: var(--bg-main);
-  box-shadow: none;
-  overflow: hidden;
-}
-.charter-cover-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-</style>

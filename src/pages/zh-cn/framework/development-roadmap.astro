@@ -1,68 +1,28 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import RoadmapPage from '../../../components/inner/RoadmapPage.astro';
 import { getRoadmap, roadmapDoneLabel } from '../../../data/roadmap';
-const roadmap = getRoadmap('zh-cn');
-const doneLabel = roadmapDoneLabel['zh-cn'];
+const t = {
+ "intro": "全景研究院采取阶段性发展方式，在保持高标准学术质量和治理要求的同时逐步建设机构能力。下方路线图概述各阶段的关键里程碑、优先事项和预期成果。",
+ "bandTitle": "进一步了解研究院",
+ "links": [
+  {
+   "href": "/zh-cn/framework",
+   "label": "研究院组织与职能框架"
+  },
+  {
+   "href": "/zh-cn/framework/organizational-structure",
+   "label": "组织架构"
+  },
+  {
+   "href": "/zh-cn/research-centers",
+   "label": "研究中心"
+  }
+ ]
+};
 ---
 <BaseLayout title="发展路线图" description="全景研究院分阶段发展路线图。">
-  <PageHero
-    title="发展路线图"
-    description="全景研究院的阶段性发展计划，概述多年周期内的优先事项、里程碑和目标。"
-    breadcrumbs={[{ label: "研究院", href: "/zh-cn/about" }, { label: "框架", href: "/zh-cn/framework" }, { label: "发展路线图" }]}
-  />
-
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="max-width:840px;">
-        <p style="font-size:17px;line-height:1.85;color:var(--text-secondary);margin-bottom:48px;">
-          全景研究院采取阶段性发展方式，在保持高标准学术质量和治理要求的同时逐步建设机构能力。下方路线图概述各阶段的关键里程碑、优先事项和预期成果。
-        </p>
-
-        {roadmap.map((phase) => (
-          <div style="margin-bottom:56px;padding-bottom:56px;border-bottom:1px solid var(--border-light);">
-            <div style="display:grid;grid-template-columns:190px 1fr;gap:40px;align-items:start;">
-              <div>
-                <div style={`font-size:13px;color:${phase.color};margin-bottom:8px;`}>{phase.phase}</div>
-                <div style="font-family:var(--font-serif);font-size:26px;color:var(--text-main);margin-bottom:6px;">{phase.label}</div>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--text-muted);">{phase.period}</div>
-                <div style="margin-top:12px;">
-                  <span class={`tag ${phase.key === 'current' ? 'tag-active' : phase.key === 'upcoming' ? 'tag-steel' : ''}`}>{phase.status}</span>
-                </div>
-              </div>
-              <div>
-                {phase.goals.map((goal) => (
-                  <div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bg-soft);">
-                    <span style="color:var(--text-muted);flex-shrink:0;font-size:14px;">&#8212;</span>
-                    <span style="font-size:15px;color:var(--text-secondary);line-height:1.7;">{goal.text}</span>
-                    {goal.done && <span class="tag tag-active" style="font-size:10px;margin-left:auto;flex-shrink:0;align-self:flex-start;">{doneLabel}</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section-compact" style="background:var(--bg-main);border-top:1px solid var(--border-light);">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:8px;">进一步了解研究院</h2>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/zh-cn/framework"                          class="btn btn-primary">研究院组织与职能框架</a>
-          <a href="/zh-cn/framework/organizational-structure" class="btn btn-secondary">组织架构</a>
-          <a href="/zh-cn/research-centers"                   class="btn btn-secondary">研究中心</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero title="发展路线图" description="全景研究院的阶段性发展计划，概述多年周期内的优先事项、里程碑和目标。" breadcrumbs={[{ label: "研究院", href: "/zh-cn/about" }, { label: "框架", href: "/zh-cn/framework" }, { label: "发展路线图" }]} />
+  <RoadmapPage t={t} roadmap={getRoadmap('zh-cn')} doneLabel={roadmapDoneLabel['zh-cn']} />
 </BaseLayout>
-<style>
-@media (max-width: 768px) {
-  div[style*="grid-template-columns:190px 1fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

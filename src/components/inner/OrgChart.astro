@@ -1,0 +1,16 @@
+---
+/* Swiss org chart shared by the Framework and Organizational Structure pages: parent, institute, units. */
+interface Props { parent: string; institute: string; units: { title: string; role?: string }[] }
+const { parent, institute, units } = Astro.props;
+---
+<div class="fw-org">
+  <div class="fw-org__node fw-org__node--parent">{parent}</div>
+  <div class="fw-org__line" aria-hidden="true"></div>
+  <div class="fw-org__node fw-org__node--pri">{institute}</div>
+  <div class="fw-org__line" aria-hidden="true"></div>
+  <ol class="fw-org__units">
+    {units.map((u, i) => (
+      <li><span class="fw-org__no">{String(i + 1).padStart(2, '0')}</span><span class="fw-org__t">{u.title}</span>{u.role && <span class="fw-org__r">{u.role}</span>}</li>
+    ))}
+  </ol>
+</div>

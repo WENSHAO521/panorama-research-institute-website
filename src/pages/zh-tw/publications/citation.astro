@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/inner.css';
 import PageHero from '../../../components/PageHero.astro';
 
 const psgInTextRules = [
@@ -51,65 +52,69 @@ const psgFixedRules = [
     breadcrumbs={[{ label: "出版成果", href: "/zh-tw/publications" }, { label: "引用指南" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
+  <section class="ct">
     <div class="container">
-      <div style="max-width:860px;">
-        <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:48px;">
+      <div class="ct__in">
+        <p class="ct-intro">
           全景研究院出版成果在正式發布時註冊 DOI，引用時應使用各出版記錄提供的引用資訊。以下示例按常見引用格式提供各類出版成果的推薦寫法。
         </p>
 
-        <div style="margin-bottom:56px;">
-          <div class="section-label">作者署名</div>
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:14px;font-weight:400;">如何標註全景研究院署名</h2>
-          <p style="font-size:15px;line-height:1.8;color:var(--text-secondary);margin-bottom:16px;">與本院建立學術關聯並取得署名授權的學者，應在稿件、投稿系統和學者檔案中使用以下標準署名，以便出版商和索引資料庫一致地識別本院。</p>
-          <div style="margin-bottom:12px;background:var(--bg-white);border:1px solid var(--border-light);padding:14px 18px;font-family:var(--font-mono);font-size:13.5px;color:var(--text-main);" data-no-translate>Panorama Research Institute, Panorama Scholarly Group, Hong Kong</div>
-          <p style="font-size:14px;line-height:1.75;color:var(--text-secondary);margin-bottom:12px;">中文出版物請使用下方中文署名。署名中請勿簡寫為「PRI」，也不得將本院列為獨立法人機構。</p>
-          <div style="margin-bottom:12px;background:var(--bg-white);border:1px solid var(--border-light);padding:14px 18px;font-family:var(--font-mono);font-size:13.5px;color:var(--text-main);" data-no-translate>全景學術集團全景研究院，香港</div>
+        <div class="ct-block">
+          <div class="ct-kick">作者署名</div>
+          <h2 class="ct-h2">如何標註全景研究院署名</h2>
+<div class="ct-body">
+          <p class="ct-p">與本院建立學術關聯並取得署名授權的學者，應在稿件、投稿系統和學者檔案中使用以下標準署名，以便出版商和索引資料庫一致地識別本院。</p>
+          <div class="ct-code" data-no-translate>Panorama Research Institute, Panorama Scholarly Group, Hong Kong</div>
+          <p class="ct-p">中文出版物請使用下方中文署名。署名中請勿簡寫為「PRI」，也不得將本院列為獨立法人機構。</p>
+          <div class="ct-code" data-no-translate>全景學術集團全景研究院，香港</div>
         </div>
+</div>
 
-        <div style="margin-bottom:56px;padding:28px;border:1px solid var(--border-light);background:var(--bg-soft);">
-          <div class="section-label">全景學術集團引用格式</div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:14px;font-weight:400;">PSG 作者—日期引用格式</h2>
-          <p style="font-size:15.5px;line-height:1.8;color:var(--text-secondary);margin-bottom:20px;">
+        <div class="ct-block ct-block--psg">
+          <div class="ct-kick">全景學術集團引用格式</div>
+          <h2 class="ct-h2">PSG 作者—日期引用格式</h2>
+<div class="ct-body">
+          <p class="ct-p">
             PSG Format 是全景學術集團的官方作者—日期引用格式。該格式採用芝加哥作者—日期結構，吸收 APA 關於數位元資料的規範實踐，並設置適用於 DOI 規範化、多語言參考文獻、資料集、軟體、人工智慧工具和參考文獻完整性的 PSG 專門規則。
           </p>
-          <div style="background:var(--bg-white);border:1px solid var(--border-light);padding:16px 20px;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:var(--text-secondary);margin-bottom:24px;">
+          <div class="ct-code ct-code--tpl">
             作者。年份。「文章標題。」 <em>期刊名稱</em> 卷，no. 期：頁碼。https://doi.org/...
           </div>
 
-          <h3 style="font-family:var(--font-sans);font-size:15px;color:var(--text-main);margin-bottom:12px;font-weight:600;">正文引用</h3>
-          <div class="psg-guide-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-light);border:1px solid var(--border-light);margin-bottom:24px;">
+          <h3 class="ct-h3">正文引用</h3>
+          <div class="ct-grid">
             {psgInTextRules.map((item) => (
-              <div style="background:var(--bg-white);padding:12px 14px;">
-                <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:5px;">{item.type}</div>
-                <div style="font-family:var(--font-mono);font-size:13px;color:var(--text-main);">{item.format}</div>
+              <div class="ct-cell">
+                <div class="ct-cell__k">{item.type}</div>
+                <div class="ct-cell__v ct-mono">{item.format}</div>
               </div>
             ))}
           </div>
 
-          <h3 style="font-family:var(--font-sans);font-size:15px;color:var(--text-main);margin-bottom:12px;font-weight:600;">參考文獻列表示例</h3>
-          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
+          <h3 class="ct-h3">參考文獻列表示例</h3>
+          <div class="ct-exs">
             {psgReferenceExamples.map((item) => (
-              <div style="background:var(--bg-white);border:1px solid var(--border-light);padding:14px 16px;">
-                <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:6px;">{item.type}</div>
-                <div style="font-family:var(--font-sans);font-size:14px;color:var(--text-secondary);line-height:1.7;" set:html={item.example}></div>
+              <div class="ct-ex">
+                <div class="ct-cell__k">{item.type}</div>
+                <div class="ct-ex__v" set:html={item.example}></div>
               </div>
             ))}
           </div>
 
-          <h3 style="font-family:var(--font-sans);font-size:15px;color:var(--text-main);margin-bottom:12px;font-weight:600;">固定規則</h3>
-          <div class="psg-guide-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border-light);border:1px solid var(--border-light);margin-bottom:22px;">
+          <h3 class="ct-h3">固定規則</h3>
+          <div class="ct-grid">
             {psgFixedRules.map((item) => (
-              <div style="background:var(--bg-white);padding:12px 14px;">
-                <div style="font-size:13.5px;font-weight:600;color:var(--text-main);margin-bottom:4px;">{item.element}</div>
-                <div style="font-size:13px;line-height:1.55;color:var(--text-secondary);">{item.rule}</div>
+              <div class="ct-cell">
+                <div class="ct-cell__t">{item.element}</div>
+                <div class="ct-cell__v">{item.rule}</div>
               </div>
             ))}
           </div>
           <a href="https://posi.panorama-sg.com/psg-format/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">查看官方 PSG 格式</a>
         </div>
+</div>
 
-        <div style="display:flex;flex-direction:column;gap:48px;">
+        <div class="ct-list">
           {[
             {
               type: "研究報告",
@@ -130,17 +135,17 @@ const psgFixedRules = [
               mla: 'Author, A. <em>政策簡報標題。</em> Policy Brief No. PB-YYYY-00X, Panorama Research Institute, Year, doi:10.XXXXX/YYYYY.',
             },
           ].map((item) => (
-            <div style="padding-bottom:48px;border-bottom:1px solid var(--border-light);">
-              <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:24px;font-weight:400;">{item.type}</h2>
-              <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="ct-block">
+              <h2 class="ct-h2">{item.type}</h2>
+              <div class="ct-body ct-styles">
                 {[
                   { style: "APA 第 7 版", content: item.apa },
                   { style: "芝加哥格式第 18 版", content: item.chicago },
                   { style: "MLA 第 9 版", content: item.mla },
                 ].map((cs) => (
                   <div>
-                    <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted);margin-bottom:8px;">{cs.style}</div>
-                    <div style="background:var(--bg-soft);border:1px solid var(--border-light);padding:16px 20px;font-family:var(--font-sans);font-size:14.5px;color:var(--text-secondary);line-height:1.7;" set:html={cs.content}></div>
+                    <div class="ct-cell__k">{cs.style}</div>
+                    <div class="ct-ref" set:html={cs.content}></div>
                   </div>
                 ))}
               </div>
@@ -148,20 +153,22 @@ const psgFixedRules = [
           ))}
         </div>
 
-        <div style="margin-top:48px;">
-          <h2 style="font-family:var(--font-serif);font-size:22px;color:var(--text-main);margin-bottom:16px;font-weight:400;">機構引用</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+        <div class="ct-block">
+          <h2 class="ct-h2">機構引用</h2>
+<div class="ct-body">
+          <p class="ct-p">
             整體引用研究院時（例如引用研究院的一般立場或持續工作），請使用以下格式：
           </p>
-          <div style="background:var(--bg-soft);border:1px solid var(--border-light);padding:16px 20px;font-family:var(--font-sans);font-size:14.5px;color:var(--text-secondary);line-height:1.7;">
+          <div class="ct-ref">
             全景研究院（年份）。 <em>［被引用內容說明］</em>。全景研究院。取自［URL］
           </div>
-          <p style="font-size:15px;line-height:1.8;color:var(--text-secondary);margin-top:16px;">
+          <p class="ct-p">
             說明：使用機構作者時，機構名稱置於作者位置。經授權並符合出版物實際作者資訊時，全景研究院可列為機構作者或學術隸屬單位。出版物列明具體作者時，應引用該作者，並按適用格式記錄機構隸屬。引用和學術隸屬標識學術貢獻，不構成法律或合約主體資格。PSG 是 PRI 的上級機構及法律與行政承載主體；PRI 不具有獨立法人資格。
           </p>
         </div>
+</div>
 
-        <div style="margin-top:40px;display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="ct-actions">
           <a href="/zh-tw/publications" class="btn btn-primary">全部出版成果</a>
           <a href="/zh-tw/governance/publication-report-policy" class="btn btn-secondary">出版政策</a>
         </div>
@@ -170,10 +177,3 @@ const psgFixedRules = [
   </section>
 </BaseLayout>
 
-<style>
-@media (max-width: 700px) {
-  .psg-guide-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>

@@ -1,0 +1,39 @@
+---
+/* Development Roadmap page (Dec 2026 redesign): a phase timeline with done marks, then a black band. */
+import '../../styles/inner.css';
+import type { RoadmapPhase } from '../../data/roadmap';
+interface Props { t: any; roadmap: RoadmapPhase[]; doneLabel: string }
+const { t, roadmap, doneLabel } = Astro.props;
+---
+<section class="fw fw--rm">
+  <div class="container">
+    <p class="fw-intro">{t.intro}</p>
+    <ol class="fw-tl">
+      {roadmap.map((ph) => {
+        const done = ph.goals.filter((g) => g.done).length;
+        return (
+        <li class:list={['fw-tl__phase', ph.key === 'current' && 'is-now']}>
+          <div class="fw-tl__side">
+            <p class="fw-tl__p">{ph.phase}</p>
+            <p class="fw-tl__l">{ph.label}</p>
+            <p class="fw-tl__y">{ph.period}</p>
+            <span class:list={['fw-badge', ph.key === 'current' ? 'is-now' : 'is-soon']}>{ph.status}</span>
+            {done > 0 && <p class="fw-tl__count">{doneLabel} {done} / {ph.goals.length}</p>}
+          </div>
+          <ul class="fw-tl__goals">
+            {ph.goals.map((g) => <li class:list={[g.done && 'is-done']}><span class="fw-tl__mark" aria-hidden="true">{g.done ? '✓' : ''}</span><span>{g.text}</span>{g.done && <span class="sr-only">{doneLabel}</span>}</li>)}
+          </ul>
+        </li>
+      );})}
+    </ol>
+  </div>
+</section>
+
+<section class="pi-band">
+  <div class="container pi-band__in">
+    <div><h2 class="pi-band__h">{t.bandTitle}</h2></div>
+    <div class="pi-band__actions">
+      {t.links.map((a: any, i: number) => <a class={`btn ${i === 0 ? 'btn-primary' : 'pi-btn-ghost'}`} href={a.href}>{a.label}</a>)}
+    </div>
+  </div>
+</section>

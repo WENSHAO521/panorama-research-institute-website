@@ -1,0 +1,69 @@
+---
+/*
+  Institute Framework page (Dec 2026 redesign from zero): a chaptered document. A sticky chapter
+  index on the left; five numbered chapters on the right (positioning with org chart, functions,
+  research areas, outputs, roadmap summary). Swiss: ink rules, one red, no photographs.
+*/
+import '../../styles/inner.css';
+import OrgChart from './OrgChart.astro';
+import type { RoadmapPhase } from '../../data/roadmap';
+interface Props { t: any; p: string; roadmap: RoadmapPhase[]; doneLabel: string }
+const { t, p, roadmap, doneLabel } = Astro.props;
+const chapters = [t.posKick, t.fnKick, t.areaKick, t.outKick, t.rmKick];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="fw">
+  <div class="container fw__grid">
+    <nav class="fw-toc" aria-label={t.tocLabel}>
+      <p class="fw-toc__h">{t.tocLabel}</p>
+      <ol>{chapters.map((c, i) => <li><a href={`#ch-${i + 1}`}><span>{pad(i + 1)}</span>{c}</a></li>)}</ol>
+    </nav>
+    <div class="fw__body">
+      <section class="fw-ch" id="ch-1">
+        <header class="fw-ch__head"><span class="fw-ch__no">01</span><p class="fw-ch__kick">{t.posKick}</p><h2 class="fw-ch__h">{t.posTitle}</h2></header>
+        <p class="fw-lead">{t.posText}</p>
+        <OrgChart parent={t.parent} institute={t.institute} units={t.units.map((u: string) => ({ title: u }))} />
+        <a class="pi-more" href={`${p}/framework/organizational-structure`}>{t.orgLink} →</a>
+      </section>
+
+      <section class="fw-ch" id="ch-2">
+        <header class="fw-ch__head"><span class="fw-ch__no">02</span><p class="fw-ch__kick">{t.fnKick}</p><h2 class="fw-ch__h">{t.fnTitle}</h2></header>
+        <dl class="fw-defs">
+          {t.functions.map((f: any) => <div><dt>{f.title}</dt><dd>{f.desc}</dd></div>)}
+        </dl>
+      </section>
+
+      <section class="fw-ch" id="ch-3">
+        <header class="fw-ch__head"><span class="fw-ch__no">03</span><p class="fw-ch__kick">{t.areaKick}</p><h2 class="fw-ch__h">{t.areaTitle}</h2></header>
+        <p class="fw-lead">{t.areaText}</p>
+        <ol class="fw-rows">
+          {t.areas.map((a: string, i: number) => (
+            <li><a href={`${p}/research-areas`}><span class="fw-rows__no">{pad(i + 1)}</span><span class="fw-rows__t">{a}</span><span class="fw-rows__go">{t.areaLink} →</span></a></li>
+          ))}
+        </ol>
+        <a class="pi-more" href={`${p}/research-areas`}>{t.areaAll} →</a>
+      </section>
+
+      <section class="fw-ch" id="ch-4">
+        <header class="fw-ch__head"><span class="fw-ch__no">04</span><p class="fw-ch__kick">{t.outKick}</p><h2 class="fw-ch__h">{t.outTitle}</h2></header>
+        <ul class="fw-tiles">
+          {t.outputs.map((o: any) => <li><strong>{o.type}</strong><span>{o.desc}</span></li>)}
+        </ul>
+      </section>
+
+      <section class="fw-ch" id="ch-5">
+        <header class="fw-ch__head"><span class="fw-ch__no">05</span><p class="fw-ch__kick">{t.rmKick}</p><h2 class="fw-ch__h">{t.rmTitle}</h2></header>
+        <ol class="fw-phases">
+          {roadmap.map((ph) => (
+            <li class:list={[ph.key === 'current' && 'is-now']}>
+              <p class="fw-phases__p">{ph.phase} · {ph.period}</p>
+              <p class="fw-phases__l">{ph.label}</p>
+              <ul>{ph.goals.slice(0, 4).map((g) => <li class:list={[g.done && 'is-done']}><span aria-hidden="true">{g.done ? '✓' : '—'}</span>{g.text}{g.done && <span class="sr-only"> ({doneLabel})</span>}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+        <a class="pi-more" href={`${p}/framework/development-roadmap`}>{t.rmLink} →</a>
+      </section>
+    </div>
+  </div>
+</section>

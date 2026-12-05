@@ -307,3 +307,45 @@ html[data-page="doc"] main > section.fm { padding: 40px 0 96px !important; }
 .fm--member .membership-form { border: 0 !important; border-top: 3px solid var(--p-ink) !important; border-radius: 0 !important; background: transparent !important; padding: 24px 0 0 !important; box-shadow: none !important; }
 .fm--member .membership-form-grid { padding: 0 !important; }
 .fm--member .membership-form-grid > div, .fm--member .membership-form > div { padding-bottom: 0 !important; }
+
+/* ── type 6: downloads (category index + file rows) ── */
+html[data-page="doc"] main > .dl { padding: 40px 0 96px !important; }
+.dl__grid { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.dl-nav { grid-column: 1 / span 3; position: sticky; top: calc(var(--nav) + 24px); background: var(--p-surface); border-top: 3px solid var(--p-ink); padding: 16px 20px 20px; }
+.dl-nav ol { list-style: none; margin: 0; padding: 0; }
+.dl-nav li { border-top: 1px solid var(--pri-border); }
+.dl-nav a { display: flex; gap: 10px; align-items: baseline; padding: 10px 0; font-size: 15px; color: var(--p-ink); text-decoration: none; }
+.dl-nav a span { color: var(--p-accent); font: 600 13px/1.4 var(--font-display); min-width: 22px; }
+.dl-nav a em { margin-left: auto; font-style: normal; font-size: 13px; color: var(--p-muted); }
+.dl-nav a:hover { color: var(--p-accent); }
+.dl-body { grid-column: 4 / -1; min-width: 0; }
+.dl-lead { margin: 0 0 24px !important; font-size: 17px !important; line-height: 1.75 !important; color: var(--p-ink) !important; max-width: 760px; }
+.dl-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 120px; column-gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--pri-border); }
+.dl-row--head { padding: 10px 12px; background: var(--p-surface); border-top: 3px solid var(--p-ink); border-bottom: 0; font: 600 13px/1.4 var(--font-sans); color: var(--p-muted); }
+.dl-row--head span:last-child { text-align: right; }
+.dl-group { scroll-margin-top: calc(var(--nav) + 24px); }
+html[data-page="doc"] main .dl-group__title { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 28px 0 10px; border-bottom: 1px solid var(--p-ink); font: 700 20px/1.3 var(--font-display) !important; color: var(--p-ink); letter-spacing: -0.01em; }
+.dl-group__title span { color: var(--p-accent); font-size: 15px; font-weight: 600; }
+.dl-name { display: flex; flex-direction: column; gap: 4px; }
+.dl-name strong { font-size: 16px; font-weight: 600; color: var(--p-ink); }
+.dl-name span { font-size: 14px; line-height: 1.6; color: var(--p-muted); }
+.dl-type { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.dl-badge { font: 600 12px/1 var(--font-display); letter-spacing: 0.02em; padding: 5px 7px; border: 1px solid var(--p-ink); color: var(--p-ink); }
+.dl-meta { font-size: 13px; color: var(--p-muted); }
+.dl-act { justify-self: end; font-size: 15px; font-weight: 600; color: var(--p-ink); text-decoration: none; border-bottom: 2px solid var(--p-accent); padding-bottom: 2px; white-space: nowrap; }
+.dl-act span { color: var(--p-accent); }
+.dl-act:hover { color: var(--p-accent); }
+.dl-note { margin-top: 40px; padding: 22px 24px; background: var(--p-inv-bg); color: var(--p-inv-ink); border-top: 3px solid var(--p-accent); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.dl-note p { margin: 0 !important; color: var(--p-inv-ink) !important; font-size: 16px !important; }
+.dl-note strong { display: block; font: 700 20px/1.3 var(--font-display); margin-bottom: 4px; }
+.dl-note a { background: var(--p-accent); color: #fff !important; padding: 12px 18px; font-weight: 600; text-decoration: none; }
+@media (max-width: 1023px) {
+  .dl-nav { grid-column: 1 / -1; position: static; margin-bottom: 24px; }
+  .dl-body { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .dl-row--head { display: none; }
+  .dl-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+  .dl-type { grid-column: 1; flex-direction: row; align-items: center; gap: 8px; }
+  .dl-act { grid-column: 2; grid-row: 1 / span 2; }
+}

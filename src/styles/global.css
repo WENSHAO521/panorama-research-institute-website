@@ -3,12 +3,12 @@
 
 /* ── Layout & type tokens (colour lives in pri-tokens.css) ── */
 html:root {
-  /* the dealt pairing (taste-skill start.mjs: work-sans, one family for headings and text) */
-  --font-display: 'Work Sans', system-ui, sans-serif;
-  --font-text:    'Work Sans', system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
+  /* Swiss redesign: Inter Tight for headings, Inter for text (Helvetica's role) */
+  --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-text:    'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.045em;
   /* the old names, still used inline by the inner pages */
   --font-serif: var(--font-display);
   --font-sans:  var(--font-text);
@@ -71,7 +71,7 @@ h3, h4, h5, h6 { line-height: 1.3; letter-spacing: 0; }
    explicitly instead of leaving each OS to pick one per glyph, and drop the negative
    tracking that is tuned for Latin capitals and squeezes Chinese characters together. */
 :root:lang(zh-CN) {
-  --font-display: 'PRI CJK Punct', 'Work Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Noto Sans SC', sans-serif;
+  --font-display: 'PRI CJK Punct', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'Noto Sans SC', sans-serif;
   --font-text:    var(--font-display);
   --font-serif:   var(--font-display);
   --font-sans:    var(--font-display);
@@ -79,7 +79,7 @@ h3, h4, h5, h6 { line-height: 1.3; letter-spacing: 0; }
   --display-tracking: 0; --display-tracking-xl: 0;
 }
 :root:lang(zh-TW) {
-  --font-display: 'PRI CJK Punct TC', 'Work Sans', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Source Han Sans TC', 'Noto Sans TC', sans-serif;
+  --font-display: 'PRI CJK Punct TC', 'Inter', 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Source Han Sans TC', 'Noto Sans TC', sans-serif;
   --font-text:    var(--font-display);
   --font-serif:   var(--font-display);
   --font-sans:    var(--font-display);
@@ -746,3 +746,11 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
   html[data-page="doc"] main div[style*="padding:40px"] { padding: 24px !important; }
   html[data-page="doc"] main div[style*="padding:48px"] { padding: 24px !important; }
 }
+
+/* ── Swiss: square corners everywhere ── */
+html:root[data-radius] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px; }
+html:root .btn, html:root .tag, html:root .card, html:root input, html:root select, html:root textarea,
+html:root .lang-menu, html:root .lang-trigger, html:root .theme-toggle, html:root .statement-box { border-radius: 0 !important; }
+
+/* Tailwind also defines .start-N as an inset; on the system grid it is a column start only */
+.grid > [class*="start-"] { inset-inline-start: auto; }

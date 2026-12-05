@@ -1,5 +1,5 @@
 /*
- * PRI design tokens, Dec 2026 redesign ("paper and oxblood").
+ * PRI design tokens, Dec 2026 Swiss redesign: white, black and one red; dark mode inverts.
  *
  * One palette feeds two layers:
  *   1. --p-*    the taste-skill system (public/assets/system.css) reads these: ground, ink,
@@ -13,63 +13,63 @@ html:root {
   color-scheme: light;
 
   /* ── 1 · System palette (light) ── */
-  --p-bg: #f6f2ea;            /* paper */
-  --p-surface: #ece5d9;       /* a step darker: the alternate band, panels */
-  --p-ink: #241b19;           /* warm near-black */
-  --p-muted: #6a615c;         /* 5.3:1 on paper */
-  --p-accent: #7a2e2a;        /* oxblood */
-  --p-accent-ink: #f6f2ea;
-  --p-action: #7a2e2a;
-  --p-action-ink: #f6f2ea;
-  --p-inv-bg: #4f1c19;        /* the inverse band: deep oxblood */
-  --p-inv-surface: #5d2420;
-  --p-inv-ink: #f7efe7;
-  --p-inv-muted: #d9bdb6;
-  --p-inv-accent: #f7efe7;
-  --p-inv-accent-ink: #4f1c19;
-  --p-inv-action: #f7efe7;
-  --p-inv-action-ink: #4f1c19;
+  --p-bg: #ffffff;            /* white */
+  --p-surface: #f2f2f2;       /* light grey: panels */
+  --p-ink: #111111;           /* black */
+  --p-muted: #595959;         /* 7:1 on white */
+  --p-accent: #d50f1d;        /* Swiss red, 5.3:1 on white */
+  --p-accent-ink: #ffffff;
+  --p-action: #d50f1d;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #111111;        /* the inverse band: black */
+  --p-inv-surface: #1e1e1e;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #b3b3b3;
+  --p-inv-accent: #ff3b30;
+  --p-inv-accent-ink: #111111;
+  --p-inv-action: #ffffff;
+  --p-inv-action-ink: #111111;
 
   /* ── 2 · Site roles ── */
   --pri-primary:        var(--p-action);
-  --pri-primary-dark:   #5e2220;
+  --pri-primary-dark:   #a50c17;
   --pri-on-primary:     var(--p-action-ink);
 
   --pri-bg:             var(--p-bg);
   --pri-bg-alt:         var(--p-surface);
-  --pri-bg-sunken:      #e3dacb;
-  --pri-surface:        #fbf8f2;
+  --pri-bg-sunken:      #e6e6e6;
+  --pri-surface:        #ffffff;
 
   --pri-text:           var(--p-ink);
-  --pri-text-secondary: #463d39;
+  --pri-text-secondary: #333333;
   --pri-text-muted:     var(--p-muted);
-  --pri-text-link:      var(--p-accent);
+  --pri-text-link:      var(--p-ink);
 
-  --pri-border:         #e1d8ca;
-  --pri-border-strong:  #c9bdab;
-  --pri-accent:         #8e837a;
+  --pri-border:         #dcdcdc;
+  --pri-border-strong:  #111111;
+  --pri-accent:         #8c8c8c;
   --pri-gold:           #a18656;
 
   --pri-header-bg:      var(--p-bg);
   --pri-footer-bg:      var(--p-bg);
   --pri-footer-text:    var(--p-ink);
   --pri-footer-muted:   var(--p-muted);
-  --pri-footer-border:  #e1d8ca;
+  --pri-footer-border:  #dcdcdc;
 
   --pri-tag-bg:         var(--p-surface);
-  --pri-tag-primary-bg: #f1e2de;
-  --pri-tag-primary-fg: #6a2724;
+  --pri-tag-primary-bg: #fde8e9;
+  --pri-tag-primary-fg: #a50c17;
 
   --pri-focus:          var(--p-action);
-  --pri-hover-wash:     #efe9df;
+  --pri-hover-wash:     #f5f5f5;
 
   --pri-success:        #36624a;
   --pri-warning:        #7a5e2c;
   --pri-danger:         #8a3a32;
   --pri-danger-wash:    #f6ece8;
 
-  --pri-overlay:        rgba(36, 27, 25, 0.45);
-  --pri-shadow-pop:     0 12px 32px rgba(36, 27, 25, 0.10);
+  --pri-overlay:        rgba(0, 0, 0, 0.45);
+  --pri-shadow-pop:     0 8px 24px rgba(0, 0, 0, 0.10);
 
   /* old palette names a few pages still reference */
   --pri-palette-shironeri: var(--pri-surface);
@@ -100,49 +100,49 @@ html:root {
   --danger:  var(--pri-danger);
 }
 
-/* Dark: warm lamp-black paper, cream ink, a soft rose for actions and links, and the
-   inverse band a deep oxblood a step above the ground (never a light slab on a dark page). */
+/* Dark: near-black ground, off-white ink, the same red a step brighter; the inverse band is a
+   step lighter grey-black, never a light slab on a dark page. */
 html:root[data-theme="dark"] {
   color-scheme: dark;
 
-  --p-bg: #15110f;
-  --p-surface: #1f1916;
-  --p-ink: #efe7dc;
-  --p-muted: #a99e94;
-  --p-accent: #e2a69e;
-  --p-accent-ink: #1b1210;
-  --p-action: #e2a69e;
-  --p-action-ink: #1b1210;
-  --p-inv-bg: #35130f;
-  --p-inv-surface: #431a15;
-  --p-inv-ink: #f4e9e1;
-  --p-inv-muted: #cfa9a1;
-  --p-inv-accent: #f4e9e1;
-  --p-inv-accent-ink: #35130f;
-  --p-inv-action: #f4e9e1;
-  --p-inv-action-ink: #35130f;
+  --p-bg: #0d0d0d;
+  --p-surface: #1a1a1a;
+  --p-ink: #f2f2f2;
+  --p-muted: #a6a6a6;
+  --p-accent: #ff4538;
+  --p-accent-ink: #0d0d0d;
+  --p-action: #e3202d;
+  --p-action-ink: #ffffff;
+  --p-inv-bg: #1c1c1c;
+  --p-inv-surface: #262626;
+  --p-inv-ink: #f2f2f2;
+  --p-inv-muted: #a6a6a6;
+  --p-inv-accent: #ff4538;
+  --p-inv-accent-ink: #0d0d0d;
+  --p-inv-action: #f2f2f2;
+  --p-inv-action-ink: #0d0d0d;
 
-  --pri-primary-dark:   #edc0b9;
-  --pri-bg-sunken:      #0f0c0b;
-  --pri-surface:        #1b1613;
-  --pri-text-secondary: #cdc3b8;
+  --pri-primary-dark:   #ff6b61;
+  --pri-bg-sunken:      #000000;
+  --pri-surface:        #0d0d0d;
+  --pri-text-secondary: #cccccc;
 
-  --pri-border:         #2e2622;
-  --pri-border-strong:  #463a34;
-  --pri-accent:         #857a71;
+  --pri-border:         #2b2b2b;
+  --pri-border-strong:  #f2f2f2;
+  --pri-accent:         #808080;
   --pri-gold:           #b79b66;
 
-  --pri-footer-border:  #2e2622;
+  --pri-footer-border:  #2b2b2b;
 
-  --pri-tag-primary-bg: #2e1a17;
-  --pri-tag-primary-fg: #ecc0b9;
+  --pri-tag-primary-bg: #2a1213;
+  --pri-tag-primary-fg: #ff8a82;
 
-  --pri-hover-wash:     #221b18;
+  --pri-hover-wash:     #161616;
 
   --pri-success:        #93bfa0;
   --pri-warning:        #d2b47a;
   --pri-danger:         #e3a59c;
-  --pri-danger-wash:    #2a1c1a;
+  --pri-danger-wash:    #2a1213;
 
   --pri-overlay:        rgba(0, 0, 0, 0.6);
   --pri-shadow-pop:     0 12px 32px rgba(0, 0, 0, 0.5);

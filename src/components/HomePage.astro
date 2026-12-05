@@ -1,15 +1,10 @@
 ---
 /*
-  type: service (a research institute: people propose projects, apply and collaborate)
-  deal: hero photo (data-calm left, words in a box), nav nav-mega (re-dealt: nav-centre cannot hold six words beside the language and theme controls), close close-photo, footer footer-columns,
-        rhythm dark-band (#governance on the deep-oxblood inverse ground), buttons solid, mark: the Institute's own logo
-  palette: the Institute's own paper and oxblood (start.mjs brand), the dealt oxblood-grey's oxblood kept and its cold
-        grey ground warmed, because the photographs are warm wood and paper; type work-sans; radius soft
-  moments: photo-chapters in #work (four parts of the Institute's work shown in the space of one screen)
-  why it moves: hero entrance, the name of the place arrives first, then what to do; photo-chapters, four kinds of work
-        in one held frame; hover, every link and card answers
-  The home page body, shared by /, /zh-cn and /zh-tw. Copy lives in `copy` below; data comes from src/data.
-  Every photograph is a licensed stand-in from Wikimedia Commons until the Institute has its own.
+  Home page body, shared by /, /zh-cn and /zh-tw (Swiss redesign, Dec 2026).
+  International Typographic Style: one 12-column grid, a label column on the left with a section
+  number, large flush-left sans headings, hairline rules, black and white with one red. No
+  photographs: type, numbers and rules carry the page.
+  Copy lives in `copy` below; data comes from src/data.
 */
 import { getResearchAreas, getResearchCenters } from '../data/site';
 import { getAnnouncements, localizeAnnouncementHref } from '../data/announcements';
@@ -130,154 +125,146 @@ const policyHrefs = ['/charter', '/governance/rules', '/governance/research-ethi
 
 // Sponsored articles: Institute members among the authors first.
 const articles = [...journalArticles.filter((a) => a.instituteAuthors), ...journalArticles.filter((a) => !a.instituteAuthors)].slice(0, 3);
-const chapterPhotos = ['f150582860', 'f149242198', 'f151668571', 'f108220165'];
-const img = (id: string) => ({
-  src: `/assets/img/photo-${id}.webp`,
-  srcset: `/assets/img/photo-${id}-500.webp 500w, /assets/img/photo-${id}-960.webp 960w, /assets/img/photo-${id}.webp 1280w`,
-});
+const sw = {
+  en: { kicker: 'Panorama Research Institute', place: 'Hong Kong, since 2026', parent: 'A research institute of Panorama Scholarly Group',
+        labels: ['Research', 'Work', 'Sponsorship', 'Announcements', 'Governance'],
+        cols: ['No.', 'Article', 'Journal', 'Year'] },
+  'zh-cn': { kicker: '全景研究院', place: '香港，2026 年设立', parent: '全景学术集团设立的研究院',
+        labels: ['研究', '工作', '资助', '公告', '治理'],
+        cols: ['编号', '论文', '期刊', '年份'] },
+  'zh-tw': { kicker: '全景研究院', place: '香港，2026 年設立', parent: '全景學術集團設立的研究院',
+        labels: ['研究', '工作', '資助', '公告', '治理'],
+        cols: ['編號', '論文', '期刊', '年份'] },
+}[lang];
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<!-- ── Hero ── -->
-<section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-  <picture class="hero__bg" data-phone-fill>
-    <source media="(max-width: 639px)" srcset="/assets/img/photo-f106077926-780x975.webp 780w" sizes="100vw" />
-    <img
-      src="/assets/img/photo-f106077926.webp"
-      srcset="/assets/img/photo-f106077926-500.webp 500w, /assets/img/photo-f106077926-960.webp 960w, /assets/img/photo-f106077926-1280.webp 1280w, /assets/img/photo-f106077926.webp 1920w"
-      sizes="100vw" width="1920" height="1285" alt={c.heroAlt} fetchpriority="high" decoding="async"
-      style="--ly-pos: 70% 50%; --ly-pos-phone: 50% 50%"
-      data-source="stand-in" data-subject="card catalogue"
-    />
-  </picture>
-  <div class="wrap"><div class="hero-text">
-    <div class="hero__text">
-      <h1 id="hero-h">{c.h1}</h1>
-      <p class="hero__lead">{c.lead}</p>
-      <div class="btn-row">
+<!-- ── Hero: the name set large on the grid, no photograph ── -->
+<section class="sw-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="sw-hero__meta">
+      <p class="sw-hero__kicker"><span class="sw-mark" aria-hidden="true"></span>{sw.kicker}</p>
+      <p>{sw.place}</p>
+      <p>{sw.parent}</p>
+    </div>
+    <h1 id="hero-h" class="sw-hero__h1">{c.h1}</h1>
+    <div class="sw-hero__foot">
+      <p class="sw-hero__lead">{c.lead}</p>
+      <div class="sw-hero__actions">
         <a class="btn btn--primary" href={href('/collaboration/submit')}>{c.primary}</a>
-        <a class="btn btn--secondary" href="#areas">{c.secondary}</a>
+        <a class="sw-link" href="#areas">{c.secondary}</a>
       </div>
     </div>
-  </div></div>
+  </div>
 </section>
 
-<!-- ── Research areas (services-list) ── -->
-<section class="section" id="areas" aria-labelledby="areas-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6">
-      <div class="section-head">
-        <h2 id="areas-h">{c.areasH}</h2>
-        <p>{c.areasLead}</p>
-      </div>
-      <ul class="rows areas-rows">
+<!-- ── 01 Research areas ── -->
+<section class="sw-sec" id="areas" aria-labelledby="areas-h">
+  <div class="wrap sw-row">
+    <p class="sw-label"><span class="sw-num">01</span>{sw.labels[0]}</p>
+    <div class="sw-body">
+      <h2 id="areas-h" class="sw-h2">{c.areasH}</h2>
+      <p class="sw-lead">{c.areasLead}</p>
+      <ol class="sw-list">
         {areas.map((a, i) => {
           const centre = areaCentre[i];
           return (
             <li>
-              {centre ? (
-                <a class="rows__name" href={centre.href}>{a.title}</a>
-              ) : (
-                <a class="rows__name" href={href('/research-areas')}>{a.title}</a>
-              )}
-              <span class="rows__value">{centre ? ('upcoming' in centre && centre.upcoming ? c.upcoming : c.centre) : c.noCentre}</span>
+              <span class="sw-list__no">{pad(i + 1)}</span>
+              <a class="sw-list__name" href={centre ? centre.href : href('/research-areas')}>{a.title}</a>
+              <span class="sw-list__meta">{centre ? ('upcoming' in centre && centre.upcoming ? c.upcoming : c.centre) : c.noCentre}</span>
             </li>
           );
         })}
+      </ol>
+      <p class="sw-more"><a class="sw-link" href={href('/research-areas')}>{c.areasAll}</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 How the Institute works: four columns ── -->
+<section class="sw-sec" id="work" aria-labelledby="work-h">
+  <div class="wrap sw-row">
+    <p class="sw-label"><span class="sw-num">02</span>{sw.labels[1]}</p>
+    <div class="sw-body">
+      <h2 id="work-h" class="sw-h2">{c.workH}</h2>
+      <p class="sw-lead">{c.workLead}</p>
+      <ul class="sw-cols">
+        {c.chapters.map((ch, i) => (
+          <li>
+            <span class="sw-cols__no">{pad(i + 1)}</span>
+            <a class="sw-cols__h" href={href(ch.href)}>{ch.h}</a>
+            <p>{ch.p}</p>
+          </li>
+        ))}
       </ul>
-      <p class="areas-more"><a class="link" href={href('/research-areas')}>{c.areasAll}</a></p>
-    </div>
-    <div class="span-5 start-8 frame frame--photo frame--portrait areas-photo">
-      <img class="frame__img" {...img('f91255167')} sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 980px" width="1280" height="853" alt={c.areasAlt} loading="lazy" decoding="async" data-source="stand-in" data-subject="reading room shelves" />
     </div>
   </div>
 </section>
 
-<!-- ── How the Institute works: four kinds of work, each a linked photo card ── -->
-<section class="section" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="section-head work-head"><h2 id="work-h">{c.workH}</h2><p>{c.workLead}</p></div>
-    <ul class="grid work-grid">
-      {c.chapters.map((ch, i) => (
-        <li class="span-3 work-card">
-          <a class="work-card__link" href={href(ch.href)}>
-            <span class="frame frame--photo work-card__photo"><img class="frame__img" src={img(chapterPhotos[i]).src} srcset={img(chapterPhotos[i]).srcset} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 320px" alt={ch.alt} width="1280" height="960" loading="lazy" decoding="async" data-source="stand-in" data-subject={ch.h} /></span>
-            <span class="work-card__h">{ch.h}</span>
+<!-- ── 03 Sponsored journal articles: a catalogue table ── -->
+<section class="sw-sec" id="articles" aria-labelledby="articles-h">
+  <div class="wrap sw-row">
+    <p class="sw-label"><span class="sw-num">03</span>{sw.labels[2]}</p>
+    <div class="sw-body">
+      <h2 id="articles-h" class="sw-h2">{c.artH}</h2>
+      <p class="sw-lead">{c.artLead}</p>
+      <div class="sw-table" role="list">
+        <div class="sw-table__head" aria-hidden="true"><span>{sw.cols[0]}</span><span>{sw.cols[1]}</span><span>{sw.cols[2]}</span><span>{sw.cols[3]}</span></div>
+        {articles.map((a) => (
+          <a class="sw-table__row" role="listitem" href={a.url} target="_blank" rel="noopener noreferrer">
+            <span class="sw-table__no">{a.sponsorNo}</span>
+            <span class="sw-table__main">
+              <span class="sw-table__title">{a.title}</span>
+              <span class="sw-table__sub">{a.authors}</span>
+              {a.instituteAuthors && <span class="sw-table__stamp">{c.members}</span>}
+            </span>
+            <span class="sw-table__journal">{a.journal}, {a.volume}<br /><span class="sw-table__doi">DOI {a.doi}</span></span>
+            <span class="sw-table__year">{a.year}</span>
           </a>
-          <p class="work-card__p">{ch.p}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<!-- ── Sponsored journal articles: the Institute's own catalogue cards ── -->
-<section class="section" id="articles" aria-labelledby="articles-h">
-  <div class="wrap">
-    <div class="section-head--row">
-      <div><h2 id="articles-h">{c.artH}</h2><p class="t-lead">{c.artLead}</p></div>
-      <a class="link" href={href('/sponsorship/journal-articles')}>{c.artAll}</a>
-    </div>
-    <div class="grid cat-grid">
-      {articles.map((a) => (
-        <a class="card cat-card span-4" href={a.url} target="_blank" rel="noopener noreferrer">
-          <div class="cat-card__head">
-            <span><span class="cat-card__label">{c.sponsorNo}</span> {a.sponsorNo}</span>
-            <span>{a.year}</span>
-          </div>
-          <p class="cat-card__title">{a.title}</p>
-          <p class="cat-card__authors">{a.authors}</p>
-          <p class="cat-card__journal">{a.journal}, {a.volume}, pp. {a.pages}</p>
-          <p class="cat-card__doi">DOI {a.doi}</p>
-          {a.instituteAuthors && <span class="cat-card__stamp">{c.members}</span>}
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- ── Announcements ── -->
-<section class="section ground-surface" id="news" aria-labelledby="news-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6">
-      <div class="section-head">
-        <h2 id="news-h">{c.annH}</h2>
-        <p>{c.annLead}</p>
+        ))}
       </div>
-      <ul class="rows news-rows">
+      <p class="sw-more"><a class="sw-link" href={href('/sponsorship/journal-articles')}>{c.artAll}</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04 Announcements ── -->
+<section class="sw-sec" id="news" aria-labelledby="news-h">
+  <div class="wrap sw-row">
+    <p class="sw-label"><span class="sw-num">04</span>{sw.labels[3]}</p>
+    <div class="sw-body">
+      <h2 id="news-h" class="sw-h2">{c.annH}</h2>
+      <p class="sw-lead">{c.annLead}</p>
+      <ul class="sw-news">
         {announcements.map((item) => (
           <li>
-            <a class="news-row" href={localizeAnnouncementHref(lang, item.slug)}>
-              <span class="news-row__meta"><time>{item.date}</time> · {item.tag}</span>
-              <span class="news-row__title">{item.title}</span>
+            <a href={localizeAnnouncementHref(lang, item.slug)}>
+              <time class="sw-news__date">{item.date}</time>
+              <span class="sw-news__tag">{item.tag}</span>
+              <span class="sw-news__title">{item.title}</span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="areas-more"><a class="link" href={href('/announcements')}>{c.annAll}</a></p>
-    </div>
-    <div class="span-5 start-8 frame frame--photo frame--split news-photo">
-      <img class="frame__img" {...img('f194134739')} sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 980px" width="1280" height="853" alt={c.annAlt} loading="lazy" decoding="async" data-source="stand-in" data-subject="old books" />
+      <p class="sw-more"><a class="sw-link" href={href('/announcements')}>{c.annAll}</a></p>
     </div>
   </div>
 </section>
 
-<!-- ── Charter and governance (dark band) ── -->
-<section class="section ground-inverse" id="governance" aria-labelledby="gov-h">
-  <div class="wrap grid grid--top">
-    <div class="span-6">
-      <div class="section-head">
-        <h2 id="gov-h">{c.govH}</h2>
-        <p>{c.govLead}</p>
-      </div>
-      <ol class="rows gov-rows">
+<!-- ── 05 Charter and governance: the black band ── -->
+<section class="sw-sec sw-sec--inverse" id="governance" aria-labelledby="gov-h">
+  <div class="wrap sw-row">
+    <p class="sw-label"><span class="sw-num">05</span>{sw.labels[4]}</p>
+    <div class="sw-body">
+      <h2 id="gov-h" class="sw-h2">{c.govH}</h2>
+      <p class="sw-lead">{c.govLead}</p>
+      <ol class="sw-policies">
         {c.govPolicies.map((label, i) => (
-          <li><a class="rows__name" href={href(policyHrefs[i])}>{label}</a><span class="rows__value">§ {i + 1}</span></li>
+          <li><a href={href(policyHrefs[i])}><span class="sw-policies__no">§ {i + 1}</span>{label}</a></li>
         ))}
       </ol>
-      <p class="areas-more"><a class="link" href={href('/charter')}>{c.govRead}</a></p>
-    </div>
-    <div class="span-5 start-8 frame frame--photo frame--square gov-photo">
-      <img class="frame__img" {...img('f93728112')} sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 980px" width="1280" height="934" alt={c.govAlt} loading="lazy" decoding="async" data-source="stand-in" data-subject="ledger" />
+      <p class="sw-more"><a class="sw-link" href={href('/charter')}>{c.govRead}</a></p>
     </div>
   </div>
 </section>

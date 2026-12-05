@@ -10,18 +10,20 @@ interface Row { title: string; href?: string; external?: boolean; lines?: string
 interface Props {
   listTitle: string;
   count?: string;
-  columns: string[];
+  columns?: string[];
   cols?: string;            // CSS grid-template-columns for the table
-  rows: Row[];
+  rows?: Row[];
   empty?: string;
   note?: string;
   filterAll?: string;       // label of the "all" chip; filters appear when rows carry tags
   aboutTitle?: string;
-  cta?: { title: string; text?: string; facts?: { label: string; value: string }[]; label: string; href: string };
+  cta?: { title: string; text?: string; facts?: { label: string; value: string }[]; label?: string; href?: string };
 }
-const { listTitle, count, columns, cols = '56px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr)', rows, empty, note, filterAll, aboutTitle, cta } = Astro.props;
+const { listTitle, count, columns = [], cols = '56px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.6fr)', rows = [], empty, note, filterAll, aboutTitle, cta } = Astro.props;
 const tags = [...new Set(rows.map((r) => r.tag).filter(Boolean))] as string[];
 const showFilter = filterAll && tags.length > 1;
+const hasList = Astro.slots.has('list');
+const hasFoot = Astro.slots.has('default') || !!cta || !!aboutTitle;
 const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
 ---
 
@@ -37,6 +39,7 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
         {tags.map((t) => <button type="button" data-f={t}>{t}</button>)}
       </div>
     )}
+    {hasList ? <div class="ls-list"><slot name="list" /></div> : (
     <div class="ls-table" role="table" style={`--ls-cols:${cols}`}>
       <div class="ls-row ls-row--head" role="row">{columns.map((c) => <span role="columnheader">{c}</span>)}</div>
       {rows.length === 0 && empty && <div class="ls-row ls-row--empty" role="row"><span role="cell">{empty}</span></div>}
@@ -52,10 +55,12 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
         </div>
       ))}
     </div>
+    )}
     {note && <p class="ls-note">{note}</p>}
   </div>
 </section>
 
+{hasFoot && (
 <section class="ls-foot">
   <div class="container ls-foot__grid">
     <div class="ls-about">
@@ -71,11 +76,12 @@ const isMail = (v: string) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim());
             {cta.facts.map((f) => <div><dt>{f.label}</dt><dd>{isMail(f.value) ? <a href={`mailto:${f.value.trim()}`}>{f.value}</a> : f.value}</dd></div>)}
           </dl>
         )}
-        <a class="ls-cta__btn" href={cta.href}>{cta.label} <span aria-hidden="true">→</span></a>
+        {cta.label && cta.href && <a class="ls-cta__btn" href={cta.href}>{cta.label} <span aria-hidden="true">→</span></a>}
       </aside>
     )}
   </div>
 </section>
+)}
 
 {showFilter && (
   <script is:inline>

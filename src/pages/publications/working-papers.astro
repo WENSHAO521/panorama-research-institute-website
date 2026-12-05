@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ListPage from '../../components/inner/ListPage.astro';
 import PageHero from '../../components/PageHero.astro';
 import WorkingPaperList from '../../components/WorkingPaperList.astro';
 ---
@@ -10,45 +11,19 @@ import WorkingPaperList from '../../components/WorkingPaperList.astro';
     breadcrumbs={[{ label: "Publications", href: "/publications" }, { label: "Working Papers" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">About This Series</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label: "Format",         value: "Working paper" },
-              { label: "Typical Length", value: "5,000–15,000 words" },
-              { label: "Review",         value: "Internal editorial review" },
-              { label: "Access",         value: "Open access" },
-              { label: "DOI",            value: "Assigned via Zenodo" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;">
-            <a href="/people/research-fellows" class="btn btn-primary" style="width:100%;justify-content:center;">Become a Fellow</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">About Working Papers</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+  <ListPage
+    listTitle="Publications"
+    aboutTitle="About Working Papers"
+    cta={{ title: "About This Series", facts: [{"label": "Format", "value": "Working paper"}, {"label": "Typical Length", "value": "5,000–15,000 words"}, {"label": "Review", "value": "Internal editorial review"}, {"label": "Access", "value": "Open access"}, {"label": "DOI", "value": "Assigned via Zenodo"}], label: "Become a Fellow", href: "/people/research-fellows" }}
+  >
+    <Fragment slot="list">
+      <WorkingPaperList lang="en" />
+    </Fragment>
+      <p>
             Working papers are a key publication format for Panorama Research Institute, enabling rapid dissemination of research findings, theoretical contributions, and scholarly arguments before or alongside the formal peer review process. Working papers may present preliminary findings, theoretical frameworks, systematic literature reviews, or commentary on emerging developments in the Institute's research areas.
           </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+          <p>
             All working papers are published under open access terms and receive DOIs. The Institute's working paper series is open to submissions from affiliated research fellows, visiting scholars, and invited contributors working within the Institute's research areas.
           </p>
-          <WorkingPaperList lang="en" />
-        </div>
-      </div>
-    </div>
-  </section>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:1fr 2fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

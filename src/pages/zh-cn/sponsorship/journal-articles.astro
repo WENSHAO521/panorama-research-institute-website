@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 import JournalArticleList from '../../../components/JournalArticleList.astro';
 ---
@@ -10,9 +11,9 @@ import JournalArticleList from '../../../components/JournalArticleList.astro';
     breadcrumbs={[{ label: "资助", href: "/zh-cn/sponsorship" }, { label: "资助期刊论文" }]}
   />
 
-  <section class="section" style="background:var(--bg-main);">
-    <div class="container">
+  <ListPage listTitle="资助论文">
+    <Fragment slot="list">
       <JournalArticleList lang="zh-cn" sponsoredOnly />
-    </div>
-  </section>
+    </Fragment>
+  </ListPage>
 </BaseLayout>

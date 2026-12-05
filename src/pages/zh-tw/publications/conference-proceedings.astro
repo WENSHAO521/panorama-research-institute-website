@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PublicationsEmpty from '../../../components/PublicationsEmpty.astro';
 ---
@@ -10,42 +11,21 @@ import PublicationsEmpty from '../../../components/PublicationsEmpty.astro';
     breadcrumbs={[{ label: "出版成果", href: "/zh-tw/publications" }, { label: "會議論文集" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;" class="stack-mobile">
-        <div>
-          <div class="section-label">系列信息</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label: "形式", value: "論文集或活動記錄" },
-              { label: "來源", value: "研究院組織或聯合組織的活動" },
-              { label: "評審", value: "依各活動徵稿啟事所定" },
-              { label: "獲取方式", value: "開放獲取，但受保護期約束的除外" },
-              { label: "DOI", value: "透過 Zenodo 分配" },
-              { label: "編制", value: "學術活動事務部" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;display:flex;flex-direction:column;gap:8px;">
-            <a href="/zh-tw/events" class="btn btn-primary" style="width:100%;justify-content:center;">學術活動</a>
-            <a href="/zh-tw/publications" class="btn btn-secondary" style="width:100%;justify-content:center;">全部出版成果</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">關於會議論文集</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+  <ListPage
+    listTitle="出版目錄"
+    columns={["序號", "題名", "系列 / 狀態", "說明", "年份"]}
+    cols="56px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.4fr) 96px"
+    rows={[]}
+    aboutTitle="關於會議論文集"
+    cta={{ title: "系列信息", facts: [{"label": "形式", "value": "論文集或活動記錄"}, {"label": "來源", "value": "研究院組織或聯合組織的活動"}, {"label": "評審", "value": "依各活動徵稿啟事所定"}, {"label": "獲取方式", "value": "開放獲取，但受保護期約束的除外"}, {"label": "DOI", "value": "透過 Zenodo 分配"}, {"label": "編制", "value": "學術活動事務部"}], label: "學術活動", href: "/zh-tw/events" }}
+  >
+
+      <p>
             會議論文集彙集研究院組織或聯合組織的學術活動（包括會議、研討會和工作坊）的論文、摘要和記錄，適用時由學術活動事務部編制，該部門負責活動記錄和論文集的編制。
           </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+          <p>
             論文集依研究院的開放獲取規則發布並獲得 DOI。依章程第 17 條已書面約定保護期的，論文集在保護期屆滿後公開。
           </p>
-          <PublicationsEmpty lang="zh-tw" />
-        </div>
-      </div>
-    </div>
-  </section>
+      <p><a class="pi-more" href="/zh-tw/publications">全部出版成果 →</a></p>
+  </ListPage>
 </BaseLayout>

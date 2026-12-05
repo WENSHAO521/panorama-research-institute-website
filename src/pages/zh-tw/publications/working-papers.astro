@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ListPage from '../../../components/inner/ListPage.astro';
 import PageHero from '../../../components/PageHero.astro';
 import WorkingPaperList from '../../../components/WorkingPaperList.astro';
 ---
@@ -10,45 +11,19 @@ import WorkingPaperList from '../../../components/WorkingPaperList.astro';
     breadcrumbs={[{ label: "出版成果", href: "/zh-tw/publications" }, { label: "工作論文" }]}
   />
 
-  <section class="section" style="background:var(--bg-white);">
-    <div class="container">
-      <div style="display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;">
-        <div>
-          <div class="section-label">關於本系列</div>
-          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px;">
-            {[
-              { label: "形式",         value: "工作論文" },
-              { label: "通常篇幅", value: "5,000–15,000 詞" },
-              { label: "評審",         value: "內部編輯評審" },
-              { label: "取得方式",         value: "開放取用" },
-              { label: "DOI",            value: "透過 Zenodo 分配" },
-            ].map((item) => (
-              <div>
-                <div style="font-size:13px;font-family:var(--font-sans);color:var(--text-muted);margin-bottom:4px;">{item.label}</div>
-                <div style="font-size:14.5px;color:var(--text-main);">{item.value}</div>
-              </div>
-            ))}
-          </div>
-          <div style="margin-top:32px;">
-            <a href="/zh-tw/people/research-fellows" class="btn btn-primary" style="width:100%;justify-content:center;">成為研究員</a>
-          </div>
-        </div>
-        <div>
-          <h2 style="font-family:var(--font-serif);font-size:24px;color:var(--text-main);margin-bottom:16px;font-weight:400;">關於工作論文</h2>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:20px;">
+  <ListPage
+    listTitle="出版目錄"
+    aboutTitle="關於工作論文"
+    cta={{ title: "關於本系列", facts: [{"label": "形式", "value": "工作論文"}, {"label": "通常篇幅", "value": "5,000–15,000 詞"}, {"label": "評審", "value": "內部編輯評審"}, {"label": "取得方式", "value": "開放取用"}, {"label": "DOI", "value": "透過 Zenodo 分配"}], label: "成為研究員", href: "/zh-tw/people/research-fellows" }}
+  >
+    <Fragment slot="list">
+      <WorkingPaperList lang="zh-tw" />
+    </Fragment>
+      <p>
             工作論文是全景研究院的重要出版形式，使研究發現、理論貢獻和學術論證能夠在正式同儕評審之前或同時快速傳播。工作論文可呈現初步發現、理論框架、系統文獻綜述，或對研究院相關領域新發展作出評論。
           </p>
-          <p style="font-size:16px;line-height:1.85;color:var(--text-secondary);margin-bottom:32px;">
+          <p>
             所有工作論文均以開放取用方式發布並獲得 DOI。研究院工作論文系列接受隸屬研究員、訪問學者以及在研究院研究領域內工作的受邀貢獻者投稿。
           </p>
-          <WorkingPaperList lang="zh-tw" />
-        </div>
-      </div>
-    </div>
-  </section>
+  </ListPage>
 </BaseLayout>
-<style>
-@media (max-width: 900px) {
-  div[style*="grid-template-columns:1fr 2fr"] { grid-template-columns: 1fr !important; }
-}
-</style>

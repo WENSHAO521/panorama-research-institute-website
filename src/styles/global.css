@@ -90,7 +90,7 @@ h3, h4, h5, h6 { line-height: 1.3; letter-spacing: 0; }
 /* Chinese glyphs fill the whole em box, so the 1.1–1.2 heading leading tuned for Latin
    leaves wrapped Chinese headings with their lines almost touching. */
 :root:lang(zh) :is(h1, h2, h3, h4, h5, h6, .section-title, .page-hero-title) { line-height: 1.3; }
-:root:lang(zh) :is(h1, h2, .page-hero-title) { font-weight: 500; }
+:root:lang(zh) :is(h1, h2, .page-hero-title) { font-weight: 700; }
 /* Wide tracking on the small uppercase labels is a Latin small-caps device; on Chinese
    text it pulls the characters apart (机 构 性 质). Keep a light touch instead. */
 :root:lang(zh) :is(.section-label, .footer-col-title, .pub-type, .multi-attachment__label, .profile-row dt),
@@ -660,24 +660,26 @@ html[data-page="doc"] footer.closing { height: auto; min-height: 0; padding: 0; 
 html[data-page="doc"] main > :is(section, .section) > :is(.wrap, .container) { display: block; height: auto; }
 /* page layouts that are grids themselves keep their grid (their columns and gaps come from the page) */
 html[data-page="doc"] main > :is(section, .section) > :is(.membership-policy-grid, .membership-application) { display: grid; }
-html[data-page="doc"] main > .section         { padding-block: 96px; }
-html[data-page="doc"] main > .section-compact { padding-block: 64px; }
-html[data-page="doc"] main > .section-large   { padding-block: 128px; }
+html[data-page="doc"] main > .section         { padding-block: 56px; }
+html[data-page="doc"] main > .section-compact { padding-block: 40px; }
+html[data-page="doc"] main > .section-large   { padding-block: 72px; }
 html[data-page="doc"] footer.closing { padding: 80px 0 32px; border-top: 1px solid var(--line); }
 html[data-page="doc"] footer.closing > .wrap { display: block !important; height: auto !important; min-height: 0 !important; }
-html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
+html[data-page="doc"] main > .page-hero { padding-block: 32px 40px; }
 @media (max-width: 768px) {
-  html[data-page="doc"] main > .page-hero { padding-block: 48px 40px; }
-  html[data-page="doc"] main > .section         { padding-block: 56px; }
+  html[data-page="doc"] main > .page-hero { padding-block: 20px 32px; }
+  html[data-page="doc"] main > .section         { padding-block: 40px; }
   html[data-page="doc"] main > .section-compact { padding-block: 40px; }
-  html[data-page="doc"] main > .section-large   { padding-block: 72px; }
+  html[data-page="doc"] main > .section-large   { padding-block: 48px; }
   html[data-page="doc"] footer.closing { padding: 56px 0 24px; }
 }
 
 /* ── Site bar extras: the Institute's logo, the language picker and the theme toggle ── */
 .site-nav .nav__logo { flex: none; }
-.site-nav .nav__logo img { height: 26px; width: auto; max-width: none; }
-.footer__logo img { height: 30px; width: auto; max-width: none; }
+.site-nav .nav__logo img { height: 46px; width: auto; max-width: none; margin-left: -7px; }
+/* the official files, unaltered (logo usage guidelines); the negative margin only lines the drawn mark up
+   with the text edge and stays inside the file's own padding, so the clear space is kept */
+.footer__logo img { height: 48px; width: auto; max-width: none; margin-left: -7px; }
 .site-nav .nav__actions { gap: var(--s-2); }
 .site-nav .nav__actions .btn { margin-left: var(--s-2); }
 .site-nav .menu-col a[aria-current="page"] { color: var(--action); }
@@ -688,7 +690,7 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
   .site-nav .nav__actions .lang-current-short { display: inline; }
 }
 @media (max-width: 1023px) {
-  .site-nav .nav__logo img { height: 24px; }
+  .site-nav .nav__logo img { height: 40px; margin-left: -6px; }
   .nav.is-open .nav__actions .lang-picker, .nav.is-open .nav__actions .theme-toggle { justify-self: start; }
   .nav.is-open .nav__actions { grid-template-columns: auto auto 1fr; align-items: center; }
   .nav.is-open .nav__actions .btn { grid-column: 1 / -1; margin-left: 0; }
@@ -710,7 +712,7 @@ html[data-page="doc"] main > .page-hero { padding-block: 72px 64px; }
 .site-nav .lang-trigger:hover, .site-nav .theme-toggle:hover, .site-nav .lang-picker[open] .lang-trigger { border-color: var(--line-strong); background: none; }
 .site-nav .theme-toggle { width: 44px; }
 @media (max-width: 639px) {
-  .site-nav .nav__logo img { height: 22px; }
+  .site-nav .nav__logo img { height: 34px; margin-left: -5px; }
   .site-nav:not(.is-open) .nav__actions .btn { padding-inline: 14px; font-size: 14px; margin-left: 0; }
 }
 @media (max-width: 379px) {
@@ -755,3 +757,18 @@ html:root .lang-menu, html:root .lang-trigger, html:root .theme-toggle, html:roo
 
 /* Tailwind also defines .start-N as an inset; on the system grid it is a column start only */
 .grid > [class*="start-"] { inset-inline-start: auto; }
+
+/* ── Swiss inner-page template (Dec 2026 redesign from zero) ──
+   No hero photo; a 3px ink rule over the title and under the hero, bold headings, red labels,
+   tighter sections. Pages carry many inline styles, so the heading weights need !important. */
+.page-hero { border-bottom: 3px solid var(--p-ink) !important; }
+.page-hero .breadcrumb { padding-bottom: 12px; margin-bottom: 0; border-bottom: 3px solid var(--p-ink); font-size: 13px; }
+.page-hero__text { grid-column: 1 / -1; }
+.page-hero-title { max-width: 22ch; }
+.page-hero-title { font-weight: 700 !important; font-size: clamp(40px, 3.4vw + 20px, 72px); line-height: 1.04; letter-spacing: -0.035em; margin: 28px 0 16px; }
+:root:lang(zh) .page-hero-title { letter-spacing: 0; line-height: 1.15; }
+.page-hero-desc { font-size: clamp(17px, 0.6vw + 12px, 20px); color: var(--p-ink); }
+html[data-page="doc"] main h2 { font-weight: 600 !important; letter-spacing: -0.02em; }
+:root:lang(zh) html[data-page="doc"] main h2, html[data-page="doc"]:lang(zh) main h2 { font-weight: 700 !important; letter-spacing: 0; }
+html[data-page="doc"] main h3 { font-weight: 600 !important; }
+.section-label { color: var(--p-accent) !important; font-weight: 600 !important; }

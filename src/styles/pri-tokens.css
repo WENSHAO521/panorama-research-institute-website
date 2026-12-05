@@ -91,7 +91,7 @@ html:root {
   --border-medium: var(--pri-border-strong);
   --border-dark:   var(--pri-accent);
 
-  --accent-steel: var(--pri-text-link);
+  --accent-steel: var(--p-accent);
   --accent-red:   var(--pri-danger);
   --accent-black: var(--pri-primary-dark);
 

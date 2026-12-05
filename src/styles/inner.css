@@ -135,3 +135,32 @@ html[data-page="doc"] main .pd-clause h2 { display: flex; gap: 16px; align-items
 @media (max-width: 639px) {
   .pd-clause p { margin-left: 0; }
 }
+
+/* type 3 variant: the Charter (20 articles with rich bodies, kept as authored) */
+.ch .pd-body { max-width: 800px; }
+.ch-head { padding: 0 0 28px; margin: 0 0 8px; }
+html[data-page="doc"] main .ch-title { margin: 6px 0 10px; font-family: var(--font-display); font-weight: 700 !important; font-size: clamp(28px, 1.6vw + 18px, 40px); line-height: 1.15; letter-spacing: -0.02em; color: var(--p-ink); }
+.ch-ver { margin: 0 0 16px; font: 500 14px/1.4 var(--font-display); color: var(--p-accent); font-variant-numeric: tabular-nums; }
+.ch-note { margin: 0; padding: 18px 22px; border-left: 6px solid var(--p-accent); background: var(--p-surface); font-size: 15px; line-height: 1.7; color: var(--p-ink); }
+.ch-hist { margin: 12px 0 0; font-size: 15px; font-weight: 500; }
+.ch-hist a { color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-underline-offset: 3px; }
+.ch .pd-toc a span::before { content: ''; }
+.ch .ch-art { padding: 28px 0 32px; }
+.ch .ch-art#article-1 { border-top: 3px solid var(--p-ink); }
+.ch .ch-art .pd-clause__no { min-width: 88px; font-size: 15px; letter-spacing: 0; }
+.ch .ch-art > :not(h2) { margin-left: 104px !important; }
+.ch .ch-art p { margin-left: 0; color: var(--p-ink) !important; font-size: 16px !important; }
+.ch .ch-art .statement-box { border-left: 6px solid var(--p-accent); background: var(--p-surface); border-radius: 0; padding: 16px 20px; }
+.ch .ch-art [style*="border-bottom:1px solid var(--bg-soft)"] { border-bottom-color: var(--pri-border) !important; }
+.ch-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 3px solid var(--p-ink); }
+@media (max-width: 1023px) {
+  .ch .pd-toc ol { columns: 2; column-gap: 24px; }
+  .ch .pd-toc li { break-inside: avoid; }
+}
+@media (max-width: 639px) {
+  .ch .pd-toc ol { columns: 1; }
+  .ch .pd-toc { display: none; }
+  .ch .ch-art > :not(h2) { margin-left: 0 !important; }
+  html[data-page="doc"] main .ch .ch-art h2 { flex-direction: column; gap: 4px; }
+}
+html[data-page="doc"] main section.pd.ch { padding-top: 40px !important; }
